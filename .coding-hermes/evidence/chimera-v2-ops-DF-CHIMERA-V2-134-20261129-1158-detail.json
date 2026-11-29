@@ -1,0 +1,25 @@
+{
+  "tick": "chimera-v2-ops-2026-11-29-11-58-52",
+  "lane": "chimera-v2-ops",
+  "kind": "ops-remeasure",
+  "row": "DF-CHIMERA-V2-134",
+  "row_status_after": "pending",
+  "finding": "Live :8765 still serves build 789ff3a while published main is 891d937; the served build is an ancestor 24 commits behind, and /v1/health still exposes no branch-match signal.",
+  "published_ref": "origin/main",
+  "head": "891d937d23ddeb98053d71477d4f833e65b5e477",
+  "evidence": "/home/kara/chimera-v2/.coding-hermes/evidence/chimera-v2-ops-DF-CHIMERA-V2-134-20261129-1158.md",
+  "evidence_sha256": "b0df930c7d75329ee4ddd093e950003cacc1a4033c6bd1a23385f86b7cb74eb7",
+  "arms": {
+    "health": "HTTP 200; status=degraded; details.commit=789ff3a; version=0.3.0; unhealthy_providers=[cliproxy, hermes]",
+    "identity": "git HEAD=891d937 and origin/main=891d937; deployed 789ff3a is an ancestor 24 commits behind",
+    "process": "pid 2126244 started Tue Nov 24 16:15:23 2026; listener 127.0.0.1:8765 owned by that pid",
+    "in_flight_ticks": "0 rows for project_name=chimera-v2 and status=running"
+  },
+  "changed": "Compared with the prior published audit, the service pid and served commit are unchanged while main advanced from 21e894d to 891d937; measured drift increased from 17 to 24 commits.",
+  "deliberately_not_run": [
+    "No restart or redeploy: stale code is the named fault, restart is not a bounded fix, and redeploy remains an owner action.",
+    "No product-code, test, scheduler.db, or cross-project changes.",
+    "No cleanup of shared .gitreins residue: regenerability was not proven and it is outside this row."
+  ],
+  "owner_action": "Implement the health branch-match signal, document the exact deploy/upgrade command and stale payload semantics, add stale/fresh tests, then redeploy through the owner-controlled project path."
+}
