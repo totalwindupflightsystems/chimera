@@ -1,5 +1,11 @@
 # Chimera Dogfood Log
 
+## 2026-11-26 — PARTIAL: degraded live deliberation; install battery running
+
+Tick chimera-v2-dogfood-2026-11-26-15-03-41. Repo HEAD c47fbe8cfa47b7b631e4da130bbde631b27bd824; live HTTP health reported commit 789ff3a, so the live deployment and current checkout are not assumed identical. Via the Chimera MCP, `simple` was asked to prioritize a solo engineer's fragile backup and launch work. Request ce42e032c56842a1 returned useful recommendations, but both DeepSeek worker stages failed with insufficient balance; an OpenRouter Qwen aggregator supplied the answer, marked answer_degraded=true and aggregator_substituted. The trace showed both failures. Total duration 41.2s, reported cost $0.018328; aggregator stage 37.580s. This is one live run, not a cold/warm benchmark. Related existing pending rows DF-CHIMERA-V2-111-R2 and DF-CHIMERA-V2-114; no new row filed. MCP formations listed successfully. HTTP liveness responded 0.10s then 0.00s; those numbers are not deliberation timing.
+
+Fresh-machine battery launched with `~/.hermes/scripts/bunker-qa.sh launch /home/kara/chimera-v2 --keep`: agent 07eff3d9 on bunker-mvp, evidence /tmp/bunker-qa-evidence-20261126T151548Z-2830661.jsonl. Collection returned RUNNING with two synced rows; subsequent evidence read showed target-binding, launch, Go and Python bootstrap OK, not a completed installation. Harvest using `~/.hermes/scripts/bunker-qa.sh collect --evidence /tmp/bunker-qa-evidence-20261126T151548Z-2830661.jsonl`; do not relaunch. No fresh-install verdict yet. DuckBrain recall timed out. Shared checkout had pre-existing dirty board/events and GitReins files; they were not changed by this tick.
+
 ## 2026-08-03 — 🟡 PROMISING-BUT-ROUGH
 
 **Promise:** "One API call. A team of models. One answer." — a multi-model
