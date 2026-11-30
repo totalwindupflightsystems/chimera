@@ -2852,3 +2852,19 @@ tasks:
     functions unit-tested against real recorded evidence logs
   status: in_progress
   created_at: '2026-11-25T22:40:05.756194+00:00'
+- id: RELEASE-READINESS-2026-11-27
+  title: 'Release readiness prep: v0.4.0 version surface + CHANGELOG known issues
+    (NO CUT)'
+  criteria:
+  - pyproject.toml and src/chimera/__init__.py both declare 0.4.0
+  - CHANGELOG.md contains a dated 0.4.0 section with DF-CHIMERA-V2-116 and DF-CHIMERA-V2-127
+    promoted from Unreleased, a retry-logging feat entry, and a Known issues section
+    naming open provider-health and deploy-staleness findings; the Unreleased section
+    is left empty
+  - uv.lock local editable package chimera-deliberation version reads 0.4.0
+  - No tag, GitHub Release, or PyPI upload is created and the prep commit touches
+    exactly pyproject.toml, src/chimera/__init__.py, uv.lock, CHANGELOG.md
+  - Full test suite passes in the worktree after a fresh venv seed and editable reinstall
+  status: complete
+  created_at: '2026-11-30T03:15:30.222648+00:00'
+  completed_at: '2026-11-30T05:18:46.409207+00:00'
