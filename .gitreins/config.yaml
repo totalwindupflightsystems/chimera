@@ -96,7 +96,7 @@ evaluator:
   # chain — GITREINS_LLM_TIMEOUT=120s x 3 attempts + backoff ~= 363s — plus one
   # bounded tool command (engine/command_hygiene.run_bounded). There is no
   # in-call timer, so the real bound is ~20m + ~6m, not exactly 20m.
-  max_time: 20m
+  max_time: 45m
   max_input_tokens: 16M
   max_output_tokens: 4M
   tool_call_weight: 0.1
