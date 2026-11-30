@@ -4,10 +4,35 @@ All notable changes to Chimera will be documented in this file.
 
 ## [Unreleased]
 
+## [0.4.0] — 2026-11-30
+
+### Added
+
+- **Every upstream retry is logged and counted** (DF-CHIMERA-V2-128). Gateway retries — a rescued 429 — were invisible: no log event, no counter. `src/chimera/gateway.py` now emits structured retry events and `src/chimera/metrics.py` counts retries, so a saved call is observable.
+
 ### Fixed
 
 - **`X-Chimera-Timeout` is honoured and validated on `/v1/chat/completions`** (DF-CHIMERA-V2-116). The header was documented for the REST surface but the OpenAI-compatible chat route silently ignored it, so a caller asking for a smaller budget paid the full unbounded wall time. It now applies with the same validation as `/v1/deliberate`, and chat idempotency keys include the exact timeout header so distinct budgets cannot replay one another.
 - **Retry jitter is decorrelated per call** (DF-CHIMERA-V2-127). Backoff jitter was seeded from the attempt number (`hash(str(attempt))`), so every concurrent caller drew the same delay and retried in lock-step — 4 in-flight requests retried within 0.2 s of one another. Each call now draws its own jitter, and the pre-jitter cap is preserved rather than re-clamped, keeping retry timing semantics unchanged.
+- A quota-dead provider's auto-dispatch refusal now classifies as `no_healthy_candidate` with the machine-readable 503 envelope instead of an opaque failure (RELEASE-FINDING-2026-11-21-002).
+- release-verify classifies provider-billing quickstart failures instead of failing opaquely (RELEASE-FINDING-2026-11-21-001).
+- Release acceptance evidence binds to the exact tag target commit (RELEASE-FINDING-2026-11-21-006).
+
+### Changed
+
+- README names the `use_stdout` observability default and its remedy in the Python recipe block (README-15).
+- Cold-cache mypy no longer double-stacks the src-layout package base (GUARD-MYPY-001).
+- The tier-2 judge evaluator is capped at 20 minutes so a stuck judge fails loudly instead of burning the 90-minute ceiling (CH-MAINT-013).
+
+### Known issues
+
+- `/v1/health` can read `degraded` while deliberations succeed elsewhere: cliproxy missing credentials, hermes gateway queue_full, 6/9 providers healthy (INT-PROV-HEALTH-2026-11-25) — external provider state, not a code defect.
+- A stale deployed process is invisible: `/v1/health` prints `details.commit` but nothing compares it to the branch, and the deploy/upgrade path is undocumented (DF-CHIMERA-V2-134).
+- A worker-layer wipeout still returns 200 with top-level `degraded_reasons=[]`; only `trace.worker_failures` tells the truth (DF-CHIMERA-V2-111-R2).
+- Trace token/cost accounting trusts provider-reported usage and can over-report (DF-CHIMERA-V2-121).
+- An abandoned client's deliberation keeps the concurrency slot, pays upstream calls, and metrics book it as a delivered 2xx (DF-CHIMERA-V2-132, DF-CHIMERA-V2-133).
+- The default `auto` formation trades wall time and cost for quality: the README quickstart's first command takes ~79 s vs ~5.8 s with `--formation speed`, and the quickstart does not say so (DF-CHIMERA-V2-137).
+- Provider `Retry-After` headers override `retry.base_delay_ms` entirely and are uncapped (DF-CHIMERA-V2-129).
 
 ## [0.3.0] — 2026-11-21
 

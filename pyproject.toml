@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "chimera-deliberation"
-version = "0.3.0"
+version = "0.4.0"
 description = "Dynamic multi-model deliberation gateway"
 requires-python = ">=3.11"
 authors = [
