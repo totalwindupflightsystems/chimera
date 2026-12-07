@@ -1,0 +1,146 @@
+CHIMERA-V2 DOCS AUDIT PROBE TRANSCRIPT
+tick: chimera-v2-docs-2026-12-07-23-24-00
+probe root: /home/kara/.hermes/stand-in/docs/chimera-v2/probe-9694e24 (git archive of origin/main)
+published tip: origin/main = 9694e24fc0610e07e8025e21b9f5abd50fa9b08c
+  (network truth: git ls-remote origin refs/heads/main -> 9694e24fc0610e07e8025e21b9f5abd50fa9b08c)
+local checkout /home/kara/chimera-v2 HEAD 875c897 diverged from origin/main (1 ahead stranded harvest, 1 behind)
+board snapshot: origin/main:.coding-hermes/board/tasks.jsonl -> 496 rows
+
+== P1. prior-delivery re-check: unfiled 2026-11-16 status-union finding ==
+cmd: grep -n 'healthy' docs/RESILIENCE.md (probe root)
+out:
+  153:| `GET /v1/health` | Overall health | `{"status": "healthy"|"degraded"|"unhealthy"}` |
+  175:- **unhealthy**: config failed to load
+cmd: grep -n 'status_value' src/chimera/api/server.py
+out:
+  1643:            status_value = "healthy" if not unhealthy else "degraded"
+  1673:                "status": "degraded",
+cmd: grep -rn '"unhealthy"' src/   (excluding unhealthy_providers field names)
+out: (no status emission anywhere in src/)
+cmd: grep -n 'unhealthy' docs/INTEGRATION.md
+out:
+  105:| `GET` | `/v1/health` | Health check (healthy / degraded / unhealthy) |
+  577:- `unhealthy` — no provider reachable. Expect failures (or circuit-open
+cmd: sed -n '147p' docs/operations.md
+out:
+  | `GET /v1/health` | detailed health: `status` (`healthy`/`degraded`/`unhealthy`), plus `details.providers` with per-provider latency, `unhealthy_providers` and `slow_providers` |
+board owner search: grep -c 'status union' board -> 0; RESILIENCE hits are incidental mentions in
+  CH-GAP-014, DF-CHIMERA-V2-34/54/126/127/128/129 (none owns the status-union mechanism). UNOWNED.
+
+== P2. live T4 health probe at the published tip ==
+setup: uv sync --locked --extra server in probe root -> rc=0; import check:
+  .venv/bin/python -c 'import chimera; print(chimera.__file__)'
+  -> /home/kara/.hermes/stand-in/docs/chimera-v2/probe-9694e24/src/chimera/__init__.py (binds probe root)
+  (earlier arm with the live checkout's venv bound to /home/kara/chimera-v2/src — editable finder
+   beats PYTHONPATH; probe aborted before any server start, exactly the binding trap)
+arm A (misconfigured config: no `defaults` section):
+  `chimera serve --port 18799` -> pydantic ValidationError, process exits, NO HTTP response at all
+  -> falsifies docs/RESILIENCE.md:175 "unhealthy: config failed to load": config failure = process death
+arm B (valid scratch config, providers: {}):
+  GET http://127.0.0.1:18799/v1/health -> HTTP 200
+  status field: 'degraded'
+  keys: ['details','discovered_not_configured','in_flight_providers','probe_skipped_providers','slow_providers','status','unhealthy_providers']
+  body head: {"status":"degraded","unhealthy_providers":["cloudflare-ai-gateway","cloudflare-workers-ai","gitlab"],...,"providers_configured":3,...,"commit":"30db68a","version":"0.4.0",...}
+  (3 unhealthy providers came from ambient env credentials in the audit shell, not from the scratch config)
+  GET /health -> status 'alive' (alias of /v1/health/live, consistent with DOC-28's closed fix)
+observed status values at the tip: healthy|degraded (source) ; live probe emitted 'degraded'; 'unhealthy' never emitted.
+
+== P3. marker integrity ==
+cmd: python3 ~/.hermes/scripts/trace_marker_check.py <probe root>   (unpiped)
+out: CHECKER_RC=1, 9 x R2 "evidence path does not resolve" (.gitreins/history/*/verdict.json on rows
+  DF-CHIMERA-V2-28, QA-CHIMERA-V2-39, REV-..-1, REV-..-3, DF-CHIMERA-V2-80, DOC-25, DOC-26,
+  QA-CHIMERA-V2-44, DF-CHIMERA-V2-100)
+cmd: python3 ~/.hermes/scripts/trace_marker_check.py /home/kara/chimera-v2  (live checkout, read-only)
+out: trace-check: clean (/home/kara/chimera-v2)   LIVE_CHECKER_RC=0
+verdict: archive-only false positive; .gitreins/history is gitignored host-local state that exists on the
+  canonical checkout. NOT a finding.
+total ch:trace refs at origin/main: 224 across 9 files (git grep -c).
+
+== P4. repo's own docs gate ==
+cmd: bash scripts/check_docs_index.sh (live checkout)
+out: "docs index: no dogfood log added in this commit"  rc=0
+gate guards: dogfood-log index drift only. No flag/route/config parity guard, no link census in the gate.
+
+== P5. route surface vs docs ==
+derived routes (src/chimera/api/server.py + src/chimera/web/routes.py):
+  GET /metrics, /v1/health, /v1/health/ready, /v1/health/live, /health, /v1/formations,
+  /.well-known/agent-card.json, /v1/models ; POST /v1/deliberate, /v1/chat/completions ;
+  /web: POST /web/sessions, POST /web/sessions/{id}/chat, GET /web/sessions/{id}, DELETE /web/sessions/{id},
+  POST /web/debug/reset, GET /web/sse/{id}, GET /web/, GET /web/{asset_path}
+reader-corpus mention counts (README.md+docs, excl evidence/dogfood/reviews):
+  /v1/health/ready 10, /v1/health/live 7, /v1/formations 7, agent-card 4, /v1/models 10,
+  /v1/deliberate 11, /v1/chat/completions 10, /web/sessions 3, /web/debug/reset 2, /web/sse 2, /metrics 6
+-> full route coverage. NO GAP.
+
+== P6. env var parity ==
+helper env_surface_parity.py printed "reference keys found=0 template keys found=0" (checker failure,
+zero inputs; skill rule: treat as blind checker, re-derive by hand).
+hand census: git grep -l -F <KEY> origin/main -- README.md AGENTS.md CONTRIBUTING.md SECURITY.md
+  CHANGELOG.md docs skills chimera.yaml.example chimera.yaml.docker docker-compose.yml ':!docs/evidence/*'
+  ':!docs/dogfood/*' ':!docs/reviews/*'
+16 source-derived keys + 2 controls, ALL documented:
+  CHIMERA_AGGREGATOR 2, CHIMERA_AUTH_ENABLED 5, CHIMERA_AUTO_ALLOW_ALL_CATALOG 3, CHIMERA_CONFIG 4,
+  CHIMERA_DISPATCHER 3, CHIMERA_HOST 3, CHIMERA_LOG_LEVEL 2, CHIMERA_PORT 7, CHIMERA_RATE_LIMIT_ENABLED 3,
+  CHIMERA_TASK_ROUTER_MODELS_PATH 2, CHIMERA_WORKER 2, DEEPSEEK_API_KEY 10, ZAI_API_KEY 3,
+  OPENROUTER_API_KEY 7, OPENAI_API_KEY 4, CHIMERA_API_KEY 9 (control, documented)
+rejects: ACME_TOKEN + VAR (comment/docstring artifacts in config.py, not real keys)
+-> NO GAP.
+
+== P7. CLI verbs vs docs ==
+verbs (src/chimera/cli/main.py): run, formations, models, serve, mcp, config (group: init)
+corpus mentions: 'chimera run' 3, 'chimera formations' 3, 'chimera models' 4, 'chimera serve' 7,
+  'chimera mcp' 1 (skills/chimera-usage/SKILL.md), 'chimera config' 6
+-> covered. NO GAP.
+
+== P8. link census (skill doc_link_census.py, probe root, excl evidence/dogfood/reviews/specs) ==
+markdown files scanned: 94 ; dead relative links: 1
+  .github/PULL_REQUEST_TEMPLATE.md:26 -> CONTRIBUTING.md  [never captured]
+  line: `- [ ] I have read [CONTRIBUTING.md](CONTRIBUTING.md)`
+  resolution: file-view context resolves to .github/CONTRIBUTING.md (absent; file lives at repo root);
+  PR-body context resolves to the repository WEB ROOT (github.com/<org>/<repo>/CONTRIBUTING.md, a 404
+  per GitHub docs: only links starting with / are repo-root-relative, and web-root paths lack /blob/...).
+  board owner search: grep -c PULL_REQUEST_TEMPLATE board -> 0. UNOWNED.
+
+== P9. anchor census (skill doc_anchor_census.py, probe root git-initialized at 9694e24 content) ==
+md files scanned: 39 ; dead internal anchors: 3
+  docs/CONFIG.md:143 -> #lock_dispatcher--lock_aggregator-what-a-locked-config-absorbs
+    actual heading (docs/CONFIG.md:151): ### `lock_dispatcher` / `lock_aggregator` — what a locked config absorbs
+    GitHub slug: backticks/slash/em-dash stripped, spaces->hyphens (runs NOT collapsed) =>
+      lock_dispatcher--lock_aggregator--what-a-locked-config-absorbs  (double hyphen before "what"; link has one)
+  docs/OPENAI_API.md:245 -> #idempotency   [no heading slugs to 'idempotency']
+    idempotency content at docs/OPENAI_API.md:604 is a bold-text paragraph under ### `/v1/deliberate`, no heading
+  docs/OPENAI_API.md:624 -> #idempotency-on-v1chatcompletions   [no such heading; contract described inline at :620]
+  board owner search: grep -c 'idempotency-on-v1chatcompletions|lock_dispatcher--lock_aggregator' board -> 0. UNOWNED.
+
+== P10. path-ref census (skill path_ref_census.py) ==
+416 tokens resolved; 10 dead-token candidates, all classified REJECT:
+  .gitreins/* citations (harness-internal docs, not reader corpus),
+  docs/dogfood/diagnostics.md (excluded corpus),
+  skills/chimera-usage/SKILL.md:1028 data/tables/models.jsonl (dated DF-row narrative = dated proof),
+  docs/traceability-doctrine.md:23,120 docs/design-decisions.md (field-table/marker EXAMPLES = format illustrations)
+
+== P11. orphan census (skill doc_inbound_census.py, controls README.md+CONFIG.md) ==
+orphan count 29; classified: .coding-hermes/evidence/*, .gitreins/*, .memory-bank/* (DOC-19 class, complete),
+  .github templates, skills/, vendor README, SECURITY.md (reachable via backtick path-ref docs/REPO_LAYOUT.md:31
+  — markdown-link-edge false positive). Residual: docs/README_RELEASE_REVIEW_2026-10-27.md (dated review doc,
+  zero inbound, absent from docs/README.md "Historical / archived" section which is the repo convention).
+  Judged borderline P5 polish; NOT FILED this tick (dated artifact, no reader harm).
+
+== P12. count/anchor rot ==
+count sentences re-derived: README.md:928 + docs/CONFIG.md:898 "323 models across 16 upstream prefixes
+  (measured 2026-10-19)" — dated claims, correctly marked; docs/LOCAL_CI.md:116 "2167 tests" dated 2026-10-25
+  narrative; operations.md:80 "3 providers" example block; CONFIG.md:1392 "16 models" dated measured example.
+  All DATED PROOF, not current-shape claims. NO FILING.
+version: pyproject.toml 0.4.0; README version references consistent (chimera --version documented).
+
+== P13. rot sweep: foreman close-out residue in reader prose ==
+grep 'STATUS: PASS|TIER: T[0-9]|^RESIDUAL:|EVIDENCE:' README.md docs/*.md AGENTS.md CONTRIBUTING.md -> 0 hits. CLEAN.
+
+== P14. docs/README.md index ==
+17 active entries + historical section; all current docs/*.md indexed except dated review (P11 residual).
+
+== filing decision ==
+F1 P4 status-union rot (RESILIENCE.md:153+175, INTEGRATION.md:105+577, operations.md:147) — prior unfiled finding, premise re-verified at 9694e24, live T4 probe.
+F2 P5 dead relative link .github/PULL_REQUEST_TEMPLATE.md:26.
+F3 P4 three dead in-page anchors (CONFIG.md:143, OPENAI_API.md:245, OPENAI_API.md:624).
+re-triage: DF-CHIMERA-V2-115 P3->P4, DF-CHIMERA-V2-123 P3->P4 (doc-severity policy, not a new assessment).
