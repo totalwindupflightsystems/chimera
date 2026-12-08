@@ -1,0 +1,415 @@
+==============================================================================
+0. PUBLICATION BASIS
+==============================================================================
+
+$ git rev-parse HEAD
+[cwd=/home/kara/chimera-v2]
+rc=0
+--- stdout ---
+9b20df585d7b999ebe6c23ccd1137f384c40decf
+
+$ git ls-remote origin refs/heads/main
+[cwd=/home/kara/chimera-v2]
+rc=0
+--- stdout ---
+9b20df585d7b999ebe6c23ccd1137f384c40decf	refs/heads/main
+
+$ git rev-list --left-right --count origin/main...HEAD
+[cwd=/home/kara/chimera-v2]
+rc=0
+--- stdout ---
+0	0
+
+$ probe worktree: git rev-parse HEAD
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315]
+rc=0
+--- stdout ---
+9b20df585d7b999ebe6c23ccd1137f384c40decf
+
+==============================================================================
+1. .memory-bank/ FRESHNESS HEADERS AND STATED FACTS (published tip)
+==============================================================================
+
+$ grep -n 'Current as of' .memory-bank/active-context.md
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315]
+rc=0
+--- stdout ---
+3:> **Current as of 2026-10-19** · `chimera-deliberation` **0.2.7**
+
+$ grep -n 'Current as of' .memory-bank/product-context.md
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315]
+rc=0
+--- stdout ---
+3:> **Current as of 2026-10-19** · `chimera-deliberation` **0.2.7**
+
+$ grep -n 'Current as of' .memory-bank/progress.md
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315]
+rc=0
+--- stdout ---
+3:> **Current as of 2026-10-19** · `chimera-deliberation` **0.2.7**
+
+$ grep -n 'Current as of' .memory-bank/project-brief.md
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315]
+rc=0
+--- stdout ---
+3:> **Current as of 2026-10-19** · `chimera-deliberation` **0.2.7**
+
+$ grep -n 'Current as of' .memory-bank/system-patterns.md
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315]
+rc=0
+--- stdout ---
+3:> **Current as of 2026-10-19** · `chimera-deliberation` **0.2.7**
+
+$ grep -n 'Current as of' .memory-bank/tech-context.md
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315]
+rc=0
+--- stdout ---
+3:> **Current as of 2026-10-19** · `chimera-deliberation` **0.2.7**
+
+$ grep -n 'Version|Tests|Dogfood' .memory-bank/progress.md
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315]
+rc=0
+--- stdout ---
+12:| Version | 0.2.7 (PyPI, released 2026-09-21) | `grep -m1 '^version' pyproject.toml` |
+13:| Tests | 2190 collected | `.venv/bin/python -m pytest --collect-only -q` |
+16:| Dogfood | latest run 24 (2026-10-15), recorded in `docs/dogfood/` | `ls docs/dogfood/` |
+26:| Version | Date | Headline |
+
+$ grep -n 'Tests|Dogfood|Version' .memory-bank/active-context.md
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315]
+rc=0
+--- stdout ---
+16:- **Version** `0.2.7`, published on PyPI as `chimera-deliberation`.
+17:- **Tests** 2190 collected — re-derive with
+21:- **Dogfood** runs are recorded under `docs/dogfood/`; the latest is run 24
+
+$ grep -m1 '^version' pyproject.toml
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315]
+rc=0
+--- stdout ---
+version = "0.4.0"
+
+$ pytest --collect-only -q (tail)
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315]
+rc=0
+--- stdout (last 4 of 2518 lines; per-test list truncated, rc above is the whole run) ---
+tests/test_yaml_example_sanitized.py::test_fleet_reference_is_not_wheel_shipped
+tests/test_yaml_example_sanitized.py::test_built_artifacts_exclude_fleet_config
+
+2516 tests collected in 2.25s
+--- stderr ---
+/home/kara/chimera-v2/.venv/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+$ ls docs/dogfood (newest tracked entries)
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315]
+rc=0
+--- stdout ---
+2026-08-03-integration.md
+2026-08-13-integration.md
+2026-08-23-integration.md
+2026-09-04-runB-integration.md
+2026-09-11-integration.md
+2026-09-16-runB-integration.md
+2026-09-20-runB-integration.md
+2026-09-22-integration.md
+2026-09-23-integration.md
+2026-09-24-integration.md
+2026-09-25-integration.md
+2026-09-25-run15-integration.md
+2026-09-25-run16-integration.md
+2026-09-28-run17-integration.md
+2026-10-01-run18-integration.md
+2026-10-09-run19-integration.md
+2026-10-09-run20-integration.md
+2026-10-12-run21-integration.md
+2026-10-12-run22-integration.md
+2026-10-15-run23-integration.md
+2026-10-15-run24-integration.md
+2026-10-20-run25-integration.md
+2026-10-23-run26-integration.md
+2026-10-26-run27-integration.md
+2026-11-16-run28-integration.md
+2026-11-16-run29-library-integration.md
+2026-11-16-run30-budget-perf-integration.md
+2026-11-20-run31-provider-resilience-integration.md
+2026-11-20-run33-retry-resilience-integration.md
+2026-11-20-run34-abandon-resume-integration.md
+2026-11-23-run35-fallback-auth-integration.md
+2026-11-26-150341-install-harvest.md
+2026-12-07-232913-mcp-consumer.md
+2026-12-07-235921-mcp-partial.md
+2026-12-07-run36-mcp-integration.md
+2026-12-08-034727-integration.md
+2026-12-08-040154-integration.md
+2026-12-08-041650-integration.md
+2026-12-08-042804-integration.md
+2026-12-08-045624-integration.md
+2026-12-08-053200-integration.md
+2026-12-08-060113-integration.md
+2026-12-08-062436-integration.md
+2026-12-08-064618-integration.md
+2026-12-08-072229-integration.md
+2026-12-08-104414-integration.md
+2026-12-08-112446-integration.md
+2026-12-08-integration.md
+diagnostics.md
+
+$ git ls-tree docs/dogfood (newest 4)
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315]
+rc=0
+--- stdout ---
+docs/dogfood/2026-08-03-integration.md
+docs/dogfood/2026-08-13-integration.md
+docs/dogfood/2026-08-23-integration.md
+docs/dogfood/2026-09-04-runB-integration.md
+docs/dogfood/2026-09-11-integration.md
+docs/dogfood/2026-09-16-runB-integration.md
+docs/dogfood/2026-09-20-runB-integration.md
+docs/dogfood/2026-09-22-integration.md
+docs/dogfood/2026-09-23-integration.md
+docs/dogfood/2026-09-24-integration.md
+docs/dogfood/2026-09-25-integration.md
+docs/dogfood/2026-09-25-run15-integration.md
+docs/dogfood/2026-09-25-run16-integration.md
+docs/dogfood/2026-09-28-run17-integration.md
+docs/dogfood/2026-10-01-run18-integration.md
+docs/dogfood/2026-10-09-run19-integration.md
+docs/dogfood/2026-10-09-run20-integration.md
+docs/dogfood/2026-10-12-run21-integration.md
+docs/dogfood/2026-10-12-run22-integration.md
+docs/dogfood/2026-10-15-run23-integration.md
+docs/dogfood/2026-10-15-run24-integration.md
+docs/dogfood/2026-10-20-run25-integration.md
+docs/dogfood/2026-10-23-run26-integration.md
+docs/dogfood/2026-10-26-run27-integration.md
+docs/dogfood/2026-11-16-run28-integration.md
+docs/dogfood/2026-11-16-run29-library-integration.md
+docs/dogfood/2026-11-16-run30-budget-perf-integration.md
+docs/dogfood/2026-11-20-run31-provider-resilience-integration.md
+docs/dogfood/2026-11-20-run33-retry-resilience-integration.md
+docs/dogfood/2026-11-20-run34-abandon-resume-integration.md
+docs/dogfood/2026-11-23-run35-fallback-auth-integration.md
+docs/dogfood/2026-11-26-150341-install-harvest.md
+docs/dogfood/2026-12-07-232913-mcp-consumer.md
+docs/dogfood/2026-12-07-235921-mcp-partial.md
+docs/dogfood/2026-12-07-run36-mcp-integration.md
+docs/dogfood/2026-12-08-034727-integration.md
+docs/dogfood/2026-12-08-040154-integration.md
+docs/dogfood/2026-12-08-041650-integration.md
+docs/dogfood/2026-12-08-042804-integration.md
+docs/dogfood/2026-12-08-045624-integration.md
+docs/dogfood/2026-12-08-053200-integration.md
+docs/dogfood/2026-12-08-060113-integration.md
+docs/dogfood/2026-12-08-062436-integration.md
+docs/dogfood/2026-12-08-064618-integration.md
+docs/dogfood/2026-12-08-072229-integration.md
+docs/dogfood/2026-12-08-104414-integration.md
+docs/dogfood/2026-12-08-112446-integration.md
+docs/dogfood/2026-12-08-integration.md
+docs/dogfood/diagnostics.md
+
+==============================================================================
+1b. THE CONTRACT THE FILES VIOLATE (docs/REPO_LAYOUT.md)
+==============================================================================
+
+$ grep -n 'memory-bank' -A 6 docs/REPO_LAYOUT.md
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315]
+rc=0
+--- stdout ---
+22:| `.memory-bank/` | Current project context (brief, product/active/tech/system context, progress) — refreshed with each release (see *Intentional exceptions*) |
+23-| `.vfs/` | Hilo manifest (`.vfs/graph/` is local cache and is gitignored) |
+24-| `.actrc` | `act` local-CI runner config (runner-image pin) |
+25-| `.gitleaks.toml` | Secret-scanning config |
+26-| `.gitignore` | Ignore rules |
+27-| `Dockerfile`, `Dockerfile.dev`, `docker-compose.yml` | Container builds |
+28-| `pyproject.toml`, `uv.lock` | Packaging and the locked dependency set |
+--
+53:- **`.memory-bank/` is current context documentation, not an archive** (DOC-19).
+54-  Every file carries a `Current as of <date> · <version>` header and is refreshed
+55-  in the same wave as any change to the shipped surface, the version, or a
+56-  measured count; history is confined to the labelled *History* section of
+57:  `progress.md`. A `.memory-bank/` header whose version trails `pyproject.toml`
+58-  is a defect — fix the file, do not re-date it.
+59-- **No `_foreman_*.py` scratch files belong at the root.** Four tracked 33-byte
+60-  foreman run leftovers (the `_foreman_` prefix with `check_duckbrain`,
+61-  `check_scheduler`, `set_cooldown` and `verify_cooldown` suffixes — named
+62-  pattern-first here on purpose, so `git grep` for the removed paths stays empty
+63-  at HEAD) were deleted by CLN-1; keep foreman/fleet run scratch outside the
+
+==============================================================================
+2. GUARD COVERAGE FOR .memory-bank/ (none expected)
+==============================================================================
+
+$ git grep -ln 'memory-bank' -- tests/ scripts/ .github/
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315]
+rc=1
+
+==============================================================================
+3. CLI SURFACE ENUMERATED FROM THE PROBE TREE (click registry, in-process)
+==============================================================================
+
+chimera.__file__ = /home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315/src/chimera/__init__.py
+chimera.__version__ = 0.4.0
+binding_to_probe_tree = True
+subcommands (6): config, formations, mcp, models, run, serve
+  config: 
+  formations: 
+  mcp: 
+  models: 
+  run: -f/--formation -v/--verbose --quiet --json <prompt>
+  serve: --host --port
+root options: ['--version', '-f', '--formation', '-v', '--verbose', '--quiet', '--json', '-c', '--config', '--allow-custom-dag', '--dag', '--stage-models']
+
+$ git grep -c -F 'chimera mcp' README.md CONTRIBUTING.md docs/*.md
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315]
+rc=0
+--- stdout ---
+docs/dogfood/2026-08-13-integration.md:3
+docs/dogfood/2026-08-23-integration.md:1
+docs/dogfood/diagnostics.md:4
+
+$ git grep -n -F 'chimera-mcp' README.md docs/USAGE.md
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315]
+rc=0
+--- stdout ---
+README.md:40:chimera-mcp                                   # MCP tools for agents
+README.md:493:`chimera-mcp` runs the MCP server over stdio so AI agents (Hermes, Claude
+docs/USAGE.md:254:    command: chimera-mcp
+
+==============================================================================
+3b. IS `chimera mcp` A LIVE SURFACE? (handshake probe, scratch dir, no provider calls)
+==============================================================================
+
+$ python -m chimera config init (scratch dir)
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/scratch-140315]
+rc=2
+--- stdout ---
+error: chimera.yaml already exists. Use --force to overwrite it.
+--- stderr ---
+/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315/src/chimera/blocked_models.py:640: UserWarning: blocked-models state outside any repo checkout: falling back to the machine-scoped ~/.chimera/blocked-models.json. Runs from a repo checkout keep per-install state instead (set CHIMERA_BLOCKED_MODELS_PATH to pin a location).
+  shared_registry = ModelBlockRegistry()
+
+$ printf initialize-JSON | python -m chimera mcp  (stdio handshake)
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/scratch-140315]
+rc=0
+--- stdout ---
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"experimental":{},"prompts":{"listChanged":false},"resources":{"subscribe":false,"listChanged":false},"tools":{"listChanged":false}},"serverInfo":{"name":"chimera","version":"0.4.0"}}}
+--- stderr ---
+/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315/src/chimera/blocked_models.py:640: UserWarning: blocked-models state outside any repo checkout: falling back to the machine-scoped ~/.chimera/blocked-models.json. Runs from a repo checkout keep per-install state instead (set CHIMERA_BLOCKED_MODELS_PATH to pin a location).
+  shared_registry = ModelBlockRegistry()
+{"provider": "deepseek", "env_var": "DEEPSEEK_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T14:19:47.713311Z"}
+{"provider": "openrouter", "env_var": "OPENROUTER_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T14:19:47.713376Z"}
+{"provider": "zai", "env_var": "ZAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T14:19:47.713399Z"}
+{"source": "task-router", "path": "/home/kara/task-router/data/tables/models.jsonl", "providers": 22, "event": "registry_source_selected", "level": "info", "timestamp": "2026-12-08T14:19:47.750371Z"}
+{"age_s": 161, "providers": 329, "stale": false, "event": "provider_cache_hit", "level": "info", "timestamp": "2026-12-08T14:19:47.825364Z"}
+{"providers": 6, "models": 9161, "unattributed": 5329, "event": "provider_discovery_done", "level": "info", "timestamp": "2026-12-08T14:19:47.874092Z"}
+
+$ python -m chimera mcp --help
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/scratch-140315]
+rc=0
+--- stdout ---
+Usage: python -m chimera mcp [OPTIONS]
+
+  Run the MCP server over stdio.
+
+Options:
+  --help  Show this message and exit.
+--- stderr ---
+/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315/src/chimera/blocked_models.py:640: UserWarning: blocked-models state outside any repo checkout: falling back to the machine-scoped ~/.chimera/blocked-models.json. Runs from a repo checkout keep per-install state instead (set CHIMERA_BLOCKED_MODELS_PATH to pin a location).
+  shared_registry = ModelBlockRegistry()
+
+==============================================================================
+4. REPO CENSUSES (link / anchor / path-ref rot)
+==============================================================================
+
+$ doc_link_census.py .
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315]
+rc=0
+--- stdout ---
+root: /home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315
+markdown files scanned: 139 (excluded: .git, .gitreins, node_modules, .venv, venv, dist, build, target, .coding-hermes/board/evidence)
+dead relative links: 1
+distinct dead targets: 1
+  resolve by suffix swap [('.md', '.spec.md')]: 0   <- mechanical generator class
+  resolve neither way: 1   <- pages never captured; needs a manifest, not a rewrite
+by top-level path:
+        1  .github
+SAMPLE .github/PULL_REQUEST_TEMPLATE.md -> CONTRIBUTING.md  [no renamed sibling (never captured)]
+
+$ doc_anchor_census.py .
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315]
+rc=1
+--- stdout ---
+md files scanned: 47
+dead internal anchors: 3
+  docs/CONFIG.md -> #lock_dispatcher--lock_aggregator-what-a-locked-config-absorbs   [no heading slugs to 'lock_dispatcher--lock_aggregator-what-a-locked-config-absorbs']
+  docs/OPENAI_API.md -> #idempotency   [no heading slugs to 'idempotency']
+  docs/OPENAI_API.md -> #idempotency-on-v1chatcompletions   [no heading slugs to 'idempotency-on-v1chatcompletions']
+
+$ path_ref_census.py .
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315]
+rc=0
+--- stdout ---
+corpus files scanned: 48 (excluded: .coding-hermes, docs/acceptance, docs/decisions, docs/dogfood, docs/envelopes, docs/evidence, docs/registry-runs, docs/releases, docs/research, docs/reviews, docs/usage)
+path tokens resolved: 324
+
+DEAD repo-path references (12 distinct) — candidates, read each line before filing:
+  data/answers/2798-gitreins-tier2-time-cap-queue-contention-variant.json cited at .gitreins/COMPLETION-BUDGET.md:36
+  data/tables/models.jsonl                       cited at skills/chimera-usage/SKILL.md:1034
+  docs/design-decisions.md                       cited at docs/traceability-doctrine.md:23, docs/traceability-doctrine.md:120
+  docs/dogfood/2026-12-08-080744-integration.md  cited at skills/chimera-usage/SKILL.md:1629
+  docs/dogfood/2026-12-08-082656-integration.md  cited at skills/chimera-usage/SKILL.md:1631
+  tests/test_closeout_reuse.py                   cited at .gitreins/COMPLETION-BUDGET.md:140
+  tests/test_judge.py                            cited at .gitreins/JUDGE-LANE.md:207
+  tests/test_judge_tier2_grading.py              cited at .gitreins/JUDGE-LANE.md:208
+  tests/test_llm.py                              cited at .gitreins/JUDGE-LANE.md:206
+  tests/test_llm_gap074.py                       cited at .gitreins/JUDGE-LANE.md:207
+  tests/test_llm_lane_validation.py              cited at .gitreins/JUDGE-LANE.md:195, .gitreins/JUDGE-LANE.md:206
+  tests/test_poc78_llm_probe_and_cap.py          cited at .gitreins/JUDGE-LANE.md:208
+
+$ trace_marker_check.py <probe>
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315]
+rc=1
+--- stdout ---
+TRACE-MARKER VIOLATIONS in /home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315 (11):
+  - R2 evidence path does not resolve | DF-CHIMERA-V2-28:174 | .gitreins/history/2026-10-23/1eb0ef1a/verdict.json
+  - R2 evidence path does not resolve | QA-CHIMERA-V2-39:292 | .gitreins/history/2026-10-04/93202c9f/verdict.json
+  - R2 evidence path does not resolve | REV-CHIMERA-V2-20261005-1:305 | .gitreins/history/2026-10-06/67485484/verdict.json
+  - R2 evidence path does not resolve | REV-CHIMERA-V2-20261005-3:307 | .gitreins/history/2026-10-06/56efb209/verdict.json
+  - R2 evidence path does not resolve | DF-CHIMERA-V2-80:332 | .gitreins/history/2026-10-12/6b29e58b/verdict.json+tests/test_api.py+src/chimera/api/server.py
+  - R2 evidence path does not resolve | DOC-25:385 | .gitreins/history/2026-10-24/931e7b38/verdict.json
+  - R2 evidence path does not resolve | DOC-26:386 | .gitreins/history/2026-10-25/602da39c/verdict.json
+  - R2 evidence path does not resolve | QA-CHIMERA-V2-44:390 | .gitreins/history/2026-10-26/1e44eee5/verdict.json
+  - R2 evidence path does not resolve | DF-CHIMERA-V2-100:392 | .gitreins/history/2026-10-26/833810a1/verdict.json
+  - R2 evidence path does not resolve | DOC-39:526 | ~/.hermes/stand-in/docs/chimera-v2/docs-audit-2026-12-08-042859.md
+  - R2 evidence path does not resolve | DOC-40:527 | ~/.hermes/stand-in/docs/chimera-v2/docs-audit-2026-12-08-042859.md
+
+$ git grep close-out residue in reader-facing prose
+[cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-140315]
+rc=1
+
+==============================================================================
+5. BOARD OWNERSHIP CENSUS (all 576 rows, any field)
+==============================================================================
+
+rows parsed: 576
+token 'memory-bank': 1 -> DOC-19[complete]
+token '0.2.7': 37 -> DF-CHIMERA-0917-6[complete], DF-CHIMERA-V2-100[complete], DF-CHIMERA-V2-32[complete], DF-CHIMERA-V2-36[complete], DF-CHIMERA-V2-48[complete], DF-CHIMERA-V2-71[complete]
+token '2190': 1 -> DOC-64[pending]
+token 'chimera mcp': 2 -> CH-GAP-005[complete], CH-GAP-028[complete]
+
+DOC-19 (founder of the .memory-bank freshness mechanism) status/title:
+  complete | P4 | P4 — rot: the tracked .memory-bank/ context set is frozen at 2026-06-17 Phase 0 and contradicts HEAD (stale phase, a judge_model override key no code accepts, shipped features listed as non-goals)
+
+==============================================================================
+6. MEASURED DELTA (finding premise)
+==============================================================================
+
+claim in .memory-bank (all six files, line 3): 'Current as of 2026-10-19 - 0.2.7'
+published tip pyproject version: 0.4.0 (see section 1)
+stated test count 2190 vs collected at tip (see section 1 pytest line)
+stated latest dogfood run 24 (2026-10-15) vs newest tracked docs/dogfood entry (section 1)
+
