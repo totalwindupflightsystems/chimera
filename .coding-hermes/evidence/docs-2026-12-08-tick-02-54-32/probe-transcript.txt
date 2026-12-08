@@ -1,0 +1,116 @@
+# probe transcript chimera-v2-docs-2026-12-08-02-54-32
+Audited tip: origin/main (fetched this tick)
+
+$ git rev-parse origin/main HEAD
+398df19a89c9dc39d8e3885c439ebc4e20ff4ea0
+398df19a89c9dc39d8e3885c439ebc4e20ff4ea0
+rc=0
+
+$ git diff --stat ae65522..origin/main
+ .coding-hermes/dogfood-log.md                      | 18 +++++++++
+ .../family-census.txt                              | 12 ++++++
+ .../health-parity.txt                              |  6 +++
+ .../lineage-recheck.txt                            | 42 +++++++++++++++++++++
+ .../provenance-receipt.md                          | 43 ++++++++++++++++++++++
+ 5 files changed, 121 insertions(+)
+rc=0
+
+$ git grep -n 'unhealthy' origin/main -- docs/INTEGRATION.md | head -3
+origin/main:docs/INTEGRATION.md:105:| `GET` | `/v1/health` | Health check (healthy / degraded / unhealthy) |
+origin/main:docs/INTEGRATION.md:577:- `unhealthy` — no provider reachable. Expect failures (or circuit-open
+rc=0
+
+$ git show origin/main:.github/PULL_REQUEST_TEMPLATE.md | grep -n 'CONTRIBUTING.md' | head -3
+26:- [ ] I have read [CONTRIBUTING.md](CONTRIBUTING.md)
+rc=0
+
+$ git show origin/main:docs/CONFIG.md | grep -n 'lock_dispatcher--lock_aggregator' | head -3
+143:| `lock_dispatcher` | `bool` | `false` | If `true`, the dispatcher role keeps its configured model: a request's `dispatcher_model` is discarded (and reported — see [`lock_dispatcher` / `lock_aggregator`](#lock_dispatcher--lock_aggregator-what-a-locked-config-absorbs)) |
+rc=0
+
+$ git show origin/main:docs/INTEGRATION.md | grep -n '405' | head -3
+119:exist and returns **405** (`GET /web/sessions/{id}` is the per-session read,
+rc=0
+
+$ git show origin/main:CONTRIBUTING.md | grep -n '2000' | head -3
+19:# Unit tests (fast, offline — ~2000 tests, no API keys needed)
+rc=0
+
+$ git grep -c 'health_endpoint_budget_s' origin/main -- docs/CONFIG.md
+
+rc=1
+
+$ git grep -c 'health_endpoint_budget_s' origin/main -- src/chimera/api/server.py
+origin/main:src/chimera/api/server.py:8
+rc=0
+
+$ git grep -c 'X-Chimera-Timeout' origin/main -- docs/INTEGRATION.md
+
+rc=1
+
+$ git grep -nE '^(STATUS|TIER|EVIDENCE|RESIDUAL):' origin/main -- '*.md' ':!.coding-hermes/*' ':!docs/evidence/*' ':!docs/dogfood/*'
+
+rc=1
+
+$ git grep -c 'ch:trace row=' origin/main | awk -F: '{s+=$NF} END{print s}'
+290
+rc=0
+
+$ git grep -o 'commit=self' origin/main | wc -l
+0
+rc=0
+
+$ git grep -o 'commit=pending' origin/main | wc -l
+1
+rc=0
+
+$ git show origin/main:docs/REPO_LAYOUT.md | grep -n 'reports'
+
+rc=1
+
+$ git ls-tree -r --name-only origin/main reports/
+reports/dependency_review_2026-10-13.md
+reports/deps-refresh-20261029.md
+reports/model_sync_weekly.md
+reports/model_sync_weekly_20260919_archive.md
+rc=0
+
+$ git show origin/main:docs/REPO_LAYOUT.md | grep -n 'covers the root entries'
+5:this page covers the root entries and the exceptions a reader cannot infer from
+rc=0
+
+$ git show origin/main:docs/REPO_LAYOUT.md | grep -nE '^(#{1,4}) '
+1:# Repository layout
+8:## Tracked root entries
+33:## Intentional exceptions
+66:## Ignore-rule policy
+rc=0
+
+$ cat /home/kara/.hermes/stand-in/docs/chimera-v2/root-entries-this-tick.txt | wc -l
+31
+rc=0
+
+$ python3 board_owner_search_this_tick.py
+rows parsed: 515
+('CLN-1', 'complete', 'Repo hygiene: clean up project folder structure')
+('CH-GAP-057', 'complete', '[P2] bin/chimera-mcp-wrapper hardcodes a foreign-venv interpreter path (/home/kara/.hermes/hermes-agent/venv/b')
+('DOC-19', 'complete', 'P4 — rot: the tracked .memory-bank/ context set is frozen at 2026-06-17 Phase 0 and contradicts HEAD (stale ph')
+('DOC-21', 'complete', 'P4 — the load-bearing litellm<1.100 pin and its freshness check (scripts/litellm_pin_check.py + litellm_pin_ch')
+('DOC-22', 'complete', 'P4 — rot: specs/architecture.md teaches model ids and category keys the shipped service rejects (12 stale id l')
+('DOC-23', 'complete', 'P5 — specs/web-ui.md is an unmarked one-off build brief whose Current State route list omits the shipped DELET')
+REPO_LAYOUT hits: 6
+rc=0
+
+$ python3 ~/.hermes/scripts/board_next_id.py /home/kara/chimera-v2/.coding-hermes/board/tasks.jsonl DOC
+DOC-37
+rc=0
+
+$ grep -c '"id":"DOC-37"' /home/kara/chimera-v2/.coding-hermes/board/tasks.jsonl; grep -c '"id": "DOC-37"' /home/kara/chimera-v2/.coding-hermes/board/tasks.jsonl
+0
+0
+rc=1
+
+$ git ls-tree --name-only origin/main | grep -vxF <the 30 entries REPO_LAYOUT names>
+reports
+rc=0
+
