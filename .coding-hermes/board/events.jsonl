@@ -1400,3 +1400,4 @@
 {"id": 3163, "timestamp": "2026-12-08T02:05:36Z", "event_type": "task_created", "task_id": "CHIMERA-V2-REVIEW-012", "actor": "foreman", "tick_number": null, "detail": "{\"id\":\"CHIMERA-V2-REVIEW-012\",\"status\":\"pending\"}"}
 {"id": 3164, "timestamp": "2026-12-08T02:30:09Z", "event_type": "task_created", "task_id": "DOC-35", "actor": "foreman", "tick_number": null, "detail": "{\"id\":\"DOC-35\",\"status\":\"pending\"}"}
 {"id": 3165, "timestamp": "2026-12-08T02:30:46Z", "event_type": "task_created", "task_id": "DOC-36", "actor": "foreman", "tick_number": null, "detail": "{\"id\":\"DOC-36\",\"status\":\"pending\"}"}
+{"id": 3166, "timestamp": "2026-12-08T02:40:38Z", "event_type": "task_created", "task_id": "QA-CHIMERA-V2-53", "actor": "dogfood", "tick_number": null, "detail": "{\"id\":\"QA-CHIMERA-V2-53\",\"status\":\"pending\"} (dogfood tick chimera-v2-dogfood-2026-12-08-02-03-30: row landed by sibling harvest e8bc7fb; creation event appended at closeout)"}

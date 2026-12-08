@@ -1,0 +1,16 @@
+TARGET-BINDING repo=/home/kara/chimera-v2
+  target=<unset>
+  runner=<unset>
+  repo-identity=chimera (source=origin-remote)
+  evidence-project=chimera
+  verdict=bound
+→ QA LAUNCH project: chimera — detached battery on bunker-mvp (ttl 4h)
+→ agent=bf09491e @ bunker-mvp (tailscale)
+→ CELL fresh-install: sync repo → ~/qa-chimera
+/home/kara/.hermes/scripts/bunker-qa.sh: line 2160: with:: command not found
+/home/kara/.hermes/scripts/bunker-qa.sh: line 2160: with:: command not found
+→ QA launch complete — no cells waited on locally (phase B: collect --evidence /tmp/bunker-qa-evidence-20261208T020738Z-3714475.jsonl)
+Total time: ? | Passed: 0 | Failed: 0 | Audited: 0 | Findings: 0 | NotVerified: 0 — NOTHING AUDITED (0 cells with a verdict; wrapper steps do not count)
+LAUNCHED agent=bf09491e evidence=/tmp/bunker-qa-evidence-20261208T020738Z-3714475.jsonl
+TARGET-PROJECT=chimera
+EVIDENCE_SHA256=4d384d1d28783785917e65a5689bd30823510bef40f77989cc43980adb472d4e
