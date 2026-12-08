@@ -1,0 +1,49 @@
+DF-CHIMERA-V2-125 re-measurement — ops tick chimera-v2-ops-2026-12-07-23-53-41
+Actor: chimera-v2-ops. Probes bound to published revision origin/main 9694e24 (git describe v0.3.0-90-g9694e24).
+
+PREMISE SHIFT: row filed 2026-11-20 against PyPI latest 0.2.9 (129 commits behind HEAD, no metrics surface).
+v0.3.0 was cut 2026-11-21 (RELEASE-CUT-2026-11-21) and IS on PyPI today.
+PyPI latest, measured: curl -s https://pypi.org/pypi/chimera-deliberation/json | jq -r '.info.version' -> 0.3.0.
+
+ARM 1 (documented deployment serves /metrics) — PASS.
+Documented deploy step run verbatim on spare port (documented CHIMERA_PORT knob, compose maps both sides):
+  CHIMERA_PORT=8791 docker compose --project-directory <worktree at 9694e24> -p chimera-df125 up -d --build
+  -> "Successfully installed ... chimera-deliberation-0.3.0 ..." (documented floor >=0.2.0 now resolves 0.3.0)
+  curl -s -o /dev/null -w 'http=%{http_code} bytes=%{size_download}' localhost:8791/metrics -> http=200 bytes=1925
+  first line: "# HELP chimera_requests_total HTTP requests served, by route template and status class."
+  NOT {"detail":"Not Found"}.
+
+ARM 4 (deployed image self-identifies) — PASS.
+  curl -s localhost:8791/v1/health -> "commit":"v0.3.0","version":"0.3.0"
+  status "degraded" is the honest credential-less state (error_class=missing_credentials on all 5 configured providers); no container keys by design.
+
+ARM 3 (scrape target yields real samples) — PASS.
+  curl -s -o /dev/null -w '%{http_code}' localhost:8791/v1/models -> 200
+  curl -s localhost:8791/metrics | grep chimera_requests_total ->
+    chimera_requests_total{method="GET",route="/v1/health",status="2xx"} 1
+    chimera_requests_total{method="GET",route="/v1/health/live",status="2xx"} 4
+    chimera_requests_total{method="GET",route="/v1/models",status="2xx"} 1
+
+ARM 2 (floor pin/assert, proven red) — UNMET ON MAIN; BRANCH FIX BUILT, NEGATIVE BUILD NOT PROVEN.
+  Dockerfile at 9694e24 still pins "chimera-deliberation[full]>=0.2.0" — below the surface floor.
+  Negative control (stale-index simulation, throwaway container, pip dry-run — no state change):
+    docker run --rm --entrypoint pip chimera-df125-chimera:latest install --dry-run --no-cache-dir 'chimera-deliberation[full]>=0.3.0,<0.3.0'
+    -> ERROR: No matching distribution found ... exit 1. This contradictory constraint demonstrates pip rejection only; it is not a stale-index Docker build test, so the required negative-build arm remains unverified.
+
+ARM 5 (route named in one place) — UNMET ON MAIN, FIX BUILT.
+  docs/operations.md Container section at 9694e24 does not name the served release; Dockerfile header neither.
+
+FIX (held back from main; foreman wave manifest lists another task as dispatched; live judge status was not independently verified):
+  branch ops/df125-deploy-floor, commit a117c9293766d3b736b95350d6ee40f032b3b28d, pushed to origin (verified: rev-parse origin/ops/df125-deploy-floor == a117c92).
+  Dockerfile: floor >=0.2.0 -> >=0.3.0 + header documents the red path and the verify command.
+  docs/operations.md: Container deploy section names the served release (latest published, floor >=0.3.0) + verification.
+  Guard on a117c92: GitReins Tier 1 secrets scan PASS (gitleaks clean); DEGRADED PASS disclosed — lint/tests/static_analysis/lsp lanes graded nothing (Dockerfile+md diff matches none of their staged-file selectors; pylsp not installed). Not evidence the whole tree passes; a Dockerfile+md diff touches no Python.
+  Rebuild proof on the branch: floor >=0.3.0 build GREEN (installs 0.3.0), /metrics 200 with 3 emitting HELP families (chimera_retries_total emits on first retry; family declared in the exposition code).
+  Durable worktree: /home/kara/chimera-v2-wt-df125-deploy-floor.
+
+TEARDOWN (test stack only; live chimera.service untouched):
+  docker compose -p chimera-df125 down --rmi local --volumes -> container/image/network removed.
+  ss -ltn | grep 8791 -> no matches (port clean).
+  systemctl show chimera.service -p MainPID -p ActiveState -p NRestarts -> 443609 / active / 0 (identical to the 22:48 wave manifest's ownership receipt; no restart performed).
+
+RESIDUAL CONTEXT (not this row's arms): git describe reports v0.3.0-90 at measured revision 9694e24; that counts commits, not necessarily product commits.
