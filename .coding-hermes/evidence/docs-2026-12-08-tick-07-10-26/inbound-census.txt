@@ -1,0 +1,24 @@
+corpus files: 36   internal edges: 75
+
+--- ZERO inbound internal refs ---
+  .github/ISSUE_TEMPLATE/bug_report.md
+  .github/ISSUE_TEMPLATE/feature_request.md
+  .github/PULL_REQUEST_TEMPLATE.md
+  .gitreins/COMPLETION-BUDGET.md
+  .gitreins/JUDGE-LANE.md
+  .gitreins/history/2026-06-21/a28de1c0/summary.md
+  .gitreins/history/2026-06-21/b5aba7fe/summary.md
+  .gitreins/history/2026-06-21/c1050e77/summary.md
+  .gitreins/history/2026-06-22/64f4250b/summary.md
+  SECURITY.md
+  docs/README_RELEASE_REVIEW_2026-10-27.md
+  src/chimera/web/static/vendor/README.md
+orphan count: 12
+
+--- CONTROL pages (must show inbound refs) ---
+  README.md: 1 inbound ['docs/README.md']
+
+--- decision rule ---
+A zero is a finding only when (a) the corpus excluded non-reader trees, (b) the control
+shows hits, and (c) no excluded corpus is the page's intended home. State the exclusion
+list in the row so the worker can re-run the same census.

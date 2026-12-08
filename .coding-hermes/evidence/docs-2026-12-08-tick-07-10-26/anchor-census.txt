@@ -1,0 +1,5 @@
+md files scanned: 47
+dead internal anchors: 3
+  docs/CONFIG.md -> #lock_dispatcher--lock_aggregator-what-a-locked-config-absorbs   [no heading slugs to 'lock_dispatcher--lock_aggregator-what-a-locked-config-absorbs']
+  docs/OPENAI_API.md -> #idempotency   [no heading slugs to 'idempotency']
+  docs/OPENAI_API.md -> #idempotency-on-v1chatcompletions   [no heading slugs to 'idempotency-on-v1chatcompletions']

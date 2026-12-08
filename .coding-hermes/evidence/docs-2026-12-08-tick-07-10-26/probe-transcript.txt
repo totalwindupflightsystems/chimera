@@ -1,0 +1,69 @@
+PROBE TRANSCRIPT — chimera-v2 docs audit tick chimera-v2-docs-2026-12-08-07-10-26
+tip: 72511bcc27c3b5381701986af77d62a9596b1179  (dogfood: ch:trace commit=431bc04 for run 55 (delta))
+worktree: /home/kara/.hermes/stand-in/docs/chimera-v2/tick-2026-12-08-07-10-26/wt (clean detached worktree at origin/main)
+
+=== 1. SECURITY.md supported-versions table vs shipped version
+$ sed -n "1,8p" SECURITY.md
+# Security Policy
+
+## Supported Versions
+
+| Version | Supported |
+|---------|-----------|
+| 0.1.x   | ✅        |
+
+$ grep -n "^version" pyproject.toml
+7:version = "0.4.0"
+$ grep -nE "^## \[0\." CHANGELOG.md | head -4
+7:## [0.4.0] — 2026-11-30
+37:## [0.3.0] — 2026-11-21
+71:## [0.2.9] — 2026-10-30
+83:## [0.2.8] — 2026-10-25
+
+=== 2. surface -> docs corpus diff (CLI verbs, routes, MCP tools, env keys)
+summary: every derived token has >=1 reader-corpus mention (see surface-output.json, diff-output.json, env-corpus.json beside this transcript)
+
+=== 3. link census
+$ doc_link_census.py probe => dead relative links: 1 (DOC-31 owns)
+dead relative links: 1
+distinct dead targets: 1
+
+=== 4. anchor census (canonical repo, HEAD)
+$ doc_anchor_census.py /home/kara/chimera-v2 => dead internal anchors: 3 (DOC-32 owns)
+dead internal anchors: 3
+  docs/CONFIG.md -> #lock_dispatcher--lock_aggregator-what-a-locked-config-absorbs   [no heading slugs to 'lock_dispatcher--lock_aggregator-what-a-locked-config-absorbs']
+  docs/OPENAI_API.md -> #idempotency   [no heading slugs to 'idempotency']
+  docs/OPENAI_API.md -> #idempotency-on-v1chatcompletions   [no heading slugs to 'idempotency-on-v1chatcompletions']
+
+=== 5. pytest collection at probe tip (DOC-34 premise re-measure)
+$ .venv/bin/python -m pytest tests --collect-only -q (probe archive at 419b914)
+
+2428 tests collected in 6.03s
+
+=== 6. open DOC-row premise re-verification at tip 72511bc
+$ sed -n "19p" CONTRIBUTING.md
+# Unit tests (fast, offline — ~2000 tests, no API keys needed)
+$ sed -n "118,119p" docs/INTEGRATION.md
+`/web/sessions` is **POST-only** — a `GET /web/sessions` listing does not
+exist and returns **405** (`GET /web/sessions/{id}` is the per-session read,
+$ grep -c health_endpoint_budget docs/CONFIG.md
+0
+(rc=1 — 0 hits: DOC-35 premise holds)
+$ grep -nE "^(  )?(speed|quick-panel):" chimera.yaml.example
+39:  speed:
+55:  quick-panel:
+$ grep -cE "speed|quick-panel" docs/CONFIG.md
+0
+(rc=1 — 0 hits: DOC-38 premise holds)
+$ sed -n "58,59p" Dockerfile
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+    CMD curl -f http://localhost:${CHIMERA_PORT:-8765}/v1/health/live || exit 1
+$ sed -n "149p" docs/operations.md
+`/health` is what the container healthcheck uses; use `/v1/health/ready` in a
+$ sed -n "233,234p" docs/operations.md
+(`.chimera/blocked-models.json`), which is regenerable from traffic, and the
+sessions directory for the web UI, which is scratch.
+
+=== 7. docs-index gate at HEAD (canonical checkout)
+$ bash scripts/check_docs_index.sh (canonical dir)
+✓ docs index: no dogfood log added in this commit

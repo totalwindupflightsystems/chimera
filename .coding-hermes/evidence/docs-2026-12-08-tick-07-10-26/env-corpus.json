@@ -1,0 +1,332 @@
+{
+ "corpus_files": 49,
+ "candidates": {
+  "CHIMERA_AGGREGATOR": {
+   "docs": [
+    "README.md"
+   ],
+   "source": [
+    "Dockerfile",
+    "docker-compose.yml",
+    "src/chimera/config.py"
+   ]
+  },
+  "CHIMERA_DISPATCHER": {
+   "docs": [
+    ".gitreins/history/2026-06-21/b5aba7fe/summary.md",
+    "README.md"
+   ],
+   "source": [
+    "Dockerfile",
+    "docker-compose.yml",
+    "src/chimera/config.py"
+   ]
+  },
+  "CHIMERA_WORKER": {
+   "docs": [
+    "README.md"
+   ],
+   "source": [
+    "Dockerfile",
+    "docker-compose.yml",
+    "src/chimera/config.py"
+   ]
+  },
+  "CHIMERA_HOST": {
+   "docs": [
+    ".gitreins/history/2026-06-21/b5aba7fe/summary.md",
+    "README.md",
+    "docs/INTEGRATION.md"
+   ],
+   "source": [
+    "Dockerfile",
+    "Dockerfile.dev",
+    "docker-compose.yml",
+    "src/chimera/cli/main.py",
+    "src/chimera/config.py"
+   ]
+  },
+  "CHIMERA_PORT": {
+   "docs": [
+    "CHANGELOG.md",
+    "README.md",
+    "docs/INTEGRATION.md",
+    "docs/operations.md",
+    "docs/releases/v0.3.0-notes.md"
+   ],
+   "source": [
+    "Dockerfile",
+    "Dockerfile.dev",
+    "docker-compose.yml",
+    "src/chimera/cli/main.py",
+    "src/chimera/config.py"
+   ]
+  },
+  "CHIMERA_LOG_LEVEL": {
+   "docs": [
+    ".gitreins/history/2026-06-21/b5aba7fe/summary.md",
+    "README.md"
+   ],
+   "source": [
+    "Dockerfile",
+    "docker-compose.yml",
+    "src/chimera/config.py"
+   ]
+  },
+  "CHIMERA_API_KEY": {
+   "docs": [
+    "AGENTS.md",
+    "README.md",
+    "docs/CONFIG.md",
+    "docs/INTEGRATION.md",
+    "docs/SECURITY.md",
+    "docs/USAGE.md",
+    "docs/operations.md",
+    "skills/chimera-usage/SKILL.md",
+    "specs/web-ui.md"
+   ],
+   "source": [
+    "scripts/smoke_live.py",
+    "src/chimera/api/dependencies.py",
+    "src/chimera/api/server.py"
+   ]
+  },
+  "CHIMERA_AUTH_ENABLED": {
+   "docs": [
+    ".gitreins/history/2026-06-21/b5aba7fe/summary.md",
+    "README.md",
+    "docs/CONFIG.md",
+    "docs/INTEGRATION.md",
+    "skills/chimera-usage/SKILL.md"
+   ],
+   "source": [
+    "Dockerfile",
+    "docker-compose.yml",
+    "src/chimera/api/server.py",
+    "src/chimera/config.py"
+   ]
+  },
+  "CHIMERA_RATE_LIMIT_ENABLED": {
+   "docs": [
+    ".gitreins/history/2026-06-21/b5aba7fe/summary.md",
+    "README.md",
+    "docs/CONFIG.md"
+   ],
+   "source": [
+    "Dockerfile",
+    "docker-compose.yml",
+    "src/chimera/config.py"
+   ]
+  },
+  "CHIMERA_AUTO_ALLOW_ALL_CATALOG": {
+   "docs": [
+    "README.md",
+    "docs/CONFIG.md",
+    "skills/chimera-usage/SKILL.md"
+   ],
+   "source": [
+    "src/chimera/config.py"
+   ]
+  },
+  "CHIMERA_CONFIG": {
+   "docs": [
+    "AGENTS.md",
+    "README.md",
+    "docs/REPO_LAYOUT.md",
+    "skills/chimera-usage/SKILL.md"
+   ],
+   "source": [
+    "Dockerfile",
+    "Dockerfile.dev",
+    "scripts/bandit_lite.py",
+    "scripts/probe_mcp_stdio.py",
+    "scripts/quickstart_battery.py",
+    "scripts/release_content_check.py",
+    "src/chimera/api/server.py",
+    "src/chimera/cli/main.py",
+    "src/chimera/config.py",
+    "src/chimera/mcp/server.py"
+   ]
+  },
+  "CHIMERA_TASK_ROUTER_MODELS_PATH": {
+   "docs": [
+    "docs/CONFIG.md",
+    "skills/chimera-usage/SKILL.md"
+   ],
+   "source": [
+    "scripts/model_sync.py",
+    "src/chimera/provider_discovery.py",
+    "src/chimera/task_router_registry.py"
+   ]
+  },
+  "CHIMERA_BASE_URL": {
+   "docs": [
+    "README.md",
+    "docs/USAGE.md"
+   ],
+   "source": [
+    "scripts/smoke_live.py"
+   ]
+  },
+  "OPENROUTER_API_KEY": {
+   "docs": [
+    "CONTRIBUTING.md",
+    "README.md",
+    "docs/CONFIG.md",
+    "docs/INTEGRATION.md",
+    "docs/USAGE.md"
+   ],
+   "source": [
+    "scripts/probe_mcp_stdio.py",
+    "scripts/start.sh",
+    "src/chimera/api/server.py",
+    "src/chimera/config.py",
+    "src/chimera/task_router_registry.py"
+   ]
+  },
+  "DEEPSEEK_API_KEY": {
+   "docs": [
+    "AGENTS.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "README.md",
+    "docs/CONFIG.md",
+    "docs/INTEGRATION.md",
+    "docs/LOCAL_CI.md",
+    "skills/chimera-usage/SKILL.md"
+   ],
+   "source": [
+    "Dockerfile",
+    "Dockerfile.dev",
+    "scripts/compat-smoke.sh",
+    "scripts/model_sync.py",
+    "scripts/model_sync_cron.py",
+    "scripts/probe_mcp_stdio.py",
+    "scripts/start.sh",
+    "src/chimera/api/server.py",
+    "src/chimera/cli/main.py",
+    "src/chimera/config.py",
+    "src/chimera/dispatcher.py",
+    "src/chimera/engine.py",
+    "src/chimera/gateway.py",
+    "src/chimera/task_router_registry.py"
+   ]
+  },
+  "ZAI_API_KEY": {
+   "docs": [
+    ".gitreins/JUDGE-LANE.md",
+    "docs/CONFIG.md",
+    "reports/model_sync_weekly_20260919_archive.md"
+   ],
+   "source": [
+    "scripts/compat-smoke.sh",
+    "src/chimera/api/server.py",
+    "src/chimera/config.py",
+    "src/chimera/gateway.py"
+   ]
+  },
+  "GEMINI_API_KEY": {
+   "docs": [
+    "README.md",
+    "docs/CONFIG.md"
+   ],
+   "source": [
+    "scripts/compat-smoke.sh",
+    "scripts/start.sh",
+    "src/chimera/api/server.py",
+    "src/chimera/config.py",
+    "src/chimera/task_router_registry.py"
+   ]
+  },
+  "ACME_TOKEN": {
+   "docs": [
+    "docs/CONFIG.md"
+   ],
+   "source": [
+    "src/chimera/config.py"
+   ]
+  }
+ },
+ "stale_check": {
+  "ACME_API_KEY": {
+   "docs": [
+    "docs/CONFIG.md"
+   ],
+   "source": [
+    "src/chimera/config.py"
+   ]
+  },
+  "API_SERVER_KEY": {
+   "docs": [
+    "README.md",
+    "docs/CONFIG.md",
+    "skills/chimera-usage/SKILL.md"
+   ],
+   "source": []
+  },
+  "DEFAULT_QUOTA_BLOCK_COOLDOWN_S": {
+   "docs": [
+    "docs/CONFIG.md"
+   ],
+   "source": [
+    "src/chimera/blocked_models.py"
+   ]
+  },
+  "MODEL_ID_MAP": {
+   "docs": [
+    "docs/CONFIG.md"
+   ],
+   "source": [
+    "src/chimera/provider_discovery.py"
+   ]
+  },
+  "PATH_PATTERNS": {
+   "docs": [
+    "docs/CONFIG.md",
+    "specs/architecture.md"
+   ],
+   "source": [
+    "scripts/model_sync.py",
+    "src/chimera/selector.py"
+   ]
+  },
+  "TASK_ROUTER_HOME": {
+   "docs": [
+    "docs/CONFIG.md",
+    "skills/chimera-usage/SKILL.md"
+   ],
+   "source": [
+    "src/chimera/task_router_registry.py"
+   ]
+  },
+  "OPENAI_API_KEY": {
+   "docs": [
+    "README.md",
+    "docs/CLI_PROXY.md",
+    "docs/CONFIG.md"
+   ],
+   "source": [
+    "src/chimera/api/server.py",
+    "src/chimera/config.py",
+    "src/chimera/gateway.py",
+    "src/chimera/task_router_registry.py"
+   ]
+  }
+ },
+ "controls": {
+  "CHIMERA_PORT": [
+   "CHANGELOG.md",
+   "README.md",
+   "docs/INTEGRATION.md",
+   "docs/operations.md",
+   "docs/releases/v0.3.0-notes.md"
+  ],
+  "OPENROUTER_API_KEY": [
+   "CONTRIBUTING.md",
+   "README.md",
+   "docs/CONFIG.md",
+   "docs/INTEGRATION.md",
+   "docs/USAGE.md"
+  ]
+ }
+}
