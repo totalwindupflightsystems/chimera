@@ -1,0 +1,5 @@
+# live-deploy leg, fetched 2026-12-08T02:58:37ZZ
+GET http://127.0.0.1:8765/health -> {"status":"alive","uptime_models":45,"commit":"f708e92","version":"0.4.0"}
+parsed: status=alive commit=f708e92 version=0.4.0 uptime_models=45
+expanded commit: f708e921182e54e712a9b6f9720488e33e3dc74f
+merge-base --is-ancestor f708e92 HEAD rc=0 (ANCESTOR)

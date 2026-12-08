@@ -1,0 +1,17 @@
+# perf numbers re-derived by run-43's own queries from the committed bundle, 2026-12-08T02:58:37ZZ
+warm_live.json: keys=['aggregator_model', 'answer', 'answer_degraded', 'answer_degraded_reason', 'answer_error', 'trace', 'worker_outputs']
+  trace keys=['aggregator', 'aggregator_fallbacks', 'aggregator_model', 'answer_stage_id', 'credential_sources', 'degraded_reasons', 'discarded_overrides', 'dispatch', 'dispatch_fallback_reason', 'dispatch_note', 'dispatch_repairs', 'formation', 'iteration_count', 'request_id', 'source', 'stages', 'total_cost', 'total_duration_ms', 'total_tokens', 'worker_failures', 'workers']
+  total_duration_ms=147631 total_cost=0.012823
+  dispatch.latency_ms=3851 dispatch.model=deepseek/deepseek-v4-flash
+  stage ?: latency_ms=77478 model=hermes/glm-5.3-flash
+  stage ?: latency_ms=66298 model=hermes/glm-5.3-flash
+  answer present: 31 chars
+cold.json: keys=['aggregator_model', 'answer', 'answer_degraded', 'answer_degraded_reason', 'answer_error', 'trace', 'worker_outputs']
+  trace keys=['aggregator', 'aggregator_fallbacks', 'aggregator_model', 'answer_stage_id', 'credential_sources', 'degraded_reasons', 'discarded_overrides', 'dispatch', 'dispatch_fallback_reason', 'dispatch_note', 'dispatch_repairs', 'formation', 'iteration_count', 'request_id', 'source', 'stages', 'total_cost', 'total_duration_ms', 'total_tokens', 'worker_failures', 'workers']
+  total_duration_ms=6772 total_cost=0.0
+  dispatch.latency_ms=5674 dispatch.model=deepseek/deepseek-v4-flash
+  stage ?: latency_ms=763 model=openrouter/qwen/qwen3.7-max
+  stage ?: latency_ms=111 model=openrouter/qwen/qwen3.7-max
+  answer present: 871 chars
+
+run-34 stub-floor evidence present at HEAD: yes (3316 bytes)

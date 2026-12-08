@@ -1,0 +1,15 @@
+# measured 2026-12-08T02:58:37ZZ
+HEAD...origin/main (left-right): 0	0
+HEAD = 398df19a89c9dc39d8e3885c439ebc4e20ff4ea0
+origin/main = 398df19a89c9dc39d8e3885c439ebc4e20ff4ea0
+run41 battery tested_sha resolves = ad919a58a62d703839b4c15e05aba00707b75927
+
+git diff --stat 9a679a5..HEAD -- src/ scripts/ tests/ pyproject.toml Dockerfile Dockerfile.cas Makefile
+rc=0 output:
+(EMPTY — product paths byte-identical)
+
+git diff --stat ad919a58..HEAD -- src/ scripts/ tests/ pyproject.toml Dockerfile Dockerfile.cas Makefile
+rc=0 output:
+(EMPTY — product paths byte-identical)
+
+commits since run42 tip aee4db5: 398df19 docs(dogfood): correct run-42 ch:trace commit=pending to commit=aee4db5 (tick chimera-v2-dogfood-2026-12-08-02-43-54)

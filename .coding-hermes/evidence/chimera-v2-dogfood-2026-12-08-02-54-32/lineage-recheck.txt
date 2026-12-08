@@ -1,0 +1,39 @@
+== lineage rows (committed blob at origin/main) ==
+DF-CHIMERA-V2-134	status=pending	worktree=null	branch=null
+DF-CHIMERA-V2-135	status=complete	worktree=/home/kara/worktrees/chimera-v2-DF-CHIMERA-V2-135	branch=wt/DF-CHIMERA-V2-135
+DF-CHIMERA-V2-136	status=pending	worktree=null	branch=null
+DF-CHIMERA-V2-137	status=pending	worktree=null	branch=null
+DF-CHIMERA-V2-138	status=pending	worktree=null	branch=null
+DF-CHIMERA-V2-139	status=pending	worktree=null	branch=null
+DF-CHIMERA-V2-140	status=pending	worktree=null	branch=null
+DF-CHIMERA-V2-141	status=pending	worktree=null	branch=null
+DF-CHIMERA-V2-142	status=pending	worktree=null	branch=null
+DF-CHIMERA-V2-143	status=pending	worktree=null	branch=null
+SKIPPED-INSTALL-CHIMERA-V2-22	status=pending	worktree=null	branch=null
+QA-CHIMERA-V2-53	status=pending	worktree=null	branch=null
+CHIMERA-V2-REVIEW-011	status=pending	worktree=null	branch=null
+CHIMERA-V2-REVIEW-012	status=pending	worktree=null	branch=null
+
+== evidence pointer resolution (git cat-file -e at origin/main) ==
+OK	DF-CHIMERA-V2-134	.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/run34-results.txt
+OK	DF-CHIMERA-V2-135	docs/README.md
+OK	DF-CHIMERA-V2-135	docs/dogfood/2026-11-20-run33-retry-resilience-integration.md
+DEAD	DF-CHIMERA-V2-135	docs/dogfood/2026-11-20-run33-retry-resilience-integration.md is referenced nowhere
+DEAD	DF-CHIMERA-V2-135	docs/dogfood/ run log staged without its docs/README.md line
+OK	DF-CHIMERA-V2-135	docs/dogfood/2026-11-20-run34-abandon-resume-integration.md
+OK	DF-CHIMERA-V2-135	.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/usage-section.md
+OK	DF-CHIMERA-V2-136	docs/CONFIG.md
+DEAD	DF-CHIMERA-V2-136	.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/cli-cold.out The no-config refusal 
+OK	DF-CHIMERA-V2-137	.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/
+OK	DF-CHIMERA-V2-138	.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/cold.json
+DEAD	DF-CHIMERA-V2-139	.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/warm_live.json 
+OK	DF-CHIMERA-V2-140	.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/warm_live.json
+DEAD	DF-CHIMERA-V2-141	.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/server_curls.txt. GET / on a default chimera serve must serve the web UI 
+DEAD	DF-CHIMERA-V2-142	.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/server_curls.txt. Every path the served /openapi.json advertises must answer non-route-404 for its documented method 
+OK	DF-CHIMERA-V2-143	.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/server_curls.txt
+DEAD	QA-CHIMERA-V2-53	.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-03-30/battery-tally.txt 
+
+pointers checked=17 dead=7
+
+## Rig correction (appended post-run)
+The 7 "DEAD" lines above are extraction artifacts: the pointer regex character class ([\w\-. /]+) includes spaces, so trailing prose rode into each path (e.g. "battery-tally.txt " with a trailing space). Direct git cat-file -e at origin/main proves every real path resolves: battery-tally.txt OK (ls-tree of .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-03-30/ shows all 5 files), and the prose fragments are not paths. Real dead-pointer count = 0.

@@ -1,0 +1,27 @@
+# scheduler family census, 2026-12-08T02:58:37ZZ, db ~/.hermes/coding-hermes/scheduler.db
+projects rc=0
+chimera-v2-docs|1|cooldown|604800||
+chimera-v2-dogfood|1|cooldown|259200||
+chimera-v2-foreman|1|tasks|3600||
+chimera-v2-ops|1||86400||
+chimera-v2-perf|1||604800||
+chimera-v2-pm|1|cooldown|86400||
+chimera-v2-qa|1|cooldown|43200||
+chimera-v2-readme|1|cooldown|604800||
+chimera-v2-releng|1|cooldown|86400||
+chimera-v2-review|1|cooldown|604800||
+chimera-v2-sync|1|cooldown|21600||
+
+-- dogfood-family tick rows (desc) --
+chimera-v2-dogfood|running|2026-12-07T21:54:32-05:00|
+chimera-v2-dogfood|completed|2026-12-07T21:43:54-05:00|2026-12-07T21:52:36-05:00
+chimera-v2-dogfood|completed|2026-12-07T21:03:30-05:00|2026-12-07T21:43:32-05:00
+chimera-v2-dogfood|completed|2026-12-07T20:44:29-05:00|2026-12-07T21:00:06-05:00
+chimera-v2-dogfood|completed|2026-12-07T20:30:31-05:00|2026-12-07T20:43:06-05:00
+chimera-v2-dogfood|completed|2026-12-07T20:13:46-05:00|2026-12-07T20:26:42-05:00
+chimera-v2-dogfood|completed|2026-12-07T19:50:02-05:00|2026-12-07T20:10:49-05:00
+chimera-v2-dogfood|completed|2026-12-07T19:22:22-05:00|2026-12-07T19:49:44-05:00
+chimera-v2-dogfood|completed|2026-12-07T19:09:25-05:00|2026-12-07T19:22:02-05:00
+chimera-v2-dogfood|completed|2026-12-07T18:59:38-05:00|2026-12-07T19:08:05-05:00
+
+note: this fire = chimera-v2-dogfood-2026-12-08-02-54-32 (spawned 2026-12-07T21:54:32-05:00 = 02:54:32Z); prior label 02-43-54 completed 22 s before this one spawned — 9th delivery tonight vs configured cooldown_s 259200 (3 days); scheduler-plane fact, not diagnosed from inside the lane.

@@ -1,0 +1,53 @@
+== dispatch census ==
+  inbound:
+    unique timestamps = 0
+  turn_context:
+    2026-12-07 21:54:34,351  files=['agent.log']
+    unique timestamps = 1
+  delivery count (larger family; mirrored families do not sum) = 1
+== board files ==
+  tasks.jsonl: rows=515 unparsed=0 bytes=1501974 mtime=21:35:56
+  events.jsonl: rows=1403 unparsed=0 bytes=1436729 mtime=21:40:38
+  duplicate task ids: NONE
+  duplicate event ids (2; pre-existing benign legacy is expected): ['3053', 'None']
+== pending census == rows=52
+== evidence ==
+  RELEASE-PARITY-2026-11-16: files=1
+  chimera-v2-dogfood-2026-11-16-05-02-33: files=45
+  chimera-v2-dogfood-2026-11-20-06-01-48: files=81
+  chimera-v2-dogfood-2026-11-23-14-28-25: files=26
+  chimera-v2-dogfood-2026-12-08-00-22-22: files=13
+  chimera-v2-dogfood-2026-12-08-00-50-02: files=2
+  chimera-v2-dogfood-2026-12-08-01-13-45: files=4
+  chimera-v2-dogfood-2026-12-08-01-30-31: files=5
+  chimera-v2-dogfood-2026-12-08-01-44-27: files=3
+  chimera-v2-dogfood-2026-12-08-02-03-30: files=5
+  chimera-v2-dogfood-2026-12-08-02-43-54: files=4
+  chimera-v2-dogfood-2026-12-08-02-54-32: files=6
+  chimera-v2-foreman-2026-11-21-15-17-44: files=68
+  chimera-v2-ops-2026-11-16-07-14-04-PERF-1.json: files=0
+  chimera-v2-ops-2026-11-17-10-10-24-DF-CHIMERA-V2-108.json: files=0
+  chimera-v2-ops-2026-11-23-14-41-10-GUARD-MYPY-001.json: files=0
+  chimera-v2-ops-2026-11-26-04-22-46.md: files=0
+  chimera-v2-ops-2026-12-07-23-53-41: files=1
+  chimera-v2-ops-DF-CHIMERA-V2-134-20261129-1158-detail.json: files=0
+  chimera-v2-ops-DF-CHIMERA-V2-134-20261129-1158.md: files=0
+  chimera-v2-qa-2026-12-07-23-48-42: files=5
+  df108-quick-panel-trace.json: files=0
+  df120-ac5-tier2-mergegate-verdict.json: files=0
+  df120-live-gate-green-ac5.json: files=0
+  df120-live-gate-red-shipped-config.json: files=0
+  docs-2026-12-07-tick-23-24-00: files=1
+  docs-2026-12-08-tick-00-09-25: files=1
+  docs-2026-12-08-tick-02-01-52: files=1
+  qa-20261123T151626Z: files=26
+  qa-harness-QA-CHIMERA-V2-47: files=4
+  readme-2026-11-23-13-30-00: files=28
+  readme-sweep-2026-12-07-tick-22-52-04.md: files=0
+  release-readiness-2026-11-27.md: files=0
+  release-readiness-2026-12-07.md: files=0
+  committed evidence entries: 33
+== residue scan ==
+  /proc cmdline ~ 'chimera-v2' (self excluded): [(429138, '/usr/bin/bash -c _HERMES_RUNTIME_PASSTHROUGH_API_SERVER_KEY_PRESENT=${API_SERVER_KEY+x}\n_HERMES_RUNTIME_PASSTHROUGH_API_'), (443609, '/home/kara/chimera-v2/.venv/bin/python3 /home/kara/chimera-v2/.venv/bin/chimera serve --host 127.0.0.1 --port 8765 '), (2263991, '/home/kara/chimera-v2/.venv/bin/python3 /home/kara/chimera-v2/.venv/bin/chimera-mcp /home/kara/chimera-v2/chimera.yaml '), (2323893, '/home/kara/chimera-v2/.venv/bin/python3 /home/kara/chimera-v2/.venv/bin/chimera-mcp /home/kara/chimera-v2/chimera.yaml ')]
+  ss listeners: 94 (compare against the prior record's census)
+== loadavg: 5.77 6.29 7.51 6/4524 452385 ==
