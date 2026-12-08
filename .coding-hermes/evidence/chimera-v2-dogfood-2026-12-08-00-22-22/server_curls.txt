@@ -1,0 +1,12 @@
+# Server curl transcript — live deployed chimera serve 127.0.0.1:8765 (v0.4.0 commit f708e92)
+GET / -> 404 22B
+GET /web/ -> 200 72634B
+GET /health -> {"status":"alive","uptime_models":45,"commit":"f708e92","version":"0.4.0"}
+GET /web/sessions -> 404 {"detail":"Not found"}
+GET /web/sessions/ -> 404 {"detail":"Not found"}
+GET /v1/formations/ -> 307
+GET /v1/models -> 200 {"object":"list","data":[{"id":"deepseek/deepseek-v4-flash",...}]}
+GET /v1/health/ready -> 200 {"status":"ready","unhealthy_providers":["cliproxy","deepseek"],"discovered_not_configured":["openai","xai"],...}
+GET /docs -> 200
+
+# openapi.json advertised GET paths: /.well-known/agent-card.json /health /v1/chat/completions /v1/deliberate /v1/formations /v1/health /v1/health/live /v1/health/ready /v1/models /web/ /web/debug/reset /web/sessions /web/sessions/{session_id} /web/sessions/{session_id}/chat /web/sse/{session_id} /web/{asset_path}

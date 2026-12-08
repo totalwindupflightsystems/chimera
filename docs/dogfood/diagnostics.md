@@ -1355,3 +1355,62 @@ multi-model merge; the real signal is buried one level down in `trace.worker_fai
 - Reading the deployed instance's auth key for a legitimate owner-side probe: pull it from the
   server process environ into a shell var (`/proc/<pid>/environ`), never echo it — stage the
   header file with chmod 600 and keep it OUT of any committed evidence dir.
+
+## Run 37 (2026-12-08) — the CLI selects dead providers by name, and the design stage is unreachable
+
+Graded tree `9a679a5` via `git archive HEAD` → scratch venv (`uv pip install -e '.[full]'`,
+first-try clean install; the repo venv is an editable install of the dirty checkout and was
+NOT used). Environment: openrouter key exhausted (403, USD 50.19 of 50.00, does-not-reset),
+deepseek 402 Insufficient Balance — every failure below is that environment speaking, and
+`/v1/health/ready` confirms it (`unhealthy_providers: [cliproxy, deepseek]`).
+
+**How selection works when keys die.** `auto` builds its stage plan from the registry
+(9 configured providers → 9,479 models via the task-router models.jsonl), apparently keyed
+on key PRESENCE, not budget: it picked `openrouter/qwen/qwen3.7-max` for worker_1 AND
+aggregator, both 403'd on the key limit, the aggregator fallback chain skipped deepseek
+(quota, correctly classified `insufficient_quota / 402`) and failed the openrouter
+alternates, and the run ended rc=2 with the upstream error JSON pasted into the `--json`
+answer field. `/v1/health/ready` had the truth the whole time; the selector never asked
+(`DF-CHIMERA-V2-138`). The circuit breaker DOES classify and block
+(`model_blocked_quota`, cooldown 900 s) but only after paying for the failure, and only
+in-process — the next `chimera` invocation starts naive again.
+
+**Why every "successful" run was actually a fallback.** The dispatch (deliberation-design)
+stage is pinned to `deepseek/deepseek-v4-flash` in config; with deepseek dead, dispatch
+returns no stages and the engine degrades to a generic single-worker plan (warned on
+stderr, `dispatch_fallback_reason: invalid_dag: dispatch produced no stages` in the trace).
+The documented escape hatch does not cover it: `--stage-models` validates against
+`['aggregator', 'worker_1']` and refuses `dispatch` outright. So in this environment there
+is NO CLI path to a designed deliberation — both live-model runs (hermes/glm-5.3-flash,
+z-ai/glm-5) executed the generic plan and still answered correctly, which is the resilience
+working, but the product's differentiating feature (dispatcher-written subtasks per model
+strength) never ran (`DF-CHIMERA-V2-139`).
+
+**Where the tokens go.** The trace's worker prompt is 195 characters; the provider reported
+`tokens_input=45,699` (aggregator 45,847). ~45K tokens per stage ride outside the recorded
+prompt — site unproven from the trace (gateway.py:1152 only reads provider usage; the
+hermes provider path is the suspect). For a user, 91.5K tokens / USD 0.0128 for a
+one-sentence question is dominated by this invisible scaffolding; product orchestration
+overhead measured ~1.3 s of a 148.9 s wall. Not a PERF row: the wall is provider inference;
+the defect is that cost is unauditable from the product's own trace (`DF-CHIMERA-V2-140`).
+
+**Right way for the next fire:**
+- Pin live models explicitly: `--stage-models '{"worker_1":"hermes/glm-5.3-flash","aggregator":"hermes/glm-5.3-flash"}'`
+  — real names have the registry form `provider/model` (`chimera models`), not provider
+  slugs like `zai/...`.
+- Check `jq '.trace.dispatch_fallback_reason'` (null = designed deliberation actually ran)
+  and `jq '.trace.worker_failures'` (run-35 lesson) before trusting an answer.
+- Budget checks before a run: `curl :8765/v1/health/ready | jq .unhealthy_providers` —
+  it is honest even when the CLI selection is not.
+- Machine-output contracts to reuse: `--quiet` = answer + `\n` exactly; `--json` = one
+  object even on failure; refusals exit 2 with actionable text.
+
+**Server nits (live :8765, commit f708e92 — product-identical to HEAD minus board
+harvests):** `GET /` 404 (UI at `/web/`, `DF-CHIMERA-V2-141`); `/web/sessions` route-404
+while `/openapi.json` advertises it (`DF-CHIMERA-V2-142`).
+
+Install leg: the gateway lifecycle guard refused `bunker-qa.sh launch` pre-execution
+("scan budget exhausted (remote reads at depth 1)") — identical refusal to run 36, no
+agent launched; census shows 8 of 18 bunker servers ONLINE including bunker-mvp. The cell
+class is owned by `SKIPPED-INSTALL-CHIMERA-V2-22`; this fire appended audit event 3137
+instead of a sibling skip row.

@@ -1,0 +1,28 @@
+{"provider": "hermes", "env_var": "API_SERVER_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T00:35:46.817770Z"}
+{"provider": "router9", "env_var": "ROUTER9_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T00:35:46.817870Z"}
+{"provider": "deepseek", "env_var": "DEEPSEEK_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T00:35:46.818316Z"}
+{"provider": "openrouter", "env_var": "OPENROUTER_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T00:35:46.818343Z"}
+{"provider": "openai", "env_var": "OPENAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T00:35:46.818359Z"}
+{"provider": "xai", "env_var": "XAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T00:35:46.818373Z"}
+{"provider": "zai", "env_var": "ZAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T00:35:46.818386Z"}
+{"provider": "google", "env_var": "GEMINI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T00:35:46.818407Z"}
+{"source": "task-router", "path": "/home/kara/task-router/data/tables/models.jsonl", "providers": 21, "event": "registry_source_selected", "level": "info", "timestamp": "2026-12-08T00:35:46.851822Z"}
+{"age_s": 530, "providers": 329, "stale": false, "event": "provider_cache_hit", "level": "info", "timestamp": "2026-12-08T00:35:46.958665Z"}
+{"providers": 9, "models": 9479, "unattributed": 5663, "event": "provider_discovery_done", "level": "info", "timestamp": "2026-12-08T00:35:46.983798Z"}
+[92m19:35:48 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= deepseek-v4-flash; provider = openai
+
+LiteLLM completion() model= deepseek-v4-flash; provider = openai
+{"model": "deepseek/deepseek-v4-flash", "provider": "deepseek", "error": "litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: 16cd2ae7-3fbc-4836-98f6-8bad9c62c25e)", "event": "budget_exhausted", "request_id": "8fe1ef92a1ac47c4", "formation": "auto", "level": "critical", "timestamp": "2026-12-08T00:35:50.378446Z"}
+{"model": "deepseek/deepseek-v4-flash", "reason": "quota", "cooldown_s": 900.0, "error": "Budget exhausted for model 'deepseek/deepseek-v4-flash' (provider: deepseek): litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: 16cd2ae7-3fbc-4836-98f6-8bad9c62c25e)", "event": "model_blocked_quota", "request_id": "8fe1ef92a1ac47c4", "formation": "auto", "level": "warning", "timestamp": "2026-12-08T00:35:50.378611Z"}
+{"error": "Budget exhausted for model 'deepseek/deepseek-v4-flash' (provider: deepseek): litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: 16cd2ae7-3fbc-4836-98f6-8bad9c62c25e)", "using": "fallback", "reason": "quota", "event": "dispatcher_call_failed", "request_id": "8fe1ef92a1ac47c4", "formation": "auto", "level": "warning", "timestamp": "2026-12-08T00:35:50.378980Z"}
+{"error": "dispatch produced no stages", "event": "dispatcher_parse_failed", "request_id": "8fe1ef92a1ac47c4", "formation": "auto", "level": "warning", "timestamp": "2026-12-08T00:35:50.379118Z"}
+[92m19:35:50 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= glm-5; provider = openai
+
+LiteLLM completion() model= glm-5; provider = openai
+[92m19:35:52 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= glm-5; provider = openai
+
+LiteLLM completion() model= glm-5; provider = openai
+warning: dispatch degraded — source=fallback (invalid_dag: dispatch produced no stages); the deliberation collapsed to a generic single-worker formation
