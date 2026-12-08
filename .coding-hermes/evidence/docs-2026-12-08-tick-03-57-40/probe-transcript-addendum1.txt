@@ -1,0 +1,30 @@
+ADDENDUM 1 to frozen probe transcript
+tick: chimera-v2-docs-2026-12-08-03-57-40
+frozen transcript: probe-transcript-2026-12-08-tick-03-57-40.txt
+frozen sha256: a1762b520d1aa56a25991897fbebe9837927bd41300a39a47f7f9af7089a71b4
+
+Correction to the frozen "attribution-at-founder-closeout" section:
+that probe matched the FIRST prompt= field of each row's serialized JSON. DOC-26 carries
+TWO ch:trace markers (one in reasoning: prompt=/home/kara/.hermes/skills/coding-hermes-docs/SKILL.md;
+one in its closeout note: prompt=/tmp/brief-DOC-26.txt), and JSON field ordering made the
+first-match differ between the two refs, reading as post-closeout drift.
+
+Corrected probe (doc26-lines-03-57-40.py, run after the freeze) prints every DOC-26 line at
+both refs:
+
+=== 5f137216b92e411c8eae2488a79ad7cc31e3b9a0
+occurrence 1: status=complete created=2026-10-24T20:24:48.233769+00:00 fields=['prompt=/home/kara/.hermes/skills/coding-hermes-docs/SKILL.md', 'evidence=/home/kara/.hermes/stand-in/docs/chimera-v2/audit-2026-10-24-20-18-45/raw-audit.txt', 'prompt=/tmp/brief-DOC-26.txt', 'evidence=.gitreins/history/2026-10-25/602da39c/verdict.json']
+total occurrences: 1
+=== origin/main
+occurrence 1: status=complete created=2026-10-24T20:24:48.233769+00:00 fields=['prompt=/home/kara/.hermes/skills/coding-hermes-docs/SKILL.md', 'evidence=/home/kara/.hermes/stand-in/docs/chimera-v2/audit-2026-10-24-20-18-45/raw-audit.txt', 'prompt=/tmp/brief-DOC-26.txt', 'evidence=.gitreins/history/2026-10-25/602da39c/verdict.json']
+total occurrences: 1
+
+git log -S 'prompt=/tmp/brief-DOC-26.txt' -- .coding-hermes/board/tasks.jsonl:
+4b70dc3 2026-10-25 00:13:04 -0500 board: tick chimera-v2 foreman 2026-10-25-05-01-01 closes DOC-26
+git log -G 'DOC-26' --since=2026-11-23 -- .coding-hermes/board/tasks.jsonl: (no commits)
+
+CORRECTED ATTRIBUTION: all four scratch-prompt markers (DF-CHIMERA-V2-92, DOC-26,
+QA-CHIMERA-V2-44, SUP-DEPS-20261029-CHV2) pre-date founder closeout 5f13721. They are a
+repair residual, not drift: the founder repaired exactly the unique violations
+trace_marker_check.py enumerated, and the checker does not inspect prompt= values
+(it exits 0 clean at tip with the class live). No post-repair drift instance exists.
