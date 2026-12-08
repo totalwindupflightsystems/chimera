@@ -81,7 +81,13 @@ description: >-
   your retry waits behind it (+66% wall), /metrics books it as a delivered
   2xx, and Ctrl-C on the CLI does not end the run — plus the
   queue-position/timing method that produced those numbers.
-version: 1.19.0
+  v1.20.0 adds the 2026-12-08 run-37 CLI-DEGRADED-CREDENTIALS section:
+  what auto-mode does when openrouter/deepseek keys are dead (rc=2, error
+  text in the answer field), the dispatch stage is not CLI-overridable
+  (--stage-models rejects it) so runs collapse to the generic single-worker
+  plan, real model-name forms for --stage-models, and the CLI timing/
+  contract numbers (quiet purity, json-on-failure, refusals).
+version: 1.20.0
 category: software-development
 ---
 
@@ -1296,3 +1302,46 @@ Rows this run: `DF-CHIMERA-V2-136` (P5), `DF-CHIMERA-V2-137` (P2), `DF-CHIMERA-V
 recurrence). No PERF row — nothing user-felt is the product's own cost. Evidence:
 `.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/`; install leg on bunker
 agent `24c5ae12` (bunker-mvp), verdict in the run-35 dogfood-log entry.
+
+## Update 2026-12-08 (run 37) — the CLI in a degraded-credential environment
+
+Graded tree `9a679a5` (fresh venv from `git archive HEAD`; scratch venv install of `.[full]`
+works first try). Environment truth this run: openrouter key over its USD 50 limit (403,
+does-not-reset) and deepseek 402 Insufficient Balance — the exact case a real user hits
+mid-month. What the CLI does then:
+
+- **`chimera "…"` (auto) fails with rc=2 and puts the provider error inside the
+  `--json` answer field.** Auto picked `openrouter/qwen/qwen3.7-max` for worker AND
+  aggregator; the fallback chain then skipped deepseek (quota) and failed both openrouter
+  alternates. 8.0 s wall, 0 tokens billed, no answer. `/v1/health/ready` already names
+  `unhealthy_providers` — selection never consults it (`DF-CHIMERA-V2-138`). Breaker state
+  (`model_blocked_quota`, cooldown 900 s) is in-process only: every fresh CLI invocation
+  re-pays the dead-provider attempts.
+- **The dispatch stage cannot be redirected.** `--stage-models '{"dispatch": …}'` is
+  refused: `valid stages: ['aggregator', 'worker_1']`. With the dispatcher's provider dead,
+  dispatch produces no stages and the engine falls back to a generic single-worker plan —
+  stderr warns `dispatch degraded … collapsed to a generic single-worker formation`, and
+  `trace.dispatch_fallback_reason` carries the reason. Both "successful" runs this fire
+  actually ran that generic plan (`DF-CHIMERA-V2-139`). Check whether you got a designed
+  deliberation BEFORE reading the answer: `jq '.trace.dispatch_fallback_reason'` should be
+  null.
+- **`--stage-models` wants registry names, not provider slugs.** `zai/glm-5.3-flash` is
+  refused without suggestions. Real forms: `hermes/glm-5.3-flash`, `z-ai/glm-5`,
+  `zai-coding-plan/glm-5.2`, `openrouter/z-ai/glm-5.3` (`chimera models` lists 1,178; no
+  liveness column — `DF-CHIMERA-V2-143`).
+- **Contracts that held (byte-verified):** `--quiet` stdout is exactly answer + `\n`;
+  `--json` prints exactly one object even on failure (rc=2); unknown formation exits 2
+  listing all 9 names; `--quiet --json` exits 2. Diagnostics stay on stderr as JSON lines.
+- **Timing (warm, live models, one-line prompt):** wall 148.9 s = dispatch 3.9 s +
+  worker 77.5 s + aggregator 66.3 s; product overhead ~1.3 s. A `formations`/`models`
+  call costs ~2.5 s cold provider discovery, ~0.2 s warm. Trace honesty gap: the recorded
+  worker prompt was 195 chars while the provider reported 45,699 prompt tokens
+  (`DF-CHIMERA-V2-140`) — budget your runs on `total_cost`, not on the visible prompt.
+- **Server surface nits (live :8765):** `GET /` is 404 (UI is `/web/`, no redirect,
+  `DF-CHIMERA-V2-141`); `GET /web/sessions` route-404s while `/openapi.json` advertises it
+  (`DF-CHIMERA-V2-142`).
+
+Evidence: `.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/` (cold/warm
+traces + stderr journals, quiet byte transcript, dispatch-override refusal, bunker census,
+server curls). Install leg: SKIPPED — gateway lifecycle guard scan-budget refusal again
+(owned by `SKIPPED-INSTALL-CHIMERA-V2-22`; bunker-mvp ONLINE, census committed).

@@ -34,6 +34,10 @@ Early, dated artifacts kept for history. They are **not** current documentation
 ## Dogfood run logs
 
 - [dogfood/2026-11-26-150341-install-harvest.md](dogfood/2026-11-26-150341-install-harvest.md) — bunker installation harvest and evidence limits (2026-11-26)
+- [dogfood/2026-12-07-232913-mcp-consumer.md](dogfood/2026-12-07-232913-mcp-consumer.md) — raw stdio MCP consumer probes on a live server (2026-12-07)
+- [dogfood/2026-12-07-235921-mcp-partial.md](dogfood/2026-12-07-235921-mcp-partial.md) — partial MCP walk: official SDK results and open clauses (2026-12-07)
+- [dogfood/2026-12-07-run36-mcp-integration.md](dogfood/2026-12-07-run36-mcp-integration.md) — run-36 MCP integration report; install blocked by launcher guard (2026-12-07)
+- [dogfood/2026-12-08-integration.md](dogfood/2026-12-08-integration.md) — run-37 CLI real use: dead-provider selection and unreachable dispatch stage; six rows filed (2026-12-08)
 
 Historical run logs: each file is a dated snapshot of one real-use dogfood run
 against the live deployment, **not** a description of current behavior.

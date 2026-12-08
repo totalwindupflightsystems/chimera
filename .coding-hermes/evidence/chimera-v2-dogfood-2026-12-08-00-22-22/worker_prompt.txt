@@ -1,0 +1,5 @@
+## User request
+What is the capital of France? Answer in one sentence.
+
+## Your assigned task
+You are worker 'worker_1'. Solve the user's request as completely as you can. Be precise and concise.

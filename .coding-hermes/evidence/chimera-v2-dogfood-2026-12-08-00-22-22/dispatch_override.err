@@ -1,0 +1,20 @@
+{"provider": "hermes", "env_var": "API_SERVER_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T00:39:12.704825Z"}
+{"provider": "router9", "env_var": "ROUTER9_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T00:39:12.704921Z"}
+{"provider": "deepseek", "env_var": "DEEPSEEK_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T00:39:12.705362Z"}
+{"provider": "openrouter", "env_var": "OPENROUTER_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T00:39:12.705389Z"}
+{"provider": "openai", "env_var": "OPENAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T00:39:12.705405Z"}
+{"provider": "xai", "env_var": "XAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T00:39:12.705420Z"}
+{"provider": "zai", "env_var": "ZAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T00:39:12.705433Z"}
+{"provider": "google", "env_var": "GEMINI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T00:39:12.705454Z"}
+{"source": "task-router", "path": "/home/kara/task-router/data/tables/models.jsonl", "providers": 21, "event": "registry_source_selected", "level": "info", "timestamp": "2026-12-08T00:39:12.741214Z"}
+{"age_s": 736, "providers": 329, "stale": false, "event": "provider_cache_hit", "level": "info", "timestamp": "2026-12-08T00:39:12.848216Z"}
+{"providers": 9, "models": 9479, "unattributed": 5663, "event": "provider_discovery_done", "level": "info", "timestamp": "2026-12-08T00:39:12.872280Z"}
+[92m19:39:14 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= deepseek-v4-flash; provider = openai
+
+LiteLLM completion() model= deepseek-v4-flash; provider = openai
+{"model": "deepseek/deepseek-v4-flash", "provider": "deepseek", "error": "litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: c580d7fe-a504-407d-8134-8379e924b6ac)", "event": "budget_exhausted", "formation": "auto", "request_id": "5424dfac244c48af", "level": "critical", "timestamp": "2026-12-08T00:39:16.469941Z"}
+{"model": "deepseek/deepseek-v4-flash", "reason": "quota", "cooldown_s": 900.0, "error": "Budget exhausted for model 'deepseek/deepseek-v4-flash' (provider: deepseek): litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: c580d7fe-a504-407d-8134-8379e924b6ac)", "event": "model_blocked_quota", "formation": "auto", "request_id": "5424dfac244c48af", "level": "warning", "timestamp": "2026-12-08T00:39:16.470049Z"}
+{"error": "Budget exhausted for model 'deepseek/deepseek-v4-flash' (provider: deepseek): litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: c580d7fe-a504-407d-8134-8379e924b6ac)", "using": "fallback", "reason": "quota", "event": "dispatcher_call_failed", "formation": "auto", "request_id": "5424dfac244c48af", "level": "warning", "timestamp": "2026-12-08T00:39:16.470417Z"}
+{"error": "dispatch produced no stages", "event": "dispatcher_parse_failed", "formation": "auto", "request_id": "5424dfac244c48af", "level": "warning", "timestamp": "2026-12-08T00:39:16.470516Z"}
+error: stage_models references unknown stage 'dispatch'; valid stages: ['aggregator', 'worker_1']

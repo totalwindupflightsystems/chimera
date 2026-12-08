@@ -1,0 +1,76 @@
+{"provider": "hermes", "env_var": "API_SERVER_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T00:27:19.445222Z"}
+{"provider": "router9", "env_var": "ROUTER9_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T00:27:19.445313Z"}
+{"provider": "deepseek", "env_var": "DEEPSEEK_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T00:27:19.445738Z"}
+{"provider": "openrouter", "env_var": "OPENROUTER_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T00:27:19.445765Z"}
+{"provider": "openai", "env_var": "OPENAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T00:27:19.445781Z"}
+{"provider": "xai", "env_var": "XAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T00:27:19.445794Z"}
+{"provider": "zai", "env_var": "ZAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T00:27:19.445807Z"}
+{"provider": "google", "env_var": "GEMINI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T00:27:19.445826Z"}
+{"source": "task-router", "path": "/home/kara/task-router/data/tables/models.jsonl", "providers": 21, "event": "registry_source_selected", "level": "info", "timestamp": "2026-12-08T00:27:19.477567Z"}
+{"age_s": 22, "providers": 329, "stale": false, "event": "provider_cache_hit", "level": "info", "timestamp": "2026-12-08T00:27:19.573462Z"}
+{"providers": 9, "models": 9479, "unattributed": 5663, "event": "provider_discovery_done", "level": "info", "timestamp": "2026-12-08T00:27:19.595276Z"}
+[92m19:27:23 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= deepseek-v4-flash; provider = openai
+
+LiteLLM completion() model= deepseek-v4-flash; provider = openai
+{"model": "deepseek/deepseek-v4-flash", "provider": "deepseek", "error": "litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: 21482154-dc1a-4c09-b436-7546656da0dc)", "event": "budget_exhausted", "request_id": "9ec1bcf62cf34582", "formation": "auto", "level": "critical", "timestamp": "2026-12-08T00:27:25.278096Z"}
+{"model": "deepseek/deepseek-v4-flash", "reason": "quota", "cooldown_s": 900.0, "error": "Budget exhausted for model 'deepseek/deepseek-v4-flash' (provider: deepseek): litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: 21482154-dc1a-4c09-b436-7546656da0dc)", "event": "model_blocked_quota", "request_id": "9ec1bcf62cf34582", "formation": "auto", "level": "warning", "timestamp": "2026-12-08T00:27:25.278250Z"}
+{"error": "Budget exhausted for model 'deepseek/deepseek-v4-flash' (provider: deepseek): litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: 21482154-dc1a-4c09-b436-7546656da0dc)", "using": "fallback", "reason": "quota", "event": "dispatcher_call_failed", "request_id": "9ec1bcf62cf34582", "formation": "auto", "level": "warning", "timestamp": "2026-12-08T00:27:25.278552Z"}
+{"error": "dispatch produced no stages", "event": "dispatcher_parse_failed", "request_id": "9ec1bcf62cf34582", "formation": "auto", "level": "warning", "timestamp": "2026-12-08T00:27:25.278705Z"}
+{"stage": "worker_1", "kind": "worker", "original": "deepseek/deepseek-v4-pro", "remapped": "openrouter/qwen/qwen3.7-max", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "request_id": "9ec1bcf62cf34582", "formation": "auto", "level": "warning", "timestamp": "2026-12-08T00:27:25.278953Z"}
+{"stage": "aggregator", "kind": "aggregator", "original": "deepseek/deepseek-v4-flash", "remapped": "openrouter/qwen/qwen3.7-max", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "request_id": "9ec1bcf62cf34582", "formation": "auto", "level": "warning", "timestamp": "2026-12-08T00:27:25.279042Z"}
+[92m19:27:25 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= qwen/qwen3.7-max; provider = openrouter
+
+LiteLLM completion() model= qwen/qwen3.7-max; provider = openrouter
+{"stage": "worker_1", "model": "openrouter/qwen/qwen3.7-max", "error": "openrouter/qwen/qwen3.7-max call failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/47e13f17c69f970f0c2743376aa39948d4dd0b8f0599e7fd86bc504c670e592c $50.19 of $50.00 used; does not reset. Limit: Per-API key limit.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_limit\",\"remedy_hint\":\"Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/47e13f17c69f970f0c2743376aa39948d4dd0b8f0599e7fd86bc504c670e592c, or use a key without a limit.\",\"scope\":\"key_limit\",\"limit_usd\":50,\"spend_usd\":50.191105535,\"resets_at\":null,\"manage_url\":\"https://openrouter.ai/workspaces/default/keys/47e13f17c69f970f0c2743376aa39948d4dd0b8f0599e7fd86bc504c670e592c\"}}}", "event": "engine_stage_failed", "request_id": "9ec1bcf62cf34582", "formation": "auto", "level": "warning", "timestamp": "2026-12-08T00:27:26.042974Z"}
+{"stage": "aggregator", "total_deps": 1, "degraded": 1, "healthy": 0, "event": "aggregator_partial_inputs", "request_id": "9ec1bcf62cf34582", "formation": "auto", "level": "warning", "timestamp": "2026-12-08T00:27:26.043259Z"}
+[92m19:27:26 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= qwen/qwen3.7-max; provider = openrouter
+
+LiteLLM completion() model= qwen/qwen3.7-max; provider = openrouter
+{"stage": "aggregator", "model": "openrouter/qwen/qwen3.7-max", "error": "openrouter/qwen/qwen3.7-max call failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/47e13f17c69f970f0c2743376aa39948d4dd0b8f0599e7fd86bc504c670e592c $50.19 of $50.00 used; does not reset. Limit: Per-API key limit.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_limit\",\"remedy_hint\":\"Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/47e13f17c69f970f0c2743376aa39948d4dd0b8f0599e7fd86bc504c670e592c, or use a key without a limit.\",\"scope\":\"key_limit\",\"limit_usd\":50,\"spend_usd\":50.191105535,\"resets_at\":null,\"manage_url\":\"https://openrouter.ai/workspaces/default/keys/47e13f17c69f970f0c2743376aa39948d4dd0b8f0599e7fd86bc504c670e592c\"}}}", "event": "engine_stage_failed", "request_id": "9ec1bcf62cf34582", "formation": "auto", "level": "warning", "timestamp": "2026-12-08T00:27:26.154348Z"}
+{"stage": "aggregator", "model": "deepseek/deepseek-v4-flash", "reason": "provider 'deepseek' is out of quota/budget (insufficient_quota / 402; the block clears when the account is topped up)", "event": "engine_aggregator_fallback_skipped", "request_id": "9ec1bcf62cf34582", "formation": "auto", "level": "warning", "timestamp": "2026-12-08T00:27:26.154738Z"}
+{"stage": "aggregator", "total_deps": 1, "degraded": 1, "healthy": 0, "event": "aggregator_partial_inputs", "request_id": "9ec1bcf62cf34582", "formation": "auto", "level": "warning", "timestamp": "2026-12-08T00:27:26.154806Z"}
+[92m19:27:26 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= qwen/qwen3.7-plus; provider = openrouter
+
+LiteLLM completion() model= qwen/qwen3.7-plus; provider = openrouter
+{"stage": "aggregator", "model": "openrouter/qwen/qwen3.7-plus", "error": "openrouter/qwen/qwen3.7-plus call failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/47e13f17c69f970f0c2743376aa39948d4dd0b8f0599e7fd86bc504c670e592c $50.19 of $50.00 used; does not reset. Limit: Per-API key limit.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_limit\",\"remedy_hint\":\"Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/47e13f17c69f970f0c2743376aa39948d4dd0b8f0599e7fd86bc504c670e592c, or use a key without a limit.\",\"scope\":\"key_limit\",\"limit_usd\":50,\"spend_usd\":50.191105535,\"resets_at\":null,\"manage_url\":\"https://openrouter.ai/workspaces/default/keys/47e13f17c69f970f0c2743376aa39948d4dd0b8f0599e7fd86bc504c670e592c\"}}}", "event": "engine_aggregator_fallback_failed", "request_id": "9ec1bcf62cf34582", "formation": "auto", "level": "warning", "timestamp": "2026-12-08T00:27:26.282376Z"}
+{"stage": "aggregator", "total_deps": 1, "degraded": 1, "healthy": 0, "event": "aggregator_partial_inputs", "request_id": "9ec1bcf62cf34582", "formation": "auto", "level": "warning", "timestamp": "2026-12-08T00:27:26.282480Z"}
+[92m19:27:26 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= qwen/qwen3.7-max; provider = openrouter
+
+LiteLLM completion() model= qwen/qwen3.7-max; provider = openrouter
+warning: worker 'worker_1' (openrouter/qwen/qwen3.7-max) failed: openrouter/qwen/qwen3.7-max call failed: litellm.APIError: APIError: OpenrouterException - {"error":{"message":"Key limit exceeded 
+(total limit). Manage it using... [truncated 648 chars]
+  full error: the complete upstream message (809 chars) is in the trace — re-run with --json (or --verbose) to read it
+warning: worker 'aggregator' (openrouter/qwen/qwen3.7-max) failed: openrouter/qwen/qwen3.7-max call failed: litellm.APIError: APIError: OpenrouterException - {"error":{"message":"Key limit exceeded 
+(total limit). Manage it using... [truncated 648 chars]
+  full error: the complete upstream message (809 chars) is in the trace — re-run with --json (or --verbose) to read it
+warning: dispatch degraded — source=fallback (invalid_dag: dispatch produced no stages); the deliberation collapsed to a generic single-worker formation
+error: deliberation produced no usable answer (answer stage 'aggregator' degraded, no merge fallback could serve): openrouter/qwen/qwen3.7-max call failed: litellm.APIError: APIError: OpenrouterException - {"error":{"message":"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/47e13f17c69f970f0c2743376aa39948d4dd0b8f0599e7fd86bc504c670e592c $50.19 of $50.00 used; does not reset. Limit: Per-API key limit.","code":403,"metadata":{"limit_source":"openrouter_key_limit","remedy_hint":"Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/47e13f17c69f970f0c2743376aa39948d4dd0b8f0599e7fd86bc504c670e592c, or use a key without a limit.","scope":"key_limit","limit_usd":50,"spend_usd":50.191105535,"resets_at":null,"manage_url":"https://openrouter.ai/workspaces/default/keys/47e13f17c69f970f0c2743376aa39948d4dd0b8f0599e7fd86bc504c670e592c"}}}
+Command exited with non-zero status 2
+	Command being timed: ".venv/bin/chimera --json What is the capital of France? Answer in one sentence."
+	User time (seconds): 5.06
+	System time (seconds): 0.60
+	Percent of CPU this job got: 71%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:07.97
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 264152
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 83806
+	Voluntary context switches: 229
+	Involuntary context switches: 173
+	Swaps: 0
+	File system inputs: 3648
+	File system outputs: 55736
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 2
