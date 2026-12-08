@@ -1,0 +1,336 @@
+$ /home/kara/.hermes/installs/b0e47ae07995f891/environments/c560b7e5dfd04ffdbd618f993b7c84dc/venv/bin/python3 /home/kara/.hermes/stand-in/docs/chimera-v2/audit-154919-probe.py
+### TIP b74dbc0b41ac21fb995af927860e951088eeb293
+archive extracted to /home/kara/.hermes/stand-in/docs/chimera-v2/probe-154919
+
+### F1 premise: task_router_registry.py provider blocks (minimax/stepfun) at tip
+29:         "env": ["ANTHROPIC_API_KEY"],
+33:         "env": ["DEEPSEEK_API_KEY"],
+37:         "env": ["GEMINI_API_KEY"],
+40:     "minimax": {
+41:         "env": ["MINIMAX_API_KEY"],
+42:         "api": "https://api.minimax.io/v1",
+45:         "env": ["OPENAI_API_KEY"],
+49:         "env": ["OPENROUTER_API_KEY"],
+52:     "stepfun": {
+53:         "env": ["STEPFUN_API_KEY"],
+54:         "api": "https://api.stepfun.ai/v1",
+57:         "env": ["XAI_API_KEY"],
+
+### F1 premise: provider_discovery.py registration skip (grep env/api_keys) at tip
+573:                     continue
+581:                     continue
+587:         env_vars = md_provider.get("env", [])
+588:         if not isinstance(env_vars, list):
+589:             env_vars = [env_vars] if env_vars else []
+591:         # Check if ANY of the required env vars is set
+593:         for env_var in env_vars:
+594:             val = os.environ.get(env_var)
+599:         # Fall back to config.api_keys — keys stored in chimera.yaml
+600:         # rather than environment variables.
+601:         if api_key is None and chimera_name in api_keys:
+602:             api_key = api_keys[chimera_name]
+609:             continue
+621:             "api_key_env": env_vars[0] if env_vars else "",
+registry:24: # Public provider metadata only.  These values preserve Chimera's existing
+registry:27: _PROVIDER_METADATA: dict[str, dict[str, Any]] = {
+
+### F2 premise: server.py _PROVIDER_ENV_KEYS at tip
+2026: #: and ``_apply_env_overrides`` so the missing-credentials pre-check matches
+2028: _PROVIDER_ENV_KEYS: dict[str, tuple[str, ...]] = {
+2034:     "google": ("GEMINI_API_KEY", "GEMINI_KEY", "GOOGLE_API_KEY"),
+2071: def _provider_has_credentials(config: ChimeraConfig, provider_name: str) -> bool:
+2078:     environment fallbacks LiteLLM reads directly, so the connectivity
+2083:     return any(os.environ.get(env_var) for env_var in _PROVIDER_ENV_KEYS.get(provider_name, ()))
+
+### google canonical env name in config/gateway at tip
+src/chimera/config.py:795: "google": "GEMINI_API_KEY",
+src/chimera/config.py:835: ``GEMINI_API_KEY``, the var ``_apply_env_overrides`` actually reads).
+src/chimera/config.py:1423: ("GEMINI_API_KEY", "google"),
+
+### corpus census at tip ref (git grep against b74dbc0b41ac21fb995af927860e951088eeb293)
+-- F1 candidate MINIMAX_API_KEY (MINIMAX_API_KEY): reader-corpus hits=0 dated-snapshot hits=0
+-- F1 candidate STEPFUN_API_KEY (STEPFUN_API_KEY): reader-corpus hits=0 dated-snapshot hits=0
+-- F2 candidate GOOGLE_API_KEY (GOOGLE_API_KEY): reader-corpus hits=0 dated-snapshot hits=0
+-- control DEEPSEEK_API_KEY (DEEPSEEK_API_KEY): reader-corpus hits=30 dated-snapshot hits=20
+    b74dbc0b41ac21fb995af927860e951088eeb293:AGENTS.md:300:`--score` LLM-rates the top candidates with `DEEPSEEK_API_KEY`, `--output
+    b74dbc0b41ac21fb995af927860e951088eeb293:AGENTS.md:304:`model_sync.py --diff --output reports/latest.md` (auto-scoring resolves `DEEPSEEK_API_KEY` from the process env, then the
+    b74dbc0b41ac21fb995af927860e951088eeb293:CHANGELOG.md:299:  init` → bare `chimera run` with only `DEEPSEEK_API_KEY` returns a merged
+    b74dbc0b41ac21fb995af927860e951088eeb293:CONTRIBUTING.md:23:# Set DEEPSEEK_API_KEY in your environment first, then:
+    b74dbc0b41ac21fb995af927860e951088eeb293:CONTRIBUTING.md:37:| `DEEPSEEK_API_KEY` | DeepSeek | Yes |
+    b74dbc0b41ac21fb995af927860e951088eeb293:README.md:30:# Add your API keys (at minimum: DEEPSEEK_API_KEY)
+    b74dbc0b41ac21fb995af927860e951088eeb293:README.md:170:  deepseek: "${DEEPSEEK_API_KEY}"
+    b74dbc0b41ac21fb995af927860e951088eeb293:README.md:211:- `DEEPSEEK_KEY` / `DEEPSEEK_API_KEY`, `OPENROUTER_KEY` / `OPENROUTER_API_KEY`,
+    b74dbc0b41ac21fb995af927860e951088eeb293:README.md:220:| A provider rejects the call (`401`, `Missing credentials`, `invalid api key`) | the provider **and its own env var**, e.g. `provider 'deepseek' rejected the creden
+    b74dbc0b41ac21fb995af927860e951088eeb293:README.md:716:provider calls and needs `--run-integration` plus `DEEPSEEK_API_KEY`;
+    b74dbc0b41ac21fb995af927860e951088eeb293:README.md:726:docker run -p 8765:8765 -e DEEPSEEK_API_KEY chimera-dev
+    b74dbc0b41ac21fb995af927860e951088eeb293:README.md:735:docker run -p 8791:8791 -e CHIMERA_PORT=8791 -e DEEPSEEK_API_KEY chimera-dev
+-- control GEMINI_API_KEY (GEMINI_API_KEY): reader-corpus hits=2 dated-snapshot hits=2
+    b74dbc0b41ac21fb995af927860e951088eeb293:README.md:224:above (`google` → `GEMINI_API_KEY`), else `<PROVIDER>_API_KEY`. LiteLLM's own
+    b74dbc0b41ac21fb995af927860e951088eeb293:docs/CONFIG.md:754:| `api_key_env` | Name of the environment variable holding this provider's key. **Overrides** the canonical name from `api_keys` (`google` → `GEMINI_API_KEY`) a
+
+### CONFIG.md api_keys table + registry section line anchors at tip
+docs/CONFIG.md:8: api_keys:
+docs/CONFIG.md:79: ## `api_keys`
+docs/CONFIG.md:108:   canonical name from the `api_keys` table above, then the
+docs/CONFIG.md:420: provider key is configured — resolved from `api_keys:` (`${VAR}` substitution
+docs/CONFIG.md:690: | `CHIMERA_TASK_ROUTER_MODELS_PATH` | Explicit path to a `models.jsonl` table. Authoritative — it wins even when it points at a missing file, so a wrong path produces a clear diagnostic instead of sil
+docs/CONFIG.md:699: remedy names `CHIMERA_TASK_ROUTER_MODELS_PATH` (or running `chimera models`) as the fix.
+
+PROBE DONE
+
+exit=0
+$ /home/kara/.hermes/installs/b0e47ae07995f891/environments/c560b7e5dfd04ffdbd618f993b7c84dc/venv/bin/python3 /home/kara/.hermes/stand-in/docs/chimera-v2/audit-154919-probe2.py
+### F2 env-override list around :1423: src/chimera/config.py lines 1415-1432
+1415:         ("OPENAI_API_KEY", "openai"),
+1416:         ("XAI_KEY", "xai"),
+1417:         ("XAI_API_KEY", "xai"),
+1418:         ("ZAI_KEY", "zai"),
+1419:         ("ZAI_API_KEY", "zai"),
+1420:         ("ANTHROPIC_KEY", "anthropic"),
+1421:         ("ANTHROPIC_API_KEY", "anthropic"),
+1422:         ("GEMINI_KEY", "google"),
+1423:         ("GEMINI_API_KEY", "google"),
+1424:     ):
+1425:         if _os.environ.get(env_var):
+1426:             config.api_keys[key_name] = _os.environ[env_var]
+1427: 
+1428:     # ── Provider auto-discovery (models.dev) ──
+1429:     if config.provider_discovery:
+1430:         try:
+1431:             from chimera.provider_discovery import discover_providers
+1432: 
+
+### F2 canonical map around :795: src/chimera/config.py lines 788-800
+788: _PROVIDER_API_KEY_ENV: dict[str, str] = {
+789:     "deepseek": "DEEPSEEK_API_KEY",
+790:     "openrouter": "OPENROUTER_API_KEY",
+791:     "openai": "OPENAI_API_KEY",
+792:     "xai": "XAI_API_KEY",
+793:     "zai": "ZAI_API_KEY",
+794:     "anthropic": "ANTHROPIC_API_KEY",
+795:     "google": "GEMINI_API_KEY",
+796: }
+797: 
+798: 
+799: def provider_credential_source(config: ChimeraConfig, provider_name: str) -> str | None:
+800:     """The recorded source label for *provider_name*'s API key, or ``None``.
+
+### F2 _PROVIDER_ENV_KEYS full: src/chimera/api/server.py lines 2020-2045
+2020: 
+2021: # --------------------------------------------------------------------------- #
+2022: # F8: Provider connectivity check helper
+2023: # --------------------------------------------------------------------------- #
+2024: 
+2025: #: Env-var fallbacks per provider, mirroring ``gateway.resolve_litellm_model``
+2026: #: and ``_apply_env_overrides`` so the missing-credentials pre-check matches
+2027: #: the key the gateway would actually use.
+2028: _PROVIDER_ENV_KEYS: dict[str, tuple[str, ...]] = {
+2029:     "deepseek": ("DEEPSEEK_API_KEY", "DEEPSEEK_KEY"),
+2030:     "zai": ("ZAI_API_KEY", "ZAI_KEY"),
+2031:     "anthropic": ("ANTHROPIC_API_KEY", "ANTHROPIC_KEY"),
+2032:     "openrouter": ("OPENROUTER_API_KEY", "OPENROUTER_KEY"),
+2033:     "openai": ("OPENAI_API_KEY", "OPENAI_KEY"),
+2034:     "google": ("GEMINI_API_KEY", "GEMINI_KEY", "GOOGLE_API_KEY"),
+2035:     "xai": ("XAI_API_KEY", "XAI_KEY"),
+2036: }
+2037: 
+2038: #: How many different models per provider are probed before a non-timeout
+2039: #: failure marks the provider unhealthy (one model may be blocked by a
+2040: #: privacy guardrail / quota while the provider itself works).
+2041: _MAX_PROBE_MODELS = 3
+2042: 
+2043: #: The error class for a provider that never answered inside the probe budget
+2044: #: (DF-CHIMERA-V2-27).  Distinct from ``timeout`` — which this module reserves
+2045: #: for a *probe-side* timeout, i.e. a failure whose own exception says the call
+
+### F2 _provider_has_credentials: src/chimera/api/server.py lines 2071-2084
+2071: def _provider_has_credentials(config: ChimeraConfig, provider_name: str) -> bool:
+2072:     """True when the gateway can resolve an API key for *provider_name*.
+2073: 
+2074:     Health-only superset of the canonical routing helper
+2075:     (:func:`chimera.config.provider_credential_resolved`, which covers
+2076:     ``config.api_keys`` → resolved ``Provider.api_key`` → F8
+2077:     Anthropic→OpenRouter fallback): additionally probes the per-provider
+2078:     environment fallbacks LiteLLM reads directly, so the connectivity
+2079:     pre-check matches every key the gateway could actually use.
+2080:     """
+2081:     if provider_credential_resolved(config, provider_name):
+2082:         return True
+2083:     return any(os.environ.get(env_var) for env_var in _PROVIDER_ENV_KEYS.get(provider_name, ()))
+2084: 
+
+### F1 CONFIG.md api_keys table: docs/CONFIG.md lines 79-112
+79: ## `api_keys`
+80: 
+81: Environment-variable-backed API keys. Use `${VAR}` syntax to pull from environment.
+82: Never hardcode keys here.
+83: 
+84: | Key | Value | Used for |
+85: |---|---|---|
+86: | `deepseek` | `${DEEPSEEK_API_KEY}` | Direct DeepSeek API calls |
+87: | `openrouter` | `${OPENROUTER_API_KEY}` | All models routed through OpenRouter |
+88: | `zai` | `${ZAI_API_KEY}` | Direct Z.AI GLM calls |
+89: 
+90: Add any key your providers need: `anthropic`, `openai`, `xai`, etc.
+91: 
+92: ---
+93: 
+94: ## First-run remedies
+95: 
+96: Two failures account for nearly every failed first run. Both messages name
+97: the fix; this is the chain behind them.
+98: 
+99: | Symptom | The message names | Do this |
+100: |---|---|---|
+101: | `error: No chimera.yaml found. …` — one line, exit code 2, no traceback | `chimera config init` | Run `chimera config init`. It copies the shipped `chimera.yaml.example` into `chimera.yaml`, resolving the template from a local copy, the r
+102: | A provider rejects the call (`401`, `Missing credentials`, `invalid api key`) | the provider **and its own env var**, e.g. `provider 'deepseek' rejected the credentials or none were found: set DEEPSEEK_API_KEY` | Set that variable (or the
+103: 
+104: Notes:
+105: 
+106: - The env var in the message is resolved from **the provider that served the
+107:   model** — an explicit `providers.<name>.api_key_env` first, then the
+108:   canonical name from the `api_keys` table above, then the
+109:   `<PROVIDER>_API_KEY` convention. LiteLLM's own prose is provider-blind
+110:   (every `base_url` provider is reached through the OpenAI SDK, so a DeepSeek
+111:   failure mentions `OPENAI_API_KEY`); Chimera prepends its accurate remedy
+112:   before that text, on every surface (CLI, REST body, MCP tool result, trace,
+
+### F1 CONFIG.md task-router registry section: docs/CONFIG.md lines 684-700
+684: `chimera models`, provider discovery and `scripts/model_sync.py` read the model
+685: catalog from task-router's generated JSONL registry. Two environment variables
+686: control where that registry is found:
+687: 
+688: | Env var | Meaning |
+689: |---|---|
+690: | `CHIMERA_TASK_ROUTER_MODELS_PATH` | Explicit path to a `models.jsonl` table. Authoritative — it wins even when it points at a missing file, so a wrong path produces a clear diagnostic instead of silently reading a different checkout. |
+691: | `TASK_ROUTER_HOME` | Path to a task-router checkout. The registry is read from `<home>/data/tables/models.jsonl`. |
+692: 
+693: Default discovery order when neither is set: `~/task-router/data/tables/models.jsonl`
+694: (the home checkout), then a `task-router` checkout sibling to the installed package.
+695: The chimera adapter depends only on the JSONL wire format — the task-router Python
+696: package or checkout is never imported, so wheels stay portable. Registry selection
+697: is logged at startup (`registry_source_selected`); `chimera models` refreshes and
+698: probes the resolved source. When `model_sync.py` cannot find a registry, its error
+699: remedy names `CHIMERA_TASK_ROUTER_MODELS_PATH` (or running `chimera models`) as the fix.
+700: 
+
+### F1/F2 README env families: README.md lines 205-230
+205:   also governs the listening port inside the Docker image, so it must match the
+206:   published host port)
+207: - `CHIMERA_DISPATCHER`, `CHIMERA_WORKER`, `CHIMERA_AGGREGATOR` — model defaults
+208: - `CHIMERA_LOG_LEVEL` — observability log level
+209: - `CHIMERA_AUTH_ENABLED`, `CHIMERA_RATE_LIMIT_ENABLED`,
+210:   `CHIMERA_AUTO_ALLOW_ALL_CATALOG` — `"true"` / `"1"` to enable
+211: - `DEEPSEEK_KEY` / `DEEPSEEK_API_KEY`, `OPENROUTER_KEY` / `OPENROUTER_API_KEY`,
+212:   `OPENAI_*`, `XAI_*`, `ZAI_*`, `ANTHROPIC_*`, `GEMINI_*` — populate
+213:   `api_keys.*` for that provider
+214: 
+215: ### First-run remedies
+216: 
+217: | Symptom | The message names | Do this |
+218: |---|---|---|
+219: | `error: No chimera.yaml found. …` (one line, exit 2, no traceback) | `chimera config init` | Run `chimera config init` — it bootstraps `chimera.yaml` from the shipped `chimera.yaml.example` (local copy, repo checkout, or the copy inside t
+220: | A provider rejects the call (`401`, `Missing credentials`, `invalid api key`) | the provider **and its own env var**, e.g. `provider 'deepseek' rejected the credentials or none were found: set DEEPSEEK_API_KEY` | Set that variable (or you
+221: 
+222: The env var is resolved from the provider that actually served the model —
+223: `providers.<name>.api_key_env` if set, else the canonical name in the table
+224: above (`google` → `GEMINI_API_KEY`), else `<PROVIDER>_API_KEY`. LiteLLM's own
+225: error prose is provider-blind (a DeepSeek call is served through the OpenAI
+226: SDK and mentions `OPENAI_API_KEY`), so Chimera puts its accurate remedy in
+227: front of it on every surface: CLI, REST body, MCP tool result, trace and logs.
+228: Keyless loopback providers (`lmstudio`, `ollama`) keep their raw error text —
+229: Chimera never names a key variable for an endpoint that needs none. A custom
+230: `base_url` provider follows the same rule: a failure from the Hermes gateway
+
+### board owner search (all 578 rows, all string fields, case-insensitive)
+DF-CHIMERA-V2-11 | complete | P2 | tokens=['gemini'] | [P2] scripts/model_sync.py recency score is dead code — 0 of 7,845 models.dev cache rows carry `crea
+CH-GAP-055 | complete | P2 | tokens=['minimax'] | [P2] /v1/models advertises cost_per_1k_input/output null for 7 of 42 models that each declare a cost
+DF-CHIMERA-V2-26 | complete | P2 | tokens=['stepfun'] | [P2] The model sync scans only core-13 models.dev rows, so a genuine frontier release that lands fir
+DF-CHIMERA-V2-28 | complete | P3 | tokens=['stepfun'] | [P3] The catalog routes StepFun through OpenRouter while the deployment holds a native STEPFUN_API_K
+DF-CHIMERA-V2-49 | complete | P2 | tokens=['minimax', 'stepfun'] | [P2] Preferring the task-router registry cost the model sync 10 of its 13 core labs (3/13 providers 
+DF-CHIMERA-V2-50 | complete | P3 | tokens=['minimax'] | [P3] Core-scan catalog dedupe is exact-key while the reseller watch dedupes by basename, so a model 
+DF-CHIMERA-V2-64 | complete | P2 | tokens=['stepfun'] | [P2] model-sync --diff seen filter matches the LANE-resolved id exactly, so a model re-surfaces as '
+DF-CHIMERA-V2-67 | complete | P2 | tokens=['minimax', 'stepfun'] | [P2] model-sync lane/core split (DF-65) demotes a genuine core-lab release: openai/gpt-6.1-sol (Open
+README-2 | complete | P3 | tokens=['minimax'] | P4 — Providers table drift: README.md:598 lists DeepSeek model 'r1' but the shipped catalog (chimera
+README-3 | complete | P3 | tokens=['minimax'] | P4 — README.md:608 understates the 9router provider: '~269 models across 15 upstream prefixes' — the
+DOC-15 | complete | P4 | tokens=['minimax'] | P4 — README.md:652 and docs/CONFIG.md:511 state contradictory 9router catalog counts (400 models/16 
+DOC-22 | complete | P4 | tokens=['gemini'] | P4 — rot: specs/architecture.md teaches model ids and category keys the shipped service rejects (12 
+DOC-23 | complete | P5 | tokens=['minimax'] | P5 — specs/web-ui.md is an unmarked one-off build brief whose Current State route list omits the shi
+README-7 | complete | P4 | tokens=['gemini'] | P4 — README.md is older than the latest release and has not been reviewed against 41 post-release co
+README-9 | complete | P4 | tokens=['minimax', 'gemini'] | P4 — README.md:647 Providers table lists 'Gemini 2.5 Flash': no gemini-2.5-* id exists in the live c
+DF-CHIMERA-V2-111 | pending | P2 | tokens=['gemini'] | [observability] /metrics is blind to a degraded deliberation: 2 of 2 workers failed upstream, scrape
+DF-CHIMERA-V2-120 | complete | P1 | tokens=['gemini'] | [dogfood] one dead provider destroys the whole deliberation: 3 of 4 real runs today ended rc=2 after
+DF-CHIMERA-V2-121 | pending | P2 | tokens=['gemini'] | [dogfood] trace token/cost accounting trusts provider-reported usage: a 352-char worker prompt repor
+rows with any token hit: 18
+
+### open rows at P1-P3 (any family), title shown for doc-flavor check
+REVIEW-CHIMERA-003 | P3 | [P3] Dormant ~/chimera v1 duplicate: HEAD 81819db (2026-09-24, identical to chimera-v2 origin/master), 0 unpushed, 5 untracked fil
+QA-CHIMERA-V2-DOCS-1 | P3 | [P3] chimera-v2-docs battery evidence missing — the filed run is permanently uncollectable (stale-launch TTL crossed at 89841s); a
+DF-CHIMERA-V2-101 | P2 | [feat] frugal cascade formation: cheapest-first with confidence-gated escalation (FrugalGPT class)
+DF-CHIMERA-V2-103 | P2 | [feat] consensus formation: N samples from ONE strong model + consistency vote — settles Self-MoA vs subtask-specialization on our
+DF-CHIMERA-V2-105 | P3 | [feat] semantic pre-gate: embed the query to pick the formation in milliseconds before any LLM call (vLLM-semantic-router class)
+DF-CHIMERA-V2-106 | P2 | [feat] streaming responses: stream:true on the OpenAI-compatible surface (currently a hard 400)
+DF-CHIMERA-V2-107 | P3 | [feat] response cache: embedding-keyed reuse of prior deliberations for zero-shot workloads
+DF-CHIMERA-V2-109 | P2 | [feat] zero-shot that turns into a DAG: upfront context bundle + planner routing + scoped worker question-back tool calls
+DF-CHIMERA-V2-111 | P2 | [observability] /metrics is blind to a degraded deliberation: 2 of 2 workers failed upstream, scrape still shows one clean 2xx
+DF-CHIMERA-V2-112 | P3 | [observability] SSE stream connection lifetime lands in the shared request-duration histogram, so the documented p95 alert tracks 
+QA-CHIMERA-V2-46 | P2 | [qa] install-leg act CI cell captures no step output, so its three red matrix legs (3.11/3.12/3.13) are unattributable - and lint 
+QA-CHIMERA-V2-47 | P2 | [qa] three install-leg cell verdicts contradict their own logs: chaos-shutdown says OK with every counter at zero, chaos-disconnec
+QA-CHIMERA-V2-48 | P3 | [qa] docker-deploy is ungradable on a shared bunker host: the compose stack publishes 8765, and up fails at `listen tcp4 0.0.0.0:8
+QA-CHIMERA-V2-49 | P3 | [qa] ui-probe grades N/A on a repo that ships GET /web/: the deployed bunker-qa.sh has no Python/FastAPI UI arm, so the QA-CHIMERA
+QA-CHIMERA-V2-50 | P2 | [qa] collect fails with 'cannot reach agent (ssh probe returned no state)' on an agent that bunker exec answers from the same cont
+DF-CHIMERA-V2-114 | P2 | `simple` is the premium preset: 2.9x wall and 2.2x cost vs `auto` on the same prompt
+DF-CHIMERA-V2-121 | P2 | [dogfood] trace token/cost accounting trusts provider-reported usage: a 352-char worker prompt reported 149,511 input tokens and 9
+DF-CHIMERA-V2-122 | P2 | [dogfood] /v1/health reports status=healthy while /v1/health/ready returns 503 on the identical cold cache (13 in_flight, 0 measur
+DF-CHIMERA-V2-124 | P3 | [dogfood] a fresh PyPI-style install prints a blocked-models UserWarning on every invocation, including chimera --version
+DF-CHIMERA-V2-125 | P2 | [P2] The documented deployment (docker compose up -d -> prod Dockerfile -> PyPI) serves 0.2.9, 129 commits behind HEAD, so the /me
+DF-CHIMERA-V2-129 | P2 | [P2] A provider's Retry-After header overrides retry.base_delay_ms entirely and is uncapped: Retry-After 1 -> 2.10s and Retry-Afte
+DF-CHIMERA-V2-132 | P2 | [P2] A client that walks away is not noticed: the abandoned deliberation keeps the only concurrency slot and keeps buying upstream
+DF-CHIMERA-V2-133 | P2 | [P2] Metrics book an abandoned request as a delivered 2xx success: 3 of 3 POST /v1/deliberate requests counted status=2xx with a f
+DF-CHIMERA-V2-134 | P3 | [P3] A stale deployment is invisible: /v1/health prints details.commit but nothing compares it to the branch, and the deploy/upgra
+DF-CHIMERA-V2-137 | P2 | P2 — README quickstart's first command takes 79 s (default auto formation); the same prompt is 5.77 s with --formation speed and t
+DF-CHIMERA-V2-111-R2 | P2 | P2 — recurrence of DF-CHIMERA-V2-111 on the RESPONSE surface: worker-layer wipeout returns 200 with top-level degraded_reasons=[] 
+INT-PROV-HEALTH-2026-11-25 | P3 | [P3] /v1/health degraded 3/3 sequential probes: cliproxy missing-credentials + hermes gateway queue_full (litellm BadRequestError 
+CHIMERA-V2-REVIEW-010 | P2 | Locked uv install rejects the committed lockfile on a fresh clone
+QA-CHIMERA-V2-52 | P2 | [QA][harness] chimera-v2-qa battery blocked at preflight: bunker-qa.sh target-binding refuses fleet target 'chimera-v2' vs origin-
+RELEASE-READINESS-2026-12-07 | P1 | [releng] v0.4.0 cut pending: owner authorization + mirror re-convergence (candidate 72511bc stale after 0-15 mirror drift 2026-12-
+RELEASE-PARITY-2026-12-07 | P1 | [releng] Restore GitHub mirror parity and exact-tip CI for v0.4.0
+SKIPPED-INSTALL-CHIMERA-V2-22 | P2 | SKIPPED-install-bunker: lifecycle guard could not scan QA launcher
+DF-CHIMERA-V2-138 | P1 | Auto formation selects budget-exhausted providers; fresh runs re-attempt dead providers (rc=2, no answer)
+DF-CHIMERA-V2-139 | P1 | dispatch stage not overridable via --stage-models; dead dispatcher provider collapses every run to a generic single-worker formati
+DF-CHIMERA-V2-140 | P2 | --json trace records a 195-char worker prompt while the provider reports 45,699 prompt tokens; wire payload unattributable
+DF-CHIMERA-V2-141 | P2 | chimera serve answers 404 on / — web UI only at /web/, no root redirect
+DF-CHIMERA-V2-142 | P2 | GET /web/sessions 404s while the served OpenAPI spec advertises the route
+DF-CHIMERA-V2-143 | P2 | chimera models lists 1,178 model rows with no credential/liveness/budget signal
+CHIMERA-V2-REVIEW-011 | P2 | Documented strict pytest command aborts before collection on pytest-asyncio warning
+CHIMERA-V2-REVIEW-012 | P3 | SSE completion frame omits stage_count, so the answer bubble reports one stage for a three-stage run
+QA-CHIMERA-V2-53 | P3 | [harness] chaos-corruption grades silent-success on a board-JSONL surface the product binary never opens (fresh-install battery ch
+DF-CHIMERA-V2-144 | P2 | [dogfood] shipped chimera.yaml.example advertises speed and quick-panel presets whose worker model is absent from its own catalog 
+DF-CHIMERA-V2-145 | P3 | [dogfood] pre-config provider discovery logs bypass observability.log_level — every CLI command prints 3 info-level JSON events on
+DF-CHIMERA-V2-146 | P2 | [dogfood] --stage-models cannot repair a preset whose worker model is missing from the catalog — DAG validation at build time prec
+DF-CHIMERA-V2-147 | P2 | [dogfood] `chimera formations` lists presets that cannot load on the shipped config, and there is no `chimera config validate`
+DF-CHIMERA-V2-148 | P2 | [dogfood] the embedded-library failure contract is undocumented — `deliberate()` returns the error placeholder inside `.answer` wi
+DF-CHIMERA-V2-149 | P3 | [dogfood] the library per-call controls (`DeliberationOverrides`: max_tokens, timeouts, allowed_models, output_schema) are documen
+DF-CHIMERA-V2-150 | P2 | [dogfood] `timeout_total_s` is not a total — it clamps every stage, so a 2-stage deliberation runs about 2x the budget (measured 4
+DF-CHIMERA-V2-151 | P1 | [P1] chat-surface idempotency ignores the request body: a reused key with a DIFFERENT prompt replays the first answer (the 409 gua
+DF-CHIMERA-V2-152 | P1 | [P1] web UI Live DAG panel silently stops rendering after its first render: stale data-processed — every later mermaid.run skips, 
+DF-CHIMERA-V2-153 | P3 | [P3] web UI formation select labels simple "Simple — single worker" but the shipped simple preset runs TWO workers (charges an una
+DF-CHIMERA-V2-154 | P3 | [P3] README promises /v1/health healthy means every provider probe SUCCEEDED, but the API also emits healthy when every probe is s
+DF-CHIMERA-V2-155 | P2 | /web/sessions conversation store is restart-ephemeral and undocumented; post-restart 404 is indistinguishable from an unknown id
+DF-CHIMERA-V2-156 | P2 | [P2] Every documented custom-DAG request logs a false unknown_formation warning (formation=custom, using=auto)
+DF-CHIMERA-V2-157 | P3 | [P3] README/docs custom-DAG example stage model anthropic/claude-sonnet-4.6 is absent from the shipped catalog — the copy-paste ex
+DF-CHIMERA-V2-158 | P2 | [P2] Debate preset: README mermaid + docs/CONFIG.md say 3 workers, the shipped example and the live product run 2 with a full fan-
+DF-CHIMERA-V2-159 | P2 | [P2] debate formation gives every worker the same generic prompt on the same model — both debaters converged on the same verdict; 
+DF-CHIMERA-V2-157-R2 | P3 | [P3] Recurrence of DF-CHIMERA-V2-157: claude-sonnet-4.6 also cited in docs/CONFIG.md:266 and docs/OPENAI_API.md:716 examples — abs
+DF-CHIMERA-V2-53-R2 | P2 | [P2] chimera_format_negotiation reported on plain OpenAI-SDK calls: dispatcher-authored schema + schema-incapable aggregator surfa
+RELEASE-CLOSURE-TR251-2026-12-08 | P3 | Board-completion gate needs a CI-evidence closing path for release rows with no judge run
+CHIMERA-V2-REVIEW-013 | P2 | [P2] Built sdist publishes 613 operational board/evidence files plus 47 dogfood logs
+DF-CHIMERA-V2-160 | P2 | [P2] auto formation demotes to generic single-worker on dispatcher provider failure - the promised multi-model team is served by O
+DF-CHIMERA-V2-161 | P3 | [P3] every CLI invocation prints 7 healthy-state api_key_source_fallback WARNING lines on stderr - even for local model-free comma
+DF-CHIMERA-V2-162 | P3 | [P3] MCP tool replies arrive as single newline-delimited JSON frames up to 155KB - a raw-stdio JSON-RPC client on asyncio's defaul
+DF-CHIMERA-V2-163 | P3 | [P3] config-load provider discovery synchronously re-fetches models.dev when the cache is TTL-stale BEFORE the MCP server answers 
+DF-CHIMERA-V2-164 | P2 | [P2] Tier-1 pre-commit secret arm re-scans WHOLE staged files: since DOC-51 landed every board-file commit trips on its quoted 'ex
+DOC-68 | P1 | P1 — documented `chimera config init --force` destroys existing configuration without a backup or confirmation
+open P1-P3 rows total: 67
+
+exit=0
