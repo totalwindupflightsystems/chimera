@@ -1,0 +1,502 @@
+===== tick identity =====
+chimera-v2-docs-2026-12-08-05-56-11; audited tip 874e2897f5d8a0056b70eeb8867e4d47e2c17bcc (HEAD==origin/main at audit start); 18th docs-lane tick of 2026-12-08; first delivery of this tick id.
+
+===== git rev-parse HEAD =====
+938046b03bec6dd2f34193e4fa61d86f0125c665
+
+===== git log -5 (tip context) =====
+938046b 2026-12-08 00:56:46 -0500 dogfood: chimera-v2 PROMISING-BUT-ROUGH — /web/ Live DAG panel silently never re-renders (DF-CHIMERA-V2-152/153/154)
+874e289 2026-12-08 00:55:33 -0500 chore(board): harvest stranded board rows from tick chimera-v2-docs-2026-12-08-05-28-17 (SCHED-GAP-17041)
+e4af3c2 2026-12-08 00:49:19 -0500 docs(audit): file DOC-41/DOC-42 — undocumented chimera_discarded_overrides response field; SKILL.md SDK-default keys misread as wire keys (tick chimera-v2-docs-2026-12-08-05-28-17)
+0e8d5c3 2026-12-08 00:34:08 -0500 chore(board): ops verification fire 2 for DF-CHIMERA-V2-134 (05-22-57)
+90b3fd7 2026-12-08 00:25:45 -0500 dogfood: chimera-v2 promising-but-rough — chat idempotency replays the wrong answer (DF-CHIMERA-V2-151)
+
+
+===== repo gate scripts/check_docs_index.sh (rc=0) =====
+✓ docs index: no dogfood log added in this commit
+
+
+===== doc_link_census.py /home/kara/chimera-v2 (rc=0) =====
+root: /home/kara/chimera-v2
+markdown files scanned: 121 (excluded: .git, .gitreins, node_modules, .venv, venv, dist, build, target, .coding-hermes/board/evidence)
+dead relative links: 1
+distinct dead targets: 1
+  resolve by suffix swap [('.md', '.spec.md')]: 0   <- mechanical generator class
+  resolve neither way: 1   <- pages never captured; needs a manifest, not a rewrite
+by top-level path:
+        1  .github
+SAMPLE .github/PULL_REQUEST_TEMPLATE.md -> CONTRIBUTING.md  [no renamed sibling (never captured)]
+
+
+===== doc_anchor_census.py /home/kara/chimera-v2 (rc=1 = dead anchors found, all owned by open DOC-32) =====
+md files scanned: 47
+dead internal anchors: 3
+  docs/CONFIG.md -> #lock_dispatcher--lock_aggregator-what-a-locked-config-absorbs   [no heading slugs to 'lock_dispatcher--lock_aggregator-what-a-locked-config-absorbs']
+  docs/OPENAI_API.md -> #idempotency   [no heading slugs to 'idempotency']
+  docs/OPENAI_API.md -> #idempotency-on-v1chatcompletions   [no heading slugs to 'idempotency-on-v1chatcompletions']
+
+
+===== path_ref_census.py /home/kara/chimera-v2 (rc=0) =====
+corpus files scanned: 48 (excluded: .coding-hermes, docs/acceptance, docs/decisions, docs/dogfood, docs/envelopes, docs/evidence, docs/registry-runs, docs/releases, docs/research, docs/reviews, docs/usage)
+path tokens resolved: 300
+
+DEAD repo-path references (10 distinct) — candidates, read each line before filing:
+  data/answers/2798-gitreins-tier2-time-cap-queue-contention-variant.json cited at .gitreins/COMPLETION-BUDGET.md:36
+  data/tables/models.jsonl                       cited at skills/chimera-usage/SKILL.md:1034
+  docs/design-decisions.md                       cited at docs/traceability-doctrine.md:23, docs/traceability-doctrine.md:120
+  tests/test_closeout_reuse.py                   cited at .gitreins/COMPLETION-BUDGET.md:140
+  tests/test_judge.py                            cited at .gitreins/JUDGE-LANE.md:207
+  tests/test_judge_tier2_grading.py              cited at .gitreins/JUDGE-LANE.md:208
+  tests/test_llm.py                              cited at .gitreins/JUDGE-LANE.md:206
+  tests/test_llm_gap074.py                       cited at .gitreins/JUDGE-LANE.md:207
+  tests/test_llm_lane_validation.py              cited at .gitreins/JUDGE-LANE.md:195, .gitreins/JUDGE-LANE.md:206
+  tests/test_poc78_llm_probe_and_cap.py          cited at .gitreins/JUDGE-LANE.md:208
+
+
+===== doc_inbound_census.py --root /home/kara/chimera-v2 --exclude-prefix .coding-hermes/board/evidence --exclude-prefix docs/evidence --control docs/CONFIG.md --control README.md (rc=0) =====
+READ-ERROR .coding-hermes/evidence/chimera-v2-ops-DF-CHIMERA-V2-134-20261208-0426.md: [Errno 2] No such file or directory: '/home/kara/chimera-v2/.coding-hermes/evidence/chimera-v2-ops-DF-CHIMERA-V2-134-20261208-0426.md'
+corpus files: 127   internal edges: 118
+
+--- ZERO inbound internal refs ---
+  .coding-hermes/dogfood-log.md
+  .coding-hermes/evidence/RELEASE-PARITY-2026-11-16/artifact-acceptance-0.3.0.md
+  .coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run31-provider-resilience/INDEX.md
+  .coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/INDEX.md
+  .coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/usage-section.md
+  .coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/INDEX.md
+  .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-50-02/provenance-receipt.md
+  .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-01-13-45/provenance-receipt.md
+  .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-01-30-31/provenance-receipt.md
+  .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-01-44-27/provenance-receipt.md
+  .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-03-30/provenance-receipt.md
+  .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-43-54/provenance-receipt.md
+  .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-54-32/provenance-receipt.md
+  .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-03-03-36/provenance-receipt.md
+  .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-03-16-37/provenance-receipt.md
+  .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-03-24-47/real-use.md
+  .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-01-54/real-use.md
+  .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/real-use.md
+  .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/real-use.md
+  .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/real-use.md
+  .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-05-32-00/real-use.md
+  .coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/install-leg.md
+  .coding-hermes/evidence/chimera-v2-ops-2026-11-26-04-22-46.md
+  .coding-hermes/evidence/chimera-v2-ops-DF-CHIMERA-V2-134-20261129-1158.md
+  .coding-hermes/evidence/chimera-v2-ops-DF-CHIMERA-V2-134-20261208-0426.md
+  .coding-hermes/evidence/chimera-v2-ops-DF-CHIMERA-V2-134-20261208-0453.md
+  .coding-hermes/evidence/chimera-v2-ops-DF-CHIMERA-V2-134-20261208-0522.md
+  .coding-hermes/evidence/chimera-v2-qa-2026-12-07-23-48-42/preflight-report.md
+  .coding-hermes/evidence/qa-harness-QA-CHIMERA-V2-47/NOTES.md
+  .coding-hermes/evidence/readme-2026-11-23-13-30-00/report.md
+  .coding-hermes/evidence/readme-sweep-2026-12-07-tick-22-52-04.md
+  .coding-hermes/evidence/release-readiness-2026-11-27.md
+  .coding-hermes/evidence/release-readiness-2026-12-07.md
+  .coding-hermes/evidence/release-readiness-2026-12-08.md
+  .coding-hermes/tasks.md
+  .github/ISSUE_TEMPLATE/bug_report.md
+  .github/ISSUE_TEMPLATE/feature_request.md
+  .github/PULL_REQUEST_TEMPLATE.md
+  .gitreins/COMPLETION-BUDGET.md
+  .gitreins/JUDGE-LANE.md
+  .gitreins/history/2026-06-21/a28de1c0/summary.md
+  .gitreins/history/2026-06-21/b5aba7fe/summary.md
+  .gitreins/history/2026-06-21/c1050e77/summary.md
+  .gitreins/history/2026-06-22/64f4250b/summary.md
+  .memory-bank/active-context.md
+  .memory-bank/product-context.md
+  .memory-bank/progress.md
+  .memory-bank/project-brief.md
+  .memory-bank/system-patterns.md
+  .memory-bank/tech-context.md
+  SECURITY.md
+  docs/README_RELEASE_REVIEW_2026-10-27.md
+  reports/dependency_review_2026-10-13.md
+  reports/deps-refresh-20261029.md
+  reports/model_sync_weekly.md
+  reports/model_sync_weekly_20260919_archive.md
+  skills/chimera-usage/SKILL.md
+  specs/architecture.md
+  specs/web-ui.md
+  src/chimera/web/static/vendor/README.md
+orphan count: 60
+
+--- CONTROL pages (must show inbound refs) ---
+  README.md: 1 inbound ['docs/README.md']
+
+--- decision rule ---
+A zero is a finding only when (a) the corpus excluded non-reader trees, (b) the control
+shows hits, and (c) no excluded corpus is the page's intended home. State the exclusion
+list in the row so the worker can re-run the same census.
+
+
+===== premise re-verification probes at HEAD blobs (residue sweep + DOC-30/32/35/36/38/41/37) =====
+RESIDUE-SWEEP rc=1
+(zero hits)
+
+=== DOC-30 unhealthy token rc=0 ===
+HEAD:docs/CONFIG.md:1128:  probe-able, leaves the array, and joins the `status` / `unhealthy_providers`
+HEAD:docs/CONFIG.md:1137:Full response schema, the sibling arrays (`unhealthy_providers`,
+HEAD:docs/INTEGRATION.md:105:| `GET` | `/v1/health` | Health check (healthy / degraded / unhealthy) |
+HEAD:docs/INTEGRATION.md:577:- `unhealthy` — no provider reachable. Expect failures (or circuit-open
+HEAD:docs/OPENAI_API.md:731:  "unhealthy_providers": ["cliproxy"],
+HEAD:docs/OPENAI_API.md:761:| `status` | `string` | `healthy` when `unhealthy_providers` is empty, `degraded` otherwise. There is no third value: a deployment with no reachable provider is `degraded` with the names in the array, not a separate status |
+HEAD:docs/OPENAI_API.md:762:| `unhealthy_providers` | `string[]` | Sorted names of providers whose probe failed for a reason that says something about the provider (connection failure, HTTP 5xx, auth, quota, missing key). The two UNMEASURED classes below are excluded — they are named in their own arrays and prove nothing about reachability |
+HEAD:docs/OPENAI_API.md:763:| `discovered_not_configured` | `string[]` | Sorted names auto-discovery added to `providers` that have no model to probe — see the section below. They are **not provider state**: excluded from `status` and from `unhealthy_providers` |
+HEAD:docs/OPENAI_API.md:812:leaves this array, and joins the `status` / `unhealthy_providers` math. To make it
+HEAD:docs/RESILIENCE.md:153:| `GET /v1/health` | Overall health | `{"status": "healthy"\|"degraded"\|"unhealthy"}` |
+HEAD:docs/RESILIENCE.md:175:- **unhealthy**: config failed to load
+HEAD:docs/SECURITY.md:56:  unhealthy/slow/skipped detail); this is the one to alert on
+HEAD:docs/USAGE.md:468:* top-level `unhealthy_providers` — the sorted names of the providers whose
+HEAD:docs/USAGE.md:481:So `curl -s localhost:8765/v1/health | jq -r '.unhealthy_providers[]'` lists
+HEAD:docs/USAGE.md:484:`unhealthy_providers` list in its 200 body. A healthy provider has no
+HEAD:docs/USAGE.md:494:`slow_providers` array (parallel to `unhealthy_providers`, which keeps its
+HEAD:docs/USAGE.md:506:curl -s localhost:8765/v1/health | jq '{status, unhealthy_providers, slow_providers}'
+HEAD:docs/USAGE.md:507:# {"status":"healthy","unhealthy_providers":[],"slow_providers":["hermes"]}
+HEAD:docs/USAGE.md:582:* `WARNING: providers reported unhealthy by /v1/health: <name> [<class>] …` — any
+HEAD:docs/dogfood/2026-10-09-run20-integration.md:24:   health endpoint's `unhealthy_providers` names it). Results, twice, cold:
+HEAD:docs/dogfood/2026-11-20-run31-provider-resilience-integration.md:50:`/v1/health/ready` → **503** in 1.517 s (`in_flight: 13`, `unhealthy: 0`), reproduced 3/3.
+HEAD:docs/dogfood/2026-11-23-run35-fallback-auth-integration.md:44:- `formation=quick` (includes `hermes/glm-5.3-flash`, unhealthy "queue_full" 6 min earlier):
+HEAD:docs/dogfood/2026-12-08-integration.md:52:   field. `/v1/health/ready` already knows the providers are unhealthy but
+HEAD:docs/dogfood/diagnostics.md:63:   "unknown" instead of "unhealthy" when the probe itself can't run.
+HEAD:docs/dogfood/diagnostics.md:932:  /v1/health.unhealthy_providers names) → 200 in 8.3-10.5s, real merged
+HEAD:docs/dogfood/diagnostics.md:1249:`/v1/health` → 200 `{"status":"healthy","in_flight":13,"unhealthy":0}` in 1.519 s and
+HEAD:docs/dogfood/diagnostics.md:1283:Same-minute `/v1/health`: `status=degraded`, `unhealthy_providers=[cliproxy,deepseek]`,
+HEAD:docs/dogfood/diagnostics.md:1365:`/v1/health/ready` confirms it (`unhealthy_providers: [cliproxy, deepseek]`).
+HEAD:docs/dogfood/diagnostics.md:1403:- Budget checks before a run: `curl :8765/v1/health/ready | jq .unhealthy_providers` —
+HEAD:docs/operations.md:147:| `GET /v1/health` | detailed health: `status` (`healthy`/`degraded`/`unhealthy`), plus `details.providers` with per-provider latency, `unhealthy_providers` and `slow_providers` |
+HEAD:docs/operations.md:240:2. `curl -s localhost:8765/health` — `degraded`/`unhealthy` with a provider named
+HEAD:docs/operations.md:241:   in `unhealthy_providers` is an upstream credential/quota problem, not a
+HEAD:src/chimera/api/server.py:8:* ``GET  /v1/health``           — health check (healthy/degraded/unhealthy).
+HEAD:src/chimera/api/server.py:1511:        ``unhealthy_providers`` (DF-CHIMERA-V2-14) is the machine-readable
+HEAD:src/chimera/api/server.py:1525:        NOT in ``unhealthy_providers``; they are named here with their
+HEAD:src/chimera/api/server.py:1528:        before: ``healthy: false``, named in ``unhealthy_providers``, and
+HEAD:src/chimera/api/server.py:1543:        when a CONFIGURED provider (or one that owns a model) is unhealthy. A
+HEAD:src/chimera/api/server.py:1636:            unhealthy, discovered_not_configured = _health_degraded_provider_names(
+HEAD:src/chimera/api/server.py:1643:            status_value = "healthy" if not unhealthy else "degraded"
+HEAD:src/chimera/api/server.py:1646:                "unhealthy_providers": unhealthy,
+HEAD:src/chimera/api/server.py:1674:                "unhealthy_providers": [name for name in sorted(cfg.providers) if name not in excluded],
+HEAD:src/chimera/api/server.py:1686:        The 200 body carries `unhealthy_providers` alongside `providers`
+HEAD:src/chimera/api/server.py:1730:                unhealthy, discovered_not_configured = _health_degraded_provider_names(cfg, provider_status)
+HEAD:src/chimera/api/server.py:1733:                    "unhealthy_providers": unhealthy,
+HEAD:src/chimera/api/server.py:2039:#: failure marks the provider unhealthy (one model may be blocked by a
+HEAD:src/chimera/api/server.py:2142:def _unhealthy_provider_names(
+HEAD:src/chimera/api/server.py:2151:    with no ``healthy`` key counts as unhealthy (nothing was proven).
+HEAD:src/chimera/api/server.py:2156:    The endpoint's top-level ``unhealthy_providers`` field deliberately uses
+HEAD:src/chimera/api/server.py:2166:def _unhealthy_entries(
+HEAD:src/chimera/api/server.py:2172:    :func:`_unhealthy_provider_names`.  ``info`` is normalized so a
+HEAD:src/chimera/api/server.py:2173:    malformed (non-dict) entry reads as ``{}`` — i.e. unhealthy with no
+HEAD:src/chimera/api/server.py:2350:    The value of the top-level ``unhealthy_providers`` field on
+HEAD:src/chimera/api/server.py:2363:    ``status`` stays ``healthy`` and ``unhealthy_providers`` stays ``[]``
+HEAD:src/chimera/api/server.py:2379:        for name, info in _unhealthy_entries(provider_status)
+HEAD:src/chimera/api/server.py:2487:    in ``unhealthy_providers`` instead of silently reading as healthy.  For
+HEAD:src/chimera/api/server.py:2490:    models from the provider are tried before it is marked unhealthy; the last
+HEAD:src/chimera/api/server.py:2530:            # unhealthy is what keeps ``status`` and ``unhealthy_providers``
+HEAD:src/chimera/config.py:305:    openrouter, ...) were previously misreported as unhealthy under the
+HEAD:src/chimera/engine.py:619:    # The same set ``/v1/health`` publishes as ``unhealthy_providers``; named
+HEAD:src/chimera/engine.py:622:    unhealthy_providers: dict[str, str] = {}
+HEAD:src/chimera/engine.py:627:            unhealthy_providers[str(provider)] = str(
+HEAD:src/chimera/engine.py:630:    return unhealthy_providers
+HEAD:src/chimera/engine.py:660:    unhealthy_providers = _health_quota_providers(provider_health)
+HEAD:src/chimera/engine.py:675:        if entry.provider in unhealthy_providers:
+HEAD:src/chimera/engine.py:676:            detail = unhealthy_providers[entry.provider]
+
+=== DOC-32 CONFIG lock heading rc=0 ===
+HEAD:docs/CONFIG.md:17:  lock_dispatcher: false
+HEAD:docs/CONFIG.md:143:| `lock_dispatcher` | `bool` | `false` | If `true`, the dispatcher role keeps its configured model: a request's `dispatcher_model` is discarded (and reported — see [`lock_dispatcher` / `lock_aggregator`](#lock_dispatcher--lock_aggregator-what-a-locked-config-absorbs)) |
+HEAD:docs/CONFIG.md:151:### `lock_dispatcher` / `lock_aggregator` — what a locked config absorbs
+HEAD:docs/CONFIG.md:159:| `lock_dispatcher: true` | `dispatcher_model` | the dispatcher call that designs the DAG |
+
+=== DOC-35 health_endpoint_budget_s rc=0 ===
+HEAD:src/chimera/api/server.py:1153:    waits at most ``server.health_endpoint_budget_s`` for a background
+HEAD:src/chimera/api/server.py:1559:        ``server.health_endpoint_budget_s`` (default 1.5s) for the probe and
+HEAD:src/chimera/api/server.py:1579:        PERF-1; now it pays at most ``health_endpoint_budget_s`` while the
+HEAD:src/chimera/api/server.py:1699:        at most ``server.health_endpoint_budget_s`` for the (single-flight,
+HEAD:src/chimera/api/server.py:2226:#: and has outlived the endpoint's ``server.health_endpoint_budget_s`` waiting
+HEAD:src/chimera/api/server.py:2304:       up to ``server.health_endpoint_budget_s``.  Done in time → fresh
+HEAD:src/chimera/api/server.py:2329:    done, _pending = await asyncio.wait({task}, timeout=config.server.health_endpoint_budget_s)
+HEAD:src/chimera/api/server.py:2359:      ``health_endpoint_budget_s`` waiting budget (PERF-1); it may still land
+HEAD:src/chimera/config.py:321:    health_endpoint_budget_s: float = Field(default=1.5, gt=0)
+
+=== DOC-36 X-Chimera-Timeout rc=0 ===
+HEAD:docs/CONFIG.md:545:  (`X-Chimera-Timeout`), and a request can only *lower* the configured ceiling.
+HEAD:docs/PRD.html:192:    <li><strong>Request header</strong> – <code>X-Chimera-Timeout</code> overrides per request (clamped to admin ceiling)</li>
+HEAD:docs/dogfood/2026-11-16-run30-budget-perf-integration.md:15:> The same budget is available per request on the REST surface (`X-Chimera-Timeout`), and a
+HEAD:docs/dogfood/2026-11-16-run30-budget-perf-integration.md:64:| R2 | same + `X-Chimera-Timeout: per_stage=2` | 200 in **2.05 s** — honoured, worker dropped at 2000 ms, `worker_failures` names it |
+HEAD:docs/dogfood/2026-11-16-run30-budget-perf-integration.md:65:| R3 | same + `X-Chimera-Timeout: per_stage=999` | 400 `per_stage=999.0 exceeds admin ceiling 30.0s` — correct |
+HEAD:docs/dogfood/2026-11-16-run30-budget-perf-integration.md:66:| R4 | same + `X-Chimera-Timeout: per_stage=abc` | 200 in **8.10 s**, no failures, no note — silent no-op |
+HEAD:docs/dogfood/2026-11-16-run30-budget-perf-integration.md:78:- **DF-CHIMERA-V2-116 (P2)** — `X-Chimera-Timeout` is silently ignored on `/v1/chat/completions`.
+HEAD:docs/dogfood/2026-11-16-run30-budget-perf-integration.md:122:- **`X-Chimera-Timeout` being undocumented** — checked before filing: CONFIG.md:322-323 *does*
+HEAD:docs/dogfood/2026-11-23-run35-fallback-auth-integration.md:69:| malformed `X-Chimera-Timeout` | 400 | ✅ `missing = in X-Chimera-Timeout: bananas` |
+HEAD:docs/releases/v0.3.0-notes.md:44:- **Malformed `X-Chimera-Timeout` headers answer 400** (DF-CHIMERA-V2-117),
+HEAD:docs/releases/v0.3.0-notes.md:81:  (unknown `allowed_models` id, malformed `X-Chimera-Timeout`, unparsable value).
+HEAD:src/chimera/api/server.py:988:    timeout_header = request.headers.get("X-Chimera-Timeout", "")
+HEAD:src/chimera/api/server.py:999:            raise HTTPException(status_code=400, detail=f"missing = in X-Chimera-Timeout: {pair}")
+HEAD:src/chimera/api/server.py:1004:                status_code=400, detail=f"unparsable value in X-Chimera-Timeout: {pair}"
+HEAD:src/chimera/api/server.py:1007:            raise HTTPException(status_code=400, detail=f"unparsable value in X-Chimera-Timeout: {pair}")
+HEAD:src/chimera/api/server.py:1023:            raise HTTPException(status_code=400, detail=f"unknown key in X-Chimera-Timeout: {pair}")
+HEAD:src/chimera/api/server.py:2004:            cache_key = "chat:" + json.dumps([key, request.headers.get("X-Chimera-Timeout", "")])
+HEAD:src/chimera/config.py:454:        3. Per-request header (X-Chimera-Timeout), cannot exceed admin ceiling
+HEAD:src/chimera/engine.py:55:#: or the per-request ``X-Chimera-Timeout`` header.
+
+=== DOC-38 speed/quick-panel presets rc=1 ===
+(zero hits)
+
+=== DOC-41 chimera_discarded_overrides rc=0 ===
+HEAD:src/chimera/api/server.py:782:    chimera_discarded_overrides: list[DiscardedOverride] | None = None
+HEAD:src/chimera/api/server.py:1474:        chimera_discarded_overrides=list(trace.discarded_overrides) or None,
+
+=== DOC-37 reports/ dir rc=1 ===
+(zero hits)
+
+
+===== probe2: version pins, CHANGELOG headings, releases dir, docs README index bodies =====
+
+=== DOC-38 speed preset (src) rc=1 ===
+(zero hits)
+
+=== DOC-38 quick-panel (src+docs) rc=0 ===
+HEAD:chimera.yaml.example:55:  quick-panel:
+
+=== DOC-38 speed in CONFIG.md rc=1 ===
+(zero hits)
+
+=== pyproject version rc=0 ===
+7:version = "0.4.0"
+
+=== README install/version rc=0 ===
+HEAD:README.md:22:pip install chimera-deliberation[full]        # full CLI + server in a venv
+HEAD:README.md:24:pip install chimera-deliberation[server]      # API server only
+HEAD:README.md:219:| `error: No chimera.yaml found. …` (one line, exit 2, no traceback) | `chimera config init` | Run `chimera config init` — it bootstraps `chimera.yaml` from the shipped `chimera.yaml.example` (local copy, repo checkout, or the copy inside the installed wheel, so a bare `pip install` works). `--force` overwrites an existing file. |
+HEAD:README.md:345:of the `[full]` extra too. On a bare `pip install chimera-deliberation` the
+HEAD:README.md:347:(`pip install chimera-deliberation[server]`, or `[full]` for the web UI and MCP
+HEAD:README.md:700:pip install -e ".[dev]"       # runtime deps + pytest + ruff + pylsp (guard's lint lane)
+HEAD:README.md:714:itself, so a fresh `pip install -e ".[full]"` venv can run `pytest tests/ -q`
+HEAD:README.md:744:pip install -e ".[full]"     # `chimera serve` needs fastapi+uvicorn ([server] also works)
+HEAD:README.md:1036:Reviewed the README against the v0.2.8 release and subsequent changes through 2026-10-27. The shipped `chimera.yaml.example` includes the `speed` formation, and the release workflow's simple/speed MCP probes are covered by the non-tag-gated `tests/test_release_template_formations.py` regression test. The review also reconciled the CLI JSON example and Google model table against the source and live catalog; the source-grounded record is `docs/README_RELEASE_REVIEW_2026-10-27.md`. README structure improvements remain tracked separately by README-8.
+HEAD:README.md:1038:*Verification baseline: v0.2.8 (`ba900827`); review date: 2026-10-27.*
+
+=== CHANGELOG headings rc=0 ===
+5:## [Unreleased]
+7:## [0.4.0] — 2026-11-30
+37:## [0.3.0] — 2026-11-21
+71:## [0.2.9] — 2026-10-30
+83:## [0.2.8] — 2026-10-25
+117:## [0.2.7] — 2026-09-21
+147:## [0.2.6] — 2026-09-17
+194:## [0.2.5] — 2026-09-11
+236:## [0.2.4] — 2026-09-11
+276:## [0.2.3] — 2026-09-08
+302:## [0.2.1] — 2026-08-23
+322:## [0.1.0] — 2026-06-18
+
+=== releases dir listing rc=0 ===
+v0.3.0-notes.md
+
+=== docs README index bodies rc=0 ===
+3:- [README](../README.md) — overview, quickstart, architecture diagrams
+4:- [CONFIG.md](CONFIG.md) — full `chimera.yaml` configuration reference
+5:- [CLI_PROXY.md](CLI_PROXY.md) — run a local CLI proxy (`claude-code-router`, `one-api`/`new-api`) as a provider: contract, base_url/key wiring, model-id mapping, measured example
+6:- [OPENAI_API.md](OPENAI_API.md) — OpenAI-compatible endpoint + custom DAG + SDK examples
+7:- [DEPS_REFRESH_2026-10-01.md](DEPS_REFRESH_2026-10-01.md) — dependency refresh record: landed groups, bound-blocked majors, remaining outdated census
+8:- [LITELLM_PIN.md](LITELLM_PIN.md) — the load-bearing `litellm<1.100` pin: why it exists, the freshness check (`scripts/litellm_pin_check.py`) and its cron wrapper, the three verdicts, and how to lift the cap safely
+9:- [USAGE.md](USAGE.md) — CLI, REST API, MCP, Python SDK patterns
+10:- [INTEGRATION.md](INTEGRATION.md) — integrate into your app: deployment, clients, auth, errors
+11:- [SECURITY.md](SECURITY.md) — security model and credential handling
+12:- [EDGE_CASES.md](EDGE_CASES.md) — critical edge cases and handling
+13:- [RESILIENCE.md](RESILIENCE.md) — retries, backpressure, format negotiation
+14:- [FAILURE_RESILIENCE.md](FAILURE_RESILIENCE.md) — partial failures, token limits, budget exhaustion
+15:- [LOCAL_CI.md](LOCAL_CI.md) — reproduce the hosted CI workflow locally with `act` (runner image pin, per-job commands)
+16:- [operations.md](operations.md) — deploy, supervision/restart policy, health probes, the `/metrics` families and scrape config, incident path
+17:- [REPO_LAYOUT.md](REPO_LAYOUT.md) — tracked repo-root layout, plus the intentional local-only exceptions (live config, harness state, ignore-rule policy)
+18:- [GITREINS.md](GITREINS.md) — the quality gate: lanes, DEGRADED-PASS/skip semantics, the staged-diff verdict-ordering trap
+19:- [traceability-doctrine.md](traceability-doctrine.md) — the `ch:trace` marker grammar, close-out tiers, and the evidence/witness contract
+20:- [model-catalog.yaml](model-catalog.yaml) — generated model catalog: category weights + cost tiers
+21:- [CONTRIBUTING.md](../CONTRIBUTING.md) — dev setup, tests, PR process
+22:- [CHANGELOG.md](../CHANGELOG.md) — release history
+23:- [releases/v0.3.0-notes.md](releases/v0.3.0-notes.md) — v0.3.0 release notes: what shipped, upgrade notes, verification evidence
+30:- [PRD.html](PRD.html) — early, dated product-requirements draft (HTML), kept for history
+31:- [Chimera-PRD.html](Chimera-PRD.html) — early, dated product-requirements draft (HTML), kept for history
+32:- [audit-2026-08.md](audit-2026-08.md) — 2026-08 eleven-point audit snapshot, historical
+36:- [dogfood/2026-12-08-053200-integration.md](dogfood/2026-12-08-053200-integration.md) — web UI walked by a real instrumented browser: the Live DAG panel silently never renders after its first paint (stale mermaid `data-processed`; raw markup shown, Fit/zoom inert, zero console errors), the formation select under-labels `simple`'s two workers, and README's `/v1/health` semantics contradict the shipped in-flight behavior; deliberations, stats and metrics all honest; 93 ms page load, 14.4 s cold / 12.9 s warm chat (2026-12-08)
+38:- [dogfood/2026-12-08-045624-integration.md](dogfood/2026-12-08-045624-integration.md) — OpenAI drop-in walked by the official `openai` SDK: stream/model/token/422/idempotency-replay contracts all held, but `/v1/chat/completions` idempotency is body-blind — a reused key with a different prompt returns the earlier answer (200, `X-Idempotent-Replay: true`) while `/v1/deliberate` 409s; measured 4.4 s warm deliberation, 1.8 ms wrong-answer replay (2026-12-08)
+40:- [dogfood/2026-12-08-042804-integration.md](dogfood/2026-12-08-042804-integration.md) — embedded-library walk: the library works (README snippet verbatim, structured output, concurrent calls) but its failure contract is undocumented, `DeliberationOverrides` is documented nowhere, and `timeout_total_s` clamps per stage (2 s budget -> 4.01 s); fresh bunker install at HEAD with 2439/2439 tests (2026-12-08)
+42:- [dogfood/2026-12-08-041650-integration.md](dogfood/2026-12-08-041650-integration.md) — preset walk: `speed`/`quick-panel` cannot load on the shipped template and `--stage-models` cannot repair them; the repair that does, plus scoped timings (2026-12-08)
+44:- [dogfood/2026-12-08-040154-integration.md](dogfood/2026-12-08-040154-integration.md) — fresh-user walk of the shipped template: unusable speed/quick-panel presets and info-level discovery logs; fresh bunker install at HEAD (2026-12-08)
+46:- [dogfood/2026-12-08-034727-integration.md](dogfood/2026-12-08-034727-integration.md) — configured CLI fallback and timing evidence (2026-12-08)
+48:- [dogfood/2026-11-26-150341-install-harvest.md](dogfood/2026-11-26-150341-install-harvest.md) — bunker installation harvest and evidence limits (2026-11-26)
+49:- [dogfood/2026-12-07-232913-mcp-consumer.md](dogfood/2026-12-07-232913-mcp-consumer.md) — raw stdio MCP consumer probes on a live server (2026-12-07)
+50:- [dogfood/2026-12-07-235921-mcp-partial.md](dogfood/2026-12-07-235921-mcp-partial.md) — partial MCP walk: official SDK results and open clauses (2026-12-07)
+51:- [dogfood/2026-12-07-run36-mcp-integration.md](dogfood/2026-12-07-run36-mcp-integration.md) — run-36 MCP integration report; install blocked by launcher guard (2026-12-07)
+52:- [dogfood/2026-12-08-integration.md](dogfood/2026-12-08-integration.md) — run-37 CLI real use: dead-provider selection and unreachable dispatch stage; six rows filed (2026-12-08)
+57:- [dogfood/2026-08-03-integration.md](dogfood/2026-08-03-integration.md) — run 1 integration report (2026-08-03)
+58:- [dogfood/2026-08-13-integration.md](dogfood/2026-08-13-integration.md) — run 2 integration report (2026-08-13)
+59:- [dogfood/2026-08-23-integration.md](dogfood/2026-08-23-integration.md) — run 3 integration report (2026-08-23)
+60:- [dogfood/2026-09-04-runB-integration.md](dogfood/2026-09-04-runB-integration.md) — run 6, release-lag + deploy-parity focus (2026-09-04)
+61:- [dogfood/2026-09-11-integration.md](dogfood/2026-09-11-integration.md) — run 7 integration report (2026-09-11)
+62:- [dogfood/2026-09-16-runB-integration.md](dogfood/2026-09-16-runB-integration.md) — run 9B, real-SDK + bunker-install focus (2026-09-16)
+63:- [dogfood/2026-09-20-runB-integration.md](dogfood/2026-09-20-runB-integration.md) — run 10, web-UI (`/web/`) live-DAG focus (2026-09-20)
+64:- [dogfood/2026-09-22-integration.md](dogfood/2026-09-22-integration.md) — run 11, custom-formation authoring focus (2026-09-22)
+65:- [dogfood/2026-09-23-integration.md](dogfood/2026-09-23-integration.md) — run 12, real-browser web-UI pass (2026-09-23)
+66:- [dogfood/2026-09-24-integration.md](dogfood/2026-09-24-integration.md) — run 13, docker deploy surface on fresh hardware (2026-09-24)
+67:- [dogfood/2026-09-25-integration.md](dogfood/2026-09-25-integration.md) — run 14, PyPI wheel install + independent MCP client (2026-09-25)
+68:- [dogfood/2026-09-25-run15-integration.md](dogfood/2026-09-25-run15-integration.md) — run 15, official OpenAI SDK compat surface (2026-09-25)
+69:- [dogfood/2026-09-25-run16-integration.md](dogfood/2026-09-25-run16-integration.md) — run 16, custom OpenAI-compatible provider seam focus (2026-09-25)
+70:- [dogfood/2026-09-28-run17-integration.md](dogfood/2026-09-28-run17-integration.md) — run 17, web UI auth friction (2026-09-28)
+71:- [dogfood/2026-10-01-run18-integration.md](dogfood/2026-10-01-run18-integration.md) — run 18, web UI scripted multi-turn (2026-10-01)
+72:- [dogfood/2026-10-09-run19-integration.md](dogfood/2026-10-09-run19-integration.md) — run 19, fresh-machine install + CLI machine-readable failure contracts (2026-10-09)
+73:- [dogfood/2026-10-09-run20-integration.md](dogfood/2026-10-09-run20-integration.md) — run 20, operator-under-load: concurrent panels + failure resilience per surface (2026-10-09)
+74:- [dogfood/2026-10-12-run21-integration.md](dogfood/2026-10-12-run21-integration.md) — run 21, re-proof of the run-20 fix wave + REST-vs-chat failure-visibility parity (2026-10-12)
+75:- [dogfood/2026-10-12-run22-integration.md](dogfood/2026-10-12-run22-integration.md) — run 22, SSE wire protocol client implemented from docs/INTEGRATION.md alone (2026-10-12)
+76:- [dogfood/2026-10-15-run23-integration.md](dogfood/2026-10-15-run23-integration.md) — run 23, idempotency + REST custom-DAG seam (2026-10-15)
+77:- [dogfood/2026-10-15-run24-integration.md](dogfood/2026-10-15-run24-integration.md) — run 24, chimera-mcp (MCP stdio surface) as a real client (2026-10-15)
+78:- [dogfood/2026-10-20-run25-integration.md](dogfood/2026-10-20-run25-integration.md) — run 25, task-router registry source: contract holds, price provenance broken (2026-10-20)
+79:- [dogfood/2026-10-23-run26-integration.md](dogfood/2026-10-23-run26-integration.md) — run 26, delivery chain: published wheel vs deployed service vs HEAD (2026-10-23)
+80:- [dogfood/2026-10-26-run27-integration.md](dogfood/2026-10-26-run27-integration.md) — run 27, fresh-install artifact identity + live API re-proof (2026-10-26)
+81:- [dogfood/2026-11-16-run28-integration.md](dogfood/2026-11-16-run28-integration.md) — run 28, operator's view of the monitoring plane: /metrics + health probes (2026-11-16)
+82:- [dogfood/2026-11-16-run29-library-integration.md](dogfood/2026-11-16-run29-library-integration.md) — run 29, in-process Python API: Engine + LiteLLMGateway as a library (2026-11-16)
+83:- [dogfood/2026-11-16-run30-budget-perf-integration.md](dogfood/2026-11-16-run30-budget-perf-integration.md) — run 30, per-stage budget surface + the cost of an explicit formation (2026-11-16)
+84:- [dogfood/2026-11-20-run31-provider-resilience-integration.md](dogfood/2026-11-20-run31-provider-resilience-integration.md) — run 31, provider resilience: one dead aggregator discards the whole run (2026-11-20)
+85:- [dogfood/2026-11-20-run33-retry-resilience-integration.md](dogfood/2026-11-20-run33-retry-resilience-integration.md) — run 33, retry layer: one call is three upstream requests, a recovered 429 is invisible (2026-11-20)
+86:- [dogfood/2026-11-20-run34-abandon-resume-integration.md](dogfood/2026-11-20-run34-abandon-resume-integration.md) — run 34, walking away: the abandoned run keeps the slot, keeps spending, and is counted as a success (2026-11-20)
+87:- [dogfood/2026-11-23-run35-fallback-auth-integration.md](dogfood/2026-11-23-run35-fallback-auth-integration.md) — run 35, live fallback: a credential-dead provider returns 200 with an aggregator-only answer, auth and error contracts verified, three surfaces timed (2026-11-23)
+88:- [dogfood/diagnostics.md](dogfood/diagnostics.md) — build/diagnostic trail behind the 2026-08-03 run
+
+=== docs/ ls rc=0 ===
+CLI_PROXY.md
+CONFIG.md
+Chimera-PRD.html
+DEPS_REFRESH_2026-10-01.md
+EDGE_CASES.md
+FAILURE_RESILIENCE.md
+GITREINS.md
+INTEGRATION.md
+LITELLM_PIN.md
+LOCAL_CI.md
+OPENAI_API.md
+PRD.html
+README.md
+README_RELEASE_REVIEW_2026-10-27.md
+REPO_LAYOUT.md
+RESILIENCE.md
+SECURITY.md
+USAGE.md
+audit-2026-08.md
+banner.png
+dogfood
+model-catalog.yaml
+operations.md
+releases
+traceability-doctrine.md
+
+
+===== probe3: formations example, CONFIG.md formations reference, README_REVIEW index check, release owner search =====
+
+=== formations in example rc=0 ===
+13:  deepseek: ${DEEPSEEK_API_KEY}
+14:  openrouter: ${OPENROUTER_API_KEY}
+15:  zai: ${ZAI_API_KEY}
+17:  dispatcher: deepseek/deepseek-v4-flash
+30:  enabled: false
+31:  mode: env
+32:formations:
+34:  auto:
+36:  simple:
+39:  speed:
+45:  debate:
+55:  quick-panel:
+64:  audit:
+72:  deepseek:
+74:  openrouter:
+76:  zai:
+113:  host: 0.0.0.0
+114:  port: 8765
+
+=== formations reference in CONFIG.md rc=0 ===
+3:`chimera.yaml` controls everything: model catalog, formations, providers, defaults, and observability.
+20:formations:
+140:| `dispatcher` | `string` | — | Model that designs the formation DAG |
+187:single prose string, and a run that also collapsed to the generic formation has
+226:* **Formations override.** A named formation may set its own
+227:  `aggregator_fallbacks`; that list REPLACES the defaults for that formation. An
+229:  formation; omitting the key inherits `defaults.aggregator_fallbacks`.
+239:## `formations`
+241:Named formation presets. Two styles:
+299:When a formation sets `rank: true`, one cheap **scorer call** scores every
+345:#### The dispatcher call: skipped for explicit formations (PERF-2)
+347:A custom DAG or any named non-auto preset is **executed without a dispatcher
+361:on a real DeepSeek model): the explicit formation used to pay **14.5 s of a
+368:`dispatch_prompts: true` on the formation:
+377:`dispatch_prompts` only ever adds the call back for an explicit formation;
+378:`auto` formations always keep the dispatcher, unchanged.
+380:### Per-formation merge fallback: `aggregator_fallbacks`
+382:A formation may carry its own merge fallback chain (same semantics as
+384:formation:
+396:  aggregator_fallbacks: []         # explicit: no chain for this formation
+404:## `auto_formation`
+406:Controls how the **default `auto` formation** (dispatcher-designed DAGs) picks
+414:auto_formation:
+423:DeepSeek-only formations instead of picking OpenRouter models that fail with
+433:**Scope.** Only dispatcher-generated `auto` formations are restricted:
+435:- Named presets and custom DAGs are never rewritten — their structure is
+439:  on a formation opts back into it.
+484:- `defaults.dispatcher` is not remapped (a named preset skips the dispatcher
+810:formations:
+841:  -d '{"prompt":"hello","formation":"simple"}'
+847:The `simple` formation uses the configured default worker/aggregator; this is a
+922:`models.<id>` catalog entry: formations, client DAGs and every per-request
+980:  defect: point the formation at another prefix's model instead of
+1120:and nothing to conclude about their reachability. The array is informational —
+
+=== README_REVIEW in docs README rc=1 ===
+(zero hits)
+
+=== releases mentions corpus rc=1 ===
+(zero hits)
+
+=== v0.3.0 notes heading rc=0 ===
+1:# Chimera v0.3.0 — release notes
+11:## Added
+30:## Fixed
+54:## Changed
+73:## Upgrade notes
+84:## Verification
+106:## Known gaps at release time
+
+OWNER-CAND DF-CHIMERA-V2-125 P2 [P2] The documented deployment (docker compose up -d -> prod Dockerfile -> PyPI) serves 0.2.9, 129 c
+
+OWNER-CAND DF-CHIMERA-V2-137 P2 P2 — README quickstart's first command takes 79 s (default auto formation); the same prompt is 5.77 
+
+OWNER-CAND RELEASE-READINESS-2026-12-07 P1 [releng] v0.4.0 NO CUT: authority and mirror tips differ; exact-tip CI unverified
+
+OWNER-CAND DOC-35 P4 P4 — docs/CONFIG.md server field table omits the shipped health_endpoint_budget_s key
+
+OWNER-CAND DOC-38 P4 P4 — docs/CONFIG.md formations reference omits the shipped speed and quick-panel presets (chimera.ya
+
+OWNER-CAND DF-CHIMERA-V2-152 P1 [P1] web UI Live DAG panel silently stops rendering after its first render: stale data-processed — e
+
+
+===== git grep -n README_RELEASE_REVIEW HEAD -- docs/README.md (rc=1: 1 = zero hits, premise) =====
+(zero hits)
+
+===== grep -n README_RELEASE_REVIEW README.md (backtick path-ref, not a markdown link) =====
+1036:Reviewed the README against the v0.2.8 release and subsequent changes through 2026-10-27. The shipped `chimera.yaml.example` includes the `speed` formation, and the release workflow's simple/speed MCP probes are covered by the non-tag-gated `tests/test_release_template_formations.py` regression test. The review also reconciled the CLI JSON example and Google model table against the source and live catalog; the source-grounded record is `docs/README_RELEASE_REVIEW_2026-10-27.md`. README structure improvements remain tracked separately by README-8.
+
+
+===== ls docs/releases/ (v0.4.0 notes absent; open P1 row RELEASE-READINESS-2026-12-07 owns the no-cut state) =====
+v0.3.0-notes.md
+
+
+===== git tag -l (latest v0.3.0; no v0.4.0 tag) =====
+v0.2.0
+v0.2.6
+v0.2.7
+v0.2.8
+v0.2.9
+v0.3.0
+
+
+===== board state =====
+533 rows total, 72 open; open DOC/CH-TRACE family = 14 rows all P4/P5 (no re-triage owed); zero duplicate ids; board files clean in working tree (foreign dirty paths: sibling dogfood lane staged evidence + unstaged docs/README.md, skills/chimera-usage/SKILL.md etc. never staged by this tick).
+
+===== marker token census of this artifact =====
+deliberately token-free: zero occurrences of the marker form in this file; census sentence written without the token per the docs-lane doctrine.
