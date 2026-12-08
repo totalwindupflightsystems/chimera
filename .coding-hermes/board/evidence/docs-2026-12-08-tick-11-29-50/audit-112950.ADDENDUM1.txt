@@ -1,0 +1,47 @@
+ADDENDUM1 — tick chimera-v2-docs-2026-12-08-11-29-50 (delivery 1)
+Post-freeze additions to audit-112950-transcript.txt (sha256 8026757458aef8e964f7a4f50cccc307f3371a93225353e65cc5ce98e3e25665).
+The transcript itself is not modified.
+
+1. Freshness re-check immediately before filing (after the freeze):
+   $ git -C /home/kara/chimera-v2 fetch origin
+   exit=0
+   $ git -C /home/kara/chimera-v2 rev-parse origin/main
+   812ce58f45bd1e1ee6efc4d9479b1f6befc5e623   (unchanged since the battery)
+   $ git -C /home/kara/chimera-v2 ls-remote origin refs/heads/main
+   812ce58f45bd1e1ee6efc4d9479b1f6befc5e623   (network truth)
+   $ git -C /home/kara/chimera-v2 cat-file -e origin/main:docs/dogfood/2026-12-08-080744-integration.md
+   fatal: path ... exists on disk, but not in 'origin/main'
+   exit=128   (premise HOLDS)
+   $ git -C /home/kara/chimera-v2 cat-file -e origin/main:docs/dogfood/2026-12-08-082656-integration.md
+   fatal: path ... exists on disk, but not in 'origin/main'
+   exit=128   (premise HOLDS)
+
+2. Classification of the 3 regex-dead tokens that are NOT findings
+   (path-ref census section C of the transcript showed 5 DEAD of 27 distinct):
+   - docs/design-decisions.md <- docs/traceability-doctrine.md:23 (marker-field
+     table "example" column) and :120 (worked-example marker block): format
+     illustrations inside a spec table, not reader references.
+   - docs/chimera-v2/docs-audit-2026-10-10-17-40-53.md <- doctrine :126: the
+     regex matched a middle segment of the ABSOLUTE example path
+     /home/kara/.hermes/stand-in/docs/chimera-v2/docs-audit-2026-10-10-17-40-53.md
+     inside an example marker. Substring false positive, not a repo-relative ref.
+   - skills/coding-hermes-docs/SKILL.md <- doctrine :27 and :126: same class —
+     matches inside the ~-absolute example path ~/.hermes/skills/coding-hermes-docs/SKILL.md.
+   Remaining 2 DEAD = the filed finding (SKILL.md:1629, :1631).
+
+3. Owner search v2 (targeted tokens, all 569 parsed board rows, bare SKILL.md
+   dropped because every marker's prompt= field matches it):
+   rows with targeted hits: 26 — none owns the dead-path-ref mechanism.
+   Open rows touching skills/chimera-usage/SKILL.md: DOC-40 (private values),
+   DOC-42 (wire response keys) — different mechanisms. Complete rows
+   DF-CHIMERA-V2-135 (run log landed WITHOUT its index line) and
+   INT-CI-014-R3 (run log referenced NOWHERE) are the opposite direction.
+   Tokens 080744 / 082656: 0 hits anywhere on the board.
+
+4. ID minter: python3 /home/kara/.hermes/scripts/board_next_id.py \
+   /home/kara/chimera-v2/.coding-hermes/board/tasks.jsonl DOC -> DOC-65
+   Freedom check before create: grep -c '"id":"DOC-65"' tasks.jsonl -> 0.
+
+5. Memory key reserved (namespace chimera-v2, docs-audit family convention
+   observed on disk): /project/chimera-v2/docs-audit/2026-12-08-tick-11-29-50
+   (not present at grep time; write + exact-key readback to follow filing).

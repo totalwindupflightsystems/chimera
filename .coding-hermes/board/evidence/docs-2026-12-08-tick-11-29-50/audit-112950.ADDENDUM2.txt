@@ -1,0 +1,36 @@
+ADDENDUM2 — tick chimera-v2-docs-2026-12-08-11-29-50 (delivery 1)
+Tip advance + sibling-writer race during the filing window. Transcript
+audit-112950-transcript.txt (sha256 8026757458aef8e964f7a4f50cccc307f3371a93225353e65cc5ce98e3e25665)
+stays unmodified; probes in it were run at origin/main 812ce58.
+
+1. Sibling-writer race observed at ~11:53 UTC: git status showed the board
+   paths STAGED (index ahead of HEAD, "M " porcelain) with a complete dogfood
+   staging set (2 new board rows, events, evidence dir, docs/dogfood/
+   2026-12-08-112446-integration.md, diagnostics.md, SKILL.md +18).
+   The docs lane DID NOT write the canonical board during the race (no
+   boardctl invocation ran while the index was dirty — write stop honoured);
+   waited 45s in the foreground and re-probed.
+
+2. The sibling landed and pushed:
+   $ git -C /home/kara/chimera-v2 log -1 --format='%h %ci %s'
+   a09b2aa 2026-12-08 06:56:05 -0500 dogfood: chimera-v2 PROMISING-BUT-ROUGH -
+   MCP stdio conformance walk (rows DF-CHIMERA-V2-162/163)
+   $ git -C /home/kara/chimera-v2 rev-parse HEAD
+   a09b2aa7790abc91c58647849b27dca71b88fb22
+   $ git -C /home/kara/chimera-v2 ls-remote origin refs/heads/main
+   a09b2aa7790abc91c58647849b27dca71b88fb22   (local == remote, board clean:
+   git status --porcelain -- .coding-hermes/board/ empty)
+
+3. Premise re-verified at the NEW tip a09b2aa (delta 812ce58..a09b2aa):
+   - skills/chimera-usage/SKILL.md:1629 still cites
+     docs/dogfood/2026-12-08-080744-integration.md (grep -n: line 1629)
+   - skills/chimera-usage/SKILL.md:1631 still cites
+     docs/dogfood/2026-12-08-082656-integration.md (grep -n: line 1631)
+     -> line numbers UNCHANGED (the sibling's +18 appended at file end)
+   - $ git cat-file -e a09b2aa:docs/dogfood/2026-12-08-080744-integration.md
+     fatal: ... exists on disk, but not in 'a09b2aa'   exit=128 (HOLDS)
+   - the sibling's commit shipped only docs/dogfood/2026-12-08-112446-
+     integration.md; the two cited reports remain untracked on disk.
+   Finding unchanged; the row's recorded audited tip (812ce58) is the tip the
+   frozen transcript measured, and the re-verification above binds the
+   premise to a09b2aa at filing time.
