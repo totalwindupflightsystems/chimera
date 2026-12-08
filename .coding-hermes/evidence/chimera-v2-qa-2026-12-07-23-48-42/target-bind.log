@@ -1,0 +1,7 @@
+TARGET-BINDING repo=/home/kara/chimera-v2
+  target=chimera-v2
+  runner=chimera-v2-qa
+  repo-identity=chimera (source=origin-remote)
+  evidence-project=chimera
+  verdict=target-invalid
+  MISMATCH: scheduler target 'chimera-v2' != resolved repository identity 'chimera' (source=origin-remote, repo=/home/kara/chimera-v2)
