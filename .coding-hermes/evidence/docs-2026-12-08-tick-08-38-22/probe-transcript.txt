@@ -1,0 +1,1836 @@
+### published audited revision
+$ git rev-parse HEAD
+rc=0
+stdout:
+15609143ea197bad845807dbec69278fcaf6a1dc
+
+### clean audit worktree
+$ git status --porcelain
+rc=0
+
+### CLI version
+$ /home/kara/chimera-v2/.venv/bin/python -m chimera --version
+rc=0
+stdout:
+chimera 0.4.0
+
+### CLI help
+$ /home/kara/chimera-v2/.venv/bin/python -m chimera --help
+rc=0
+stdout:
+Usage: python -m chimera [OPTIONS] [COMMAND] [ARGS]...
+
+  Chimera — dynamic multi-model deliberation gateway.
+
+Options:
+  --version             Show the version and exit.
+  -f, --formation TEXT  Formation preset name.
+  -v, --verbose         Print the full trace.
+  --quiet               Print only the raw answer to stdout (warnings go to
+                        stderr).
+  --json                Print one JSON object (answer + full trace) to stdout.
+  -c, --config TEXT     Path to chimera.yaml (overrides the CHIMERA_CONFIG env
+                        var and the cwd search).
+  --allow-custom-dag    Accept a client-defined DAG (requires --dag).
+  --dag TEXT            Client-defined DAG as a JSON string ({stages:[...],
+                        edges:[[a,b]]}).
+  --stage-models TEXT   Per-stage model overrides as JSON (e.g.
+                        '{"worker_1":"zai-coding-plan/glm-5.2"}'); unknown
+                        stage ids are rejected.
+  --help                Show this message and exit.
+
+Commands:
+  config      Configuration helpers.
+  formations  List available formation presets.
+  mcp         Run the MCP server over stdio.
+  models      List available models with category weights.
+  run         Run a full deliberation for PROMPT (default when no...
+  serve       Run the REST API server.
+
+### operations observability sentence
+$ git show HEAD:docs/operations.md (lines 220-226)
+rc=0
+stdout:
+## Logs
+
+`chimera serve` emits structured JSON on stdout (docker: `docker compose logs -f`);
+the MCP stdio transport forces every sink to stderr so JSON-RPC is never
+corrupted. `observability.use_stdout` and `observability.level` in
+`chimera.yaml` control the sink and verbosity. Langfuse tracing is opt-in and off
+by default — enable it in config only when configured.
+
+### operations auth list
+$ git show HEAD:docs/operations.md (lines 98-103)
+rc=0
+stdout:
+### Auth
+
+`auth.enabled: true` with `mode: env` puts a key in front of every route except
+the ones a monitor or catalog needs keylessly: `/health`, `/v1/health`,
+`/v1/health/live`, `/v1/health/ready`, `/v1/models`, `/v1/formations` and
+`/.well-known/agent-card.json`.
+
+### operations scrape auth
+$ git show HEAD:docs/operations.md (lines 195-204)
+rc=0
+stdout:
+# prometheus.yml
+scrape_configs:
+  - job_name: chimera
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["chimera-host:8765"]
+```
+
+If the API key requirement is enabled (`auth.enabled`), front the scrape with the
+same bearer credential the health probe uses.
+
+### operations incident path
+$ git show HEAD:docs/operations.md (lines 236-248)
+rc=0
+stdout:
+## Incident path
+
+1. `docker compose ps` — is the container `Up`/`healthy`? If it restarted, the
+   exit code and the last 200 log lines name the cause.
+2. `curl -s localhost:8765/health` — `degraded`/`unhealthy` with a provider named
+   in `unhealthy_providers` is an upstream credential/quota problem, not a
+   Chimera problem; check that provider's key and balance.
+3. `curl -s localhost:8765/metrics` — a 5xx rate with `reason="server_error"`
+   points at a handler defect; `reason="exception"` points at a traceback in the
+   logs.
+4. A container that will not start: `docker compose logs --tail=100` — the most
+   common cause is a missing config (`chimera.yaml` absent) or a missing provider
+   key, both of which fail fast at startup by design.
+
+### observability model
+$ git show HEAD:src/chimera/config.py (lines 263-274)
+rc=0
+stdout:
+class LangfuseConfig(BaseModel):
+    enabled: bool = False
+    host: str = "https://cloud.langfuse.com"
+    public_key: str | None = None
+    secret_key: str | None = None
+
+
+class Observability(BaseModel):
+    log_level: str = "info"
+    trace_enabled: bool = True
+    use_stdout: bool = True
+    langfuse: LangfuseConfig = Field(default_factory=LangfuseConfig)
+
+### wrong observability key runtime probe
+$ /home/kara/chimera-v2/.venv/bin/python -c "from chimera.config import Observability; import json; x=Observability(level='debug'); print(json.dumps({'input_level':'debug','model_dump':x.model_dump()},sort_keys=True))"
+rc=0
+stdout:
+{"input_level": "debug", "model_dump": {"langfuse": {"enabled": false, "host": "https://cloud.langfuse.com", "public_key": null, "secret_key": null}, "log_level": "info", "trace_enabled": true, "use_stdout": true}}
+
+### compose rendered config
+$ docker compose config --format json
+rc=0
+stdout:
+{
+  "name": "chimera-v2-docs-083822",
+  "networks": {
+    "default": {
+      "name": "chimera-v2-docs-083822_default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "chimera": {
+      "build": {
+        "context": "/home/kara/.hermes/cache/scratch/chimera-v2-docs-083822",
+        "dockerfile": "Dockerfile"
+      },
+      "command": null,
+      "container_name": "chimera",
+      "entrypoint": null,
+      "environment": {
+        "CHIMERA_AGGREGATOR": "deepseek/deepseek-v4-pro",
+        "CHIMERA_AUTH_ENABLED": "false",
+        "CHIMERA_DISPATCHER": "deepseek/deepseek-v4-pro",
+        "CHIMERA_HOST": "0.0.0.0",
+        "CHIMERA_LOG_LEVEL": "info",
+        "CHIMERA_PORT": "8765",
+        "CHIMERA_RATE_LIMIT_ENABLED": "false",
+        "CHIMERA_WORKER": "deepseek/deepseek-v4-pro",
+        "DEEPSEEK_KEY": "",
+        "OPENROUTER_KEY": "",
+        "ZAI_KEY": ""
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "curl",
+          "-f",
+          "http://localhost:8765/v1/health/live"
+        ],
+        "timeout": "5s",
+        "interval": "30s",
+        "retries": 3,
+        "start_period": "10s"
+      },
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "target": 8765,
+          "published": "8765",
+          "protocol": "tcp"
+        }
+      ],
+      "restart": "unless-stopped"
+    }
+  }
+}
+
+### Dockerfile header
+$ git show HEAD:Dockerfile (lines 1-16)
+rc=0
+stdout:
+# Chimera — Multi-Model Deliberation Gateway
+#
+# Quick start with docker compose (recommended):
+#   cp chimera.yaml.example chimera.yaml
+#   # Set your keys via env vars (no YAML editing needed):
+#   export DEEPSEEK_API_KEY=sk-... OPENROUTER_KEY=sk-or-v1-... ZAI_KEY=sk-...
+#   docker compose up -d
+#
+# Or without compose:
+#   docker build -t chimera .
+#   docker run -p 8765:8765 \
+#     -e DEEPSEEK_API_KEY=sk-... \
+#     -e OPENROUTER_KEY=sk-or-v1-... \
+#     -e ZAI_KEY=sk-... \
+#     -v ./chimera.yaml:/etc/chimera/chimera.yaml \
+#     chimera
+
+### docker compose env forwarding
+$ git show HEAD:docker-compose.yml (lines 1-60)
+rc=0
+stdout:
+# Chimera — one-command deployment with docker-compose
+#
+# Quick start:
+#   1. cp chimera.yaml.example chimera.yaml   (or just set env vars below)
+#   2. docker compose up -d
+#   3. curl http://localhost:${CHIMERA_PORT:-8765}/v1/health
+#   4. open http://localhost:${CHIMERA_PORT:-8765}/web/
+#
+# All settings are configurable via CHIMERA_* env vars —
+# no YAML editing required unless you need fine-grained model catalogs.
+
+services:
+  chimera:
+    build: .
+    container_name: chimera
+    # CHIMERA_PORT is the single knob for BOTH the port the container
+    # listens on and the host port it is published to.
+    ports:
+      - "${CHIMERA_PORT:-8765}:${CHIMERA_PORT:-8765}"
+      # Both sides use the same expression, and the image no longer pins
+      # --port in its CMD, so CHIMERA_PORT really governs the listening port.
+    environment:
+      # ── Server ──
+      - CHIMERA_HOST=${CHIMERA_HOST:-0.0.0.0}
+      - CHIMERA_PORT=${CHIMERA_PORT:-8765}
+
+      # ── Default models (budget-first) ──
+      - CHIMERA_DISPATCHER=${CHIMERA_DISPATCHER:-deepseek/deepseek-v4-pro}
+      - CHIMERA_WORKER=${CHIMERA_WORKER:-deepseek/deepseek-v4-pro}
+      - CHIMERA_AGGREGATOR=${CHIMERA_AGGREGATOR:-deepseek/deepseek-v4-pro}
+
+      # ── API keys (use the short Docker-friendly names) ──
+      - DEEPSEEK_KEY=${DEEPSEEK_KEY:-}
+      - OPENROUTER_KEY=${OPENROUTER_KEY:-}
+      - ZAI_KEY=${ZAI_KEY:-}
+
+      # ── Observability ──
+      - CHIMERA_LOG_LEVEL=${CHIMERA_LOG_LEVEL:-info}
+
+      # ── Security (off by default for dev) ──
+      - CHIMERA_AUTH_ENABLED=${CHIMERA_AUTH_ENABLED:-false}
+      - CHIMERA_RATE_LIMIT_ENABLED=${CHIMERA_RATE_LIMIT_ENABLED:-false}
+
+    # ── Optional live-config mount ──
+    # A fresh checkout has NO chimera.yaml (it is untracked by design), and a
+    # bind-mount source that does not exist makes docker create a DIRECTORY
+    # in its place — which then fails to mount onto the file inside the image
+    # ("not a directory: Are you trying to mount a directory onto a file?")
+    # and the container never starts. The image already ships a working
+    # default config (COPY chimera.yaml.docker /etc/chimera/chimera.yaml),
+    # and every setting is overridable via CHIMERA_* env vars — so the mount
+    # is opt-in: uncomment the line below AFTER `cp chimera.yaml.example
+    # chimera.yaml` (compose rejects a comment-only `volumes:`, hence the
+    # explicit empty list).
+    # - ./chimera.yaml:/etc/chimera/chimera.yaml:ro
+    volumes: []
+
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:${CHIMERA_PORT:-8765}/v1/health/live"]
+
+### docker config template provider interpolation
+$ git show HEAD:chimera.yaml.docker (lines 1-20)
+rc=0
+stdout:
+api_keys:
+  deepseek: ${DEEPSEEK_API_KEY}
+  openrouter: ${OPENROUTER_API_KEY}
+  openai: ${OPENAI_API_KEY}
+  xai: ${XAI_API_KEY}
+  zai: ${ZAI_API_KEY}
+  anthropic: ${ANTHROPIC_API_KEY}
+  google: ${GEMINI_API_KEY}
+defaults:
+  dispatcher: deepseek/deepseek-v4-flash
+  default_worker: deepseek/deepseek-v4-pro
+  default_aggregator: deepseek/deepseek-v4-flash
+  lock_dispatcher: false
+  lock_aggregator: true
+formations:
+  audit:
+    audit: default
+    aggregator: default
+    workers: 2
+  auto:
+
+### Dockerfile.dev
+$ git show HEAD:Dockerfile.dev (lines 1-12)
+rc=0
+stdout:
+# Chimera — Development Dockerfile (builds from local source)
+#
+# For developers working on the Chimera codebase.
+# End users should use Dockerfile (installs from PyPI).
+#
+# Usage:
+#   docker build -f Dockerfile.dev -t chimera-dev .
+#   docker run -p 8765:8765 -e DEEPSEEK_API_KEY=sk-... chimera-dev
+#
+# Or with compose:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+
+
+### compose files in tree
+$ git ls-tree -r --name-only HEAD
+rc=0
+stdout:
+.actrc
+.coding-hermes/board/.gitignore
+.coding-hermes/board/.lock
+.coding-hermes/board/board.jsonl
+.coding-hermes/board/events.jsonl
+.coding-hermes/board/facts_events.jsonl
+.coding-hermes/board/facts_git_commits.jsonl
+.coding-hermes/board/facts_last_run.jsonl
+.coding-hermes/board/fixtures.jsonl
+.coding-hermes/board/schema.sql
+.coding-hermes/board/tasks.jsonl
+.coding-hermes/board/tasks.jsonl.pre-batch-1796691037858624733
+.coding-hermes/board/tasks.jsonl.pre-batch-1796692094551566755
+.coding-hermes/dogfood-log.md
+.coding-hermes/evidence/RELEASE-PARITY-2026-11-16/artifact-acceptance-0.3.0.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-evidence.jsonl
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/buildx.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/ci.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/compose-config.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/compose.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/dc.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/disc.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/docker-build.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/ep.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/inst.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/install-artifacts.after
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/install-artifacts.before
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/jq.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/lint.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/native.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/node.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/res.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/sd.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/state-snapshot.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/tests.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/toolchain-before.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/toolchain.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/up1.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/up2.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/venv.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-logs/qa-logs-3012060/zig.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/install-bunker-951ddc07/qa-run.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/library-consumer/buggy_target.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/library-consumer/panel_review.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/library-consumer/probe2.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/library-consumer/probe3.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/library-consumer/probe4.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/library-consumer/probe5.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/library-consumer/run29-evidence.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/library-consumer/run_evidence.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/run30-budget-perf/a0.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/run30-budget-perf/a1.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/run30-budget-perf/chimera-budget.yaml
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/run30-budget-perf/chimera-budget3.yaml
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/run30-budget-perf/chimera-rest.yaml
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/run30-budget-perf/r2.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/run30-budget-perf/r3.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/run30-budget-perf/r5.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/run30-budget-perf/r7.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-16-05-02-33/run30-budget-perf/stub_provider.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run31-provider-resilience/INDEX.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run31-provider-resilience/cold-health-1.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run31-provider-resilience/cold-health-2.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run31-provider-resilience/cold-health-3.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run31-provider-resilience/cold-ready-1.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run31-provider-resilience/cold-ready-2.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run31-provider-resilience/cold-ready-3.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run31-provider-resilience/cold-repro.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run31-provider-resilience/install-local.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run31-provider-resilience/readiness-1hz-420s.tsv
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run31-provider-resilience/runs-summary.jsonl
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run32-install-container-leg/install-container.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run32-install-container-leg/raw-probes.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/INDEX.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/api_battery.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/api_battery.sh
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/api_blip.jsonl
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/api_blip.stub.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/api_blip_warm.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/api_clean1.jsonl
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/api_clean_cold.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/api_clean_warm.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/api_down.jsonl
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/api_down_warm.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/att1.out
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/att5.out
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/fixture.yaml
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/install-battery.jsonl
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/p1.out
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/probe_cfg.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/probe_retry.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/ra.jsonl
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/ra1.body.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/ra1.jsonl
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/ra1.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/ra5.body.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/ra5.jsonl
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/ra5.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/ra_api.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/retry_after.sh
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/run_cfg.sh
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/run_one.sh
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/stub429.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/t2_persistent.jsonl
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/t2_persistent.out
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/t3_auth.out
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/t4_concurrent4.jsonl
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run33-retry-resilience/t4_concurrent4.out
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/abort1.code
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/abort1.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/after1.headers
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/after1.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/append_deliverables.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/cli-abort.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/cli-abort.out
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/ctrl1.headers
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/ctrl1.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/file_row135.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/file_rows.sh
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/file_rows_131_134.sh
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/fix_row130.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/fix_row130_131_timings.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/fix_row132.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/fix_row132b.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/fix_row133.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/fixture.yaml
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/live-override-1.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/live-override-2.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/live-simple-1.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/live-simple-2.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/live-timing.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/metrics-after-abort.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/metrics-final.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/probe_abandon.sh
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/run34-results.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/serve.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/stub-arrivals.jsonl
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/stub_slow.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/usage-section.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-install-bunker/collect1.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-install-bunker/launch.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/INDEX.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/api-cold.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/api-cold.time
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/api-dead-resp.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/api-dead.http
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/api-dead.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/api-dead.time
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/api-quick.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/api-quick.time
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/api-warm.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/api-warm.time
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/cli-c2.out
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/cli-c2.time
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/cli-cold.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/cli-cold.out
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/cli-cold.time
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/err-empty-resp.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/err-formation-resp.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/err-t-resp.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/head.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/manifest-controller.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/oai-req.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/oai-resp.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/oai.http
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/oai.time
+.coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/qa-evidence.jsonl
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/bunker_census.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/cold.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/cold.stderr.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/dispatch_override.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/dispatch_override.rc
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/quiet_zai.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/quiet_zai.out
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/quiet_zai.rc
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/ref_formation.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/server_curls.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/warm_live.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/warm_live.stderr.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/worker_prompt.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-50-02/census.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-50-02/provenance-receipt.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-01-13-45/bunker-census.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-01-13-45/health-parity.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-01-13-45/pointer-check.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-01-13-45/provenance-receipt.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-01-30-31/bunker-census.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-01-30-31/health-parity.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-01-30-31/pointer-check.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-01-30-31/provenance-receipt.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-01-30-31/re-fire-census.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-01-44-27/bunker-census.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-01-44-27/provenance-receipt.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-01-44-27/re-fire-census.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-03-30/battery-tally.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-03-30/bunker-census.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-03-30/launch-attempt.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-03-30/provenance-receipt.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-03-30/re-fire-census.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-43-54/family-census.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-43-54/health-parity.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-43-54/lineage-recheck.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-43-54/provenance-receipt.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-54-32/family-census.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-54-32/health-parity.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-54-32/lineage-recheck.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-54-32/perf-rederive.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-54-32/product-delta.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-54-32/provenance-receipt.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-54-32/re-fire-census.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-03-03-36/health-parity.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-03-03-36/lineage-recheck.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-03-03-36/perf-rederive.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-03-03-36/product-delta.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-03-03-36/provenance-receipt.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-03-03-36/re-fire-census.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-03-16-37/health-parity.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-03-16-37/lineage-recheck.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-03-16-37/perf-rederive.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-03-16-37/product-delta.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-03-16-37/provenance-receipt.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-03-16-37/re-fire-census.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-03-24-47/delivery-census.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-03-24-47/health-parity.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-03-24-47/lineage-recheck.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-03-24-47/perf-rederive.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-03-24-47/product-delta.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-03-24-47/real-use.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-01-54/auto-run.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-01-54/auto-run.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-01-54/battery-cells-raw.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-01-54/cli-formations.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-01-54/cli-models.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-01-54/cli-speed-formation.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-01-54/delivery-census.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-01-54/head.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-01-54/health-parity.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-01-54/lineage-recheck.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-01-54/product-delta.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-01-54/real-use.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/armA-speed-shipped.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/armA-speed-shipped.out
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/armB-speed-stage-models.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/armC-speed-fixed.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/armC-speed-fixed.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/armD-stage-models-simple.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/armD-stage-models-simple.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/battery-cells-final.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/battery-tally.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/config-help.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/config-init-twice-after.yaml
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/formations.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/formations.out
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/fulloverride.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/listing-honesty.sh
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/listing-honesty.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/make-fixed-config.sh
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/preset-sweep.sh
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/quick-panel.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/real-use.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/sweep-audit.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/sweep-debate.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/af1.time
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/af2.time
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/allfail.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/allfail.out
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/app.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/app.out
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/app.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/app.time
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/battery-cells-raw.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/battery-cells.jsonl
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/cold.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/cold.out
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/cold.time
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/dead.yaml
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/delivery-census.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/install-battery-tally.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/probe_allfail.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/probe_overrides.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/probe_overrides.out
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/probe_overrides.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/probe_timeout.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/probe_timeout.out
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/probe_timeout.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/probe_trace.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/readme_snippet.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/real-use.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/tested-head.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/trace_call.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/boardctl-validate.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/c1.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/c1.jsonl
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/c2.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/c2.jsonl
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/chimera.yaml
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/d.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/d.jsonl
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/e.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/e.jsonl
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/followup.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/followup.jsonl
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/probe.err
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/probe.jsonl
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/probe_alias.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/probe_contracts.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/probe_followup.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/probe_format_removed.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/probe_openai_sdk.py
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/real-use.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/serve2.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/serve3.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/serve4.log
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-05-32-00/formations.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-05-32-00/health-settled.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-05-32-00/health.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-05-32-00/metrics.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-05-32-00/real-use.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-05-32-00/session-final.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-05-32-00/session-get.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-05-32-00/ui-defect-raw-mermaid.png
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-05-32-00/webchat-cold.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-05-32-00/webchat-warm.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-01-13/arm-a-formations.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-01-13/arm-a-models.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-01-13/arm-b-deliberate-cold.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-01-13/arm-b2-deliberate-warm.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-01-13/arm-c1-badformation.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-01-13/arm-c2-badmodel.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-01-13/arm-c3-noprompt.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-01-13/arm-d1-session.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-01-13/arm-d2-turn1.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-01-13/arm-d3-turn2.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-01-13/arm-d4-session-get.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-01-13/arm-d5-after-restart.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-01-13/arm-e-metrics.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-01-13/arm-f-health-settled.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-01-13/boardctl-validate.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-01-13/live-8765-health.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-01-13/real-use.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-24-36/C-no-allow-body.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-24-36/D-deliberate-custom-body.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-24-36/E-unknown-model-body.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-24-36/customdag-arms.jsonl
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-24-36/inspect-trace.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-24-36/install-and-teardown.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-24-36/real-use.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-24-36/serve-log-custom-warnings.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-46-18/delib-debate-cold.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-46-18/delib-debate-warm.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-46-18/delib-quickpanel-1.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-46-18/formations.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-46-18/models-catalog.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-46-18/neg-unknown-formation.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-46-18/real-use.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-07-22-29/bound-simple.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-07-22-29/control-zai.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-07-22-29/live-8765-health.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-07-22-29/real-use.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-07-22-29/sdk-consumer-results.json
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/cells.jsonl
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/install-leg.md
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/config.err
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/config.out
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/config.rc
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/deliberate-help.err
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/deliberate-help.out
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/deliberation.err
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/deliberation.out
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/deliberation.rc
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/destroy.err
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/destroy.out
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/destroy.rc
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/formations.err
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/formations.out
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/formations.rc
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/help.err
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/help.out
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/install.err
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/install.out
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/install.rc
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/list.err
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/list.out
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/list.rc
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/version.err
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/version.out
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/version.rc
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/xkiro.err
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/xkiro.out
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/attempt1/xkiro.rc
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/battery.sh
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/config.err
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/config.out
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/config.rc
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/deliberate.sh
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/deliberation.err
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/deliberation.out
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/deliberation.rc
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/destroy.err
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/destroy.out
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/destroy.rc
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/fireworks-models.err
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/fireworks-models.out
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/fireworks-models.rc
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/fireworks-retry.err
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/fireworks-retry.out
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/fireworks-retry.rc
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/fireworks.err
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/fireworks.out
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/fireworks.rc
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/fireworks.sh
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/fmodels.sh
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/formations.err
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/formations.out
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/formations.rc
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/install.err
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/install.out
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/install.rc
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/list.err
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/list.out
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/list.rc
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/router.sh
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/router9.err
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/router9.out
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/router9.rc
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/version.err
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/version.out
+.coding-hermes/evidence/chimera-v2-foreman-2026-11-21-15-17-44/install-leg/raw/version.rc
+.coding-hermes/evidence/chimera-v2-ops-2026-11-16-07-14-04-PERF-1.json
+.coding-hermes/evidence/chimera-v2-ops-2026-11-17-10-10-24-DF-CHIMERA-V2-108.json
+.coding-hermes/evidence/chimera-v2-ops-2026-11-23-14-41-10-GUARD-MYPY-001.json
+.coding-hermes/evidence/chimera-v2-ops-2026-11-26-04-22-46.md
+.coding-hermes/evidence/chimera-v2-ops-2026-12-07-23-53-41/df125-deploy-floor-probes.txt
+.coding-hermes/evidence/chimera-v2-ops-2026-12-08-083805.md
+.coding-hermes/evidence/chimera-v2-ops-DF-CHIMERA-V2-134-20261129-1158-detail.json
+.coding-hermes/evidence/chimera-v2-ops-DF-CHIMERA-V2-134-20261129-1158.md
+.coding-hermes/evidence/chimera-v2-ops-DF-CHIMERA-V2-134-20261208-0426.md
+.coding-hermes/evidence/chimera-v2-ops-DF-CHIMERA-V2-134-20261208-0453.md
+.coding-hermes/evidence/chimera-v2-ops-DF-CHIMERA-V2-134-20261208-0522.md
+.coding-hermes/evidence/chimera-v2-ops-DF-CHIMERA-V2-134-20261208-065146.md
+.coding-hermes/evidence/chimera-v2-qa-2026-12-07-23-48-42/evidence.jsonl
+.coding-hermes/evidence/chimera-v2-qa-2026-12-07-23-48-42/guard-block.log
+.coding-hermes/evidence/chimera-v2-qa-2026-12-07-23-48-42/preflight-report.md
+.coding-hermes/evidence/chimera-v2-qa-2026-12-07-23-48-42/resolve.log
+.coding-hermes/evidence/chimera-v2-qa-2026-12-07-23-48-42/target-bind.log
+.coding-hermes/evidence/df108-quick-panel-trace.json
+.coding-hermes/evidence/df120-ac5-tier2-mergegate-verdict.json
+.coding-hermes/evidence/df120-live-gate-green-ac5.json
+.coding-hermes/evidence/df120-live-gate-red-shipped-config.json
+.coding-hermes/evidence/docs-2026-12-07-tick-23-24-00/probe-transcript.txt
+.coding-hermes/evidence/docs-2026-12-08-tick-00-09-25/probe-transcript.txt
+.coding-hermes/evidence/docs-2026-12-08-tick-02-01-52/probe-transcript.txt
+.coding-hermes/evidence/docs-2026-12-08-tick-02-54-32/probe-transcript.txt
+.coding-hermes/evidence/docs-2026-12-08-tick-03-06-56/probe-transcript.txt
+.coding-hermes/evidence/docs-2026-12-08-tick-03-57-40/probe-transcript-addendum1.txt
+.coding-hermes/evidence/docs-2026-12-08-tick-03-57-40/probe-transcript.txt
+.coding-hermes/evidence/docs-2026-12-08-tick-04-54-12/probe-transcript.txt
+.coding-hermes/evidence/docs-2026-12-08-tick-05-28-17/probe-transcript.txt
+.coding-hermes/evidence/docs-2026-12-08-tick-05-56-11/probe-transcript.txt
+.coding-hermes/evidence/docs-2026-12-08-tick-06-18-12/probe-addendum-marker-gate.txt
+.coding-hermes/evidence/docs-2026-12-08-tick-06-18-12/probe-transcript.txt
+.coding-hermes/evidence/docs-2026-12-08-tick-07-10-26/anchor-census.txt
+.coding-hermes/evidence/docs-2026-12-08-tick-07-10-26/diff-output.json
+.coding-hermes/evidence/docs-2026-12-08-tick-07-10-26/env-corpus.json
+.coding-hermes/evidence/docs-2026-12-08-tick-07-10-26/inbound-census.txt
+.coding-hermes/evidence/docs-2026-12-08-tick-07-10-26/link-census.json
+.coding-hermes/evidence/docs-2026-12-08-tick-07-10-26/probe-transcript.txt
+.coding-hermes/evidence/docs-2026-12-08-tick-07-10-26/pytest-collect.txt
+.coding-hermes/evidence/docs-2026-12-08-tick-07-10-26/surface-output.json
+.coding-hermes/evidence/qa-20261123T151626Z/evidence.jsonl
+.coding-hermes/evidence/qa-20261123T151626Z/logs/qa-logs-373152/buildx.log
+.coding-hermes/evidence/qa-20261123T151626Z/logs/qa-logs-373152/ci.log
+.coding-hermes/evidence/qa-20261123T151626Z/logs/qa-logs-373152/compose-config.log
+.coding-hermes/evidence/qa-20261123T151626Z/logs/qa-logs-373152/compose.log
+.coding-hermes/evidence/qa-20261123T151626Z/logs/qa-logs-373152/disc.log
+.coding-hermes/evidence/qa-20261123T151626Z/logs/qa-logs-373152/docker-build.log
+.coding-hermes/evidence/qa-20261123T151626Z/logs/qa-logs-373152/ep.log
+.coding-hermes/evidence/qa-20261123T151626Z/logs/qa-logs-373152/inst.log
+.coding-hermes/evidence/qa-20261123T151626Z/logs/qa-logs-373152/install-artifacts.after
+.coding-hermes/evidence/qa-20261123T151626Z/logs/qa-logs-373152/install-artifacts.before
+.coding-hermes/evidence/qa-20261123T151626Z/logs/qa-logs-373152/jq.log
+.coding-hermes/evidence/qa-20261123T151626Z/logs/qa-logs-373152/lint.log
+.coding-hermes/evidence/qa-20261123T151626Z/logs/qa-logs-373152/native.log
+.coding-hermes/evidence/qa-20261123T151626Z/logs/qa-logs-373152/node.log
+.coding-hermes/evidence/qa-20261123T151626Z/logs/qa-logs-373152/res.log
+.coding-hermes/evidence/qa-20261123T151626Z/logs/qa-logs-373152/state-snapshot-text.txt
+.coding-hermes/evidence/qa-20261123T151626Z/logs/qa-logs-373152/state-snapshot.txt
+.coding-hermes/evidence/qa-20261123T151626Z/logs/qa-logs-373152/tests.log
+.coding-hermes/evidence/qa-20261123T151626Z/logs/qa-logs-373152/toolchain-before.log
+.coding-hermes/evidence/qa-20261123T151626Z/logs/qa-logs-373152/toolchain.log
+.coding-hermes/evidence/qa-20261123T151626Z/logs/qa-logs-373152/up1.log
+.coding-hermes/evidence/qa-20261123T151626Z/logs/qa-logs-373152/up2.log
+.coding-hermes/evidence/qa-20261123T151626Z/logs/qa-logs-373152/venv.log
+.coding-hermes/evidence/qa-20261123T151626Z/logs/qa-logs-373152/zig.log
+.coding-hermes/evidence/qa-20261123T151626Z/manifest.json
+.coding-hermes/evidence/qa-harness-QA-CHIMERA-V2-47/NOTES.md
+.coding-hermes/evidence/qa-harness-QA-CHIMERA-V2-47/bunker-qa.sh.before
+.coding-hermes/evidence/qa-harness-QA-CHIMERA-V2-47/classifier-tests.txt
+.coding-hermes/evidence/qa-harness-QA-CHIMERA-V2-47/harness-fix.diff
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/cli.err
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/cli.json
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/cli2q.out
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/cli3.err
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/cli3.json
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/cli3q.out
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/e2e_all.sh
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/e2e_cli3.sh
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/e2e_final.sh
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/e2e_pyblock.sh
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/e2e_smoke.sh
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/formations.out
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/live8765.json
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/local-fixture.yaml
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/models.out
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/p11.body
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/p12.body
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/p2.body
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/p5.body
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/p8.body
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/pyblock-recipe.err
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/pyblock-recipe.out
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/pyblock-recipe.py
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/report.md
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/serve.sh
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/smoke1.err
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/smoke1.out
+.coding-hermes/evidence/readme-2026-11-23-13-30-00/stub.sh
+.coding-hermes/evidence/readme-sweep-2026-12-07-tick-22-52-04.md
+.coding-hermes/evidence/release-readiness-2026-11-27.md
+.coding-hermes/evidence/release-readiness-2026-12-07.md
+.coding-hermes/evidence/release-readiness-2026-12-08.md
+.coding-hermes/evidence/release-readiness-2026-12-08T0730-pass04.md
+.coding-hermes/tasks.md
+.coding-hermes/tasks.md.bak
+.coding-hermes/waves/chimera-v2-2026-09-20-03-29-22.json
+.coding-hermes/waves/chimera-v2-2026-09-20-08-08-07.json
+.coding-hermes/waves/chimera-v2-2026-09-20-08-23-05.json
+.coding-hermes/waves/chimera-v2-2026-09-20-14-49-13.json
+.coding-hermes/waves/chimera-v2-2026-09-20-16-39-54.json
+.coding-hermes/waves/chimera-v2-2026-09-20-19-13-04.json
+.coding-hermes/waves/chimera-v2-2026-09-21-02-04-26.json
+.coding-hermes/waves/chimera-v2-2026-09-21-22-10-59.json
+.coding-hermes/waves/chimera-v2-2026-09-23-02-55-32.json
+.coding-hermes/waves/chimera-v2-2026-09-24-12-35-28.json
+.coding-hermes/waves/chimera-v2-2026-09-24-22-15-26.json
+.coding-hermes/waves/chimera-v2-2026-09-25-18-52-41.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-04-18-03-25.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-07-02-25-59.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-09-21-02-32.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-10-18-18-24.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-11-08-24-55.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-19-19-37-31.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-20-02-24-31.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-20-08-46-13.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-20-09-26-46.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-21-06-04-00.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-21-11-15-13.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-22-07-05-13.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-23-10-09-36.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-23-22-42-06.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-24-09-47-57.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-24-16-44-27.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-24-22-37-31.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-25-05-01-01.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-25-18-56-27.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-25-19-31-06.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-25-21-53-08.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-25-22-05-28.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-25-22-56-13.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-25-23-31-28.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-26-02-06-14.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-26-10-05-26.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-26-16-34-36.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-26-17-29-33.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-26-17-41-32.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-26-18-24-10.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-27-10-27-21.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-27-21-28-12.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-28-03-01-55.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-28-10-22-22.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-29-11-23-13.json
+.coding-hermes/waves/chimera-v2-foreman-2026-10-30-21-50-28.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-01-21-13-24.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-02-05-38-16.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-02-15-48-35.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-02-16-57-55.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-02-18-08-13.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-02-18-43-41.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-03-00-59-49.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-04-04-17-06.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-04-05-45-41.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-04-18-25-47.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-17-10-10-24.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-17-15-27-14.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-17-21-02-51.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-17-23-36-42.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-18-00-54-47.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-18-02-09-27.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-20-07-03-37.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-20-10-24-58.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-20-14-39-27.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-21-01-05-08.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-21-03-00-06.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-21-08-02-40.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-21-09-23-22.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-21-11-59-37.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-21-13-21-21.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-21-15-17-44.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-21-17-44-29.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-22-14-40-46.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-23-14-13-51.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-24-19-35-49.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-25-05-48-05.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-25-15-22-20.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-25-22-36-40.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-28-15-39-30.json
+.coding-hermes/waves/chimera-v2-foreman-2026-11-30-03-09-37.json
+.github/ISSUE_TEMPLATE/bug_report.md
+.github/ISSUE_TEMPLATE/feature_request.md
+.github/PULL_REQUEST_TEMPLATE.md
+.github/workflows/ci.yml
+.gitignore
+.gitleaks.toml
+.gitreins/COMPLETION-BUDGET.md
+.gitreins/JUDGE-LANE.md
+.gitreins/config.yaml
+.gitreins/history/2026-06-21/a28de1c0/summary.md
+.gitreins/history/2026-06-21/a28de1c0/verdict.json
+.gitreins/history/2026-06-21/b5aba7fe/summary.md
+.gitreins/history/2026-06-21/b5aba7fe/verdict.json
+.gitreins/history/2026-06-21/c1050e77/summary.md
+.gitreins/history/2026-06-21/c1050e77/verdict.json
+.gitreins/history/2026-06-22/64f4250b/summary.md
+.gitreins/history/2026-06-22/64f4250b/verdict.json
+.gitreins/pre-commit
+.gitreins/secrets-ignore
+.gitreins/tasks.yaml
+.memory-bank/active-context.md
+.memory-bank/product-context.md
+.memory-bank/progress.md
+.memory-bank/project-brief.md
+.memory-bank/system-patterns.md
+.memory-bank/tech-context.md
+.vfs/manifest.yaml
+AGENTS.md
+CHANGELOG.md
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+Dockerfile
+Dockerfile.dev
+LICENSE
+README.md
+SECURITY.md
+bin/chimera-mcp-hermes
+bin/chimera-mcp-wrapper
+chimera.yaml.docker
+chimera.yaml.example
+chimera.yaml.fleet
+docker-compose.yml
+docs/CLI_PROXY.md
+docs/CONFIG.md
+docs/Chimera-PRD.html
+docs/DEPS_REFRESH_2026-10-01.md
+docs/EDGE_CASES.md
+docs/FAILURE_RESILIENCE.md
+docs/GITREINS.md
+docs/INTEGRATION.md
+docs/LITELLM_PIN.md
+docs/LOCAL_CI.md
+docs/OPENAI_API.md
+docs/PRD.html
+docs/README.md
+docs/README_RELEASE_REVIEW_2026-10-27.md
+docs/REPO_LAYOUT.md
+docs/RESILIENCE.md
+docs/SECURITY.md
+docs/USAGE.md
+docs/audit-2026-08.md
+docs/banner.png
+docs/dogfood/2026-08-03-integration.md
+docs/dogfood/2026-08-13-integration.md
+docs/dogfood/2026-08-23-integration.md
+docs/dogfood/2026-09-04-runB-integration.md
+docs/dogfood/2026-09-11-integration.md
+docs/dogfood/2026-09-16-runB-integration.md
+docs/dogfood/2026-09-20-runB-integration.md
+docs/dogfood/2026-09-22-integration.md
+docs/dogfood/2026-09-23-integration.md
+docs/dogfood/2026-09-24-integration.md
+docs/dogfood/2026-09-25-integration.md
+docs/dogfood/2026-09-25-run15-integration.md
+docs/dogfood/2026-09-25-run16-integration.md
+docs/dogfood/2026-09-28-run17-integration.md
+docs/dogfood/2026-10-01-run18-integration.md
+docs/dogfood/2026-10-09-run19-integration.md
+docs/dogfood/2026-10-09-run20-integration.md
+docs/dogfood/2026-10-12-run21-integration.md
+docs/dogfood/2026-10-12-run22-integration.md
+docs/dogfood/2026-10-15-run23-integration.md
+docs/dogfood/2026-10-15-run24-integration.md
+docs/dogfood/2026-10-20-run25-integration.md
+docs/dogfood/2026-10-23-run26-integration.md
+docs/dogfood/2026-10-26-run27-integration.md
+docs/dogfood/2026-11-16-run28-integration.md
+docs/dogfood/2026-11-16-run29-library-integration.md
+docs/dogfood/2026-11-16-run30-budget-perf-integration.md
+docs/dogfood/2026-11-20-run31-provider-resilience-integration.md
+docs/dogfood/2026-11-20-run33-retry-resilience-integration.md
+docs/dogfood/2026-11-20-run34-abandon-resume-integration.md
+docs/dogfood/2026-11-23-run35-fallback-auth-integration.md
+docs/dogfood/2026-11-26-150341-install-harvest.md
+docs/dogfood/2026-12-07-232913-mcp-consumer.md
+docs/dogfood/2026-12-07-235921-mcp-partial.md
+docs/dogfood/2026-12-07-run36-mcp-integration.md
+docs/dogfood/2026-12-08-034727-integration.md
+docs/dogfood/2026-12-08-040154-integration.md
+docs/dogfood/2026-12-08-041650-integration.md
+docs/dogfood/2026-12-08-042804-integration.md
+docs/dogfood/2026-12-08-045624-integration.md
+docs/dogfood/2026-12-08-053200-integration.md
+docs/dogfood/2026-12-08-060113-integration.md
+docs/dogfood/2026-12-08-062436-integration.md
+docs/dogfood/2026-12-08-064618-integration.md
+docs/dogfood/2026-12-08-072229-integration.md
+docs/dogfood/2026-12-08-integration.md
+docs/dogfood/diagnostics.md
+docs/model-catalog.yaml
+docs/operations.md
+docs/releases/v0.3.0-notes.md
+docs/traceability-doctrine.md
+pyproject.toml
+reports/dependency_review_2026-10-13.md
+reports/deps-refresh-20261029.md
+reports/model_sync_weekly.md
+reports/model_sync_weekly_20260919_archive.md
+scripts/bandit_lite.py
+scripts/check_docs_index.sh
+scripts/compat-smoke.sh
+scripts/install_hooks.sh
+scripts/litellm_pin_check.py
+scripts/litellm_pin_check_cron.py
+scripts/mcp-liveness-check.sh
+scripts/model_sync.py
+scripts/model_sync_cron.py
+scripts/probe_mcp_stdio.py
+scripts/push_remotes.py
+scripts/quickstart_battery.py
+scripts/release_acceptance_check.py
+scripts/release_content_check.py
+scripts/release_expected_version.py
+scripts/seed_worktree_venv.sh
+scripts/smoke_live.py
+scripts/start.sh
+skills/chimera-usage/SKILL.md
+specs/architecture.md
+specs/web-ui.md
+src/chimera/__init__.py
+src/chimera/__main__.py
+src/chimera/aggregator.py
+src/chimera/api/__init__.py
+src/chimera/api/dependencies.py
+src/chimera/api/rate_limit.py
+src/chimera/api/server.py
+src/chimera/blocked_models.py
+src/chimera/circuit_breaker.py
+src/chimera/cli/__init__.py
+src/chimera/cli/main.py
+src/chimera/config.py
+src/chimera/dispatcher.py
+src/chimera/engine.py
+src/chimera/exceptions.py
+src/chimera/gateway.py
+src/chimera/mcp/__init__.py
+src/chimera/mcp/server.py
+src/chimera/metrics.py
+src/chimera/observability.py
+src/chimera/provider_discovery.py
+src/chimera/py.typed
+src/chimera/selector.py
+src/chimera/task_router_registry.py
+src/chimera/web/__init__.py
+src/chimera/web/routes.py
+src/chimera/web/session.py
+src/chimera/web/sse.py
+src/chimera/web/static/index.html
+src/chimera/web/static/vendor/README.md
+src/chimera/web/static/vendor/mermaid.min.js
+src/chimera/web/trace_viz.py
+tests/__init__.py
+tests/compat/__init__.py
+tests/compat/conftest.py
+tests/compat/test_models.py
+tests/conftest.py
+tests/integration/__init__.py
+tests/integration/conftest.py
+tests/integration/test_aggregator_fixes.py
+tests/integration/test_api_surface.py
+tests/integration/test_collaborative_evals.py
+tests/integration/test_e2e_deliberation.py
+tests/integration/test_error_paths.py
+tests/integration/test_multi_turn_context.py
+tests/integration/test_structured_output.py
+tests/integration/test_web_sse.py
+tests/private_host_scan.py
+tests/test___main__.py
+tests/test_agent_card.py
+tests/test_aggregator.py
+tests/test_aggregator_fallback_chain.py
+tests/test_aggregator_survivor.py
+tests/test_allowed_models_catalog_validation.py
+tests/test_api.py
+tests/test_auto_credentialed_models.py
+tests/test_bandit_lite.py
+tests/test_bin_shims.py
+tests/test_blocked_models.py
+tests/test_blocked_models_scope.py
+tests/test_blocked_models_version_field.py
+tests/test_board_jsonl_integrity.py
+tests/test_chat_worker_failures_marker.py
+tests/test_cli.py
+tests/test_cli_degraded_answer_exit.py
+tests/test_cli_degraded_dispatch_warnings.py
+tests/test_cli_formation_validation.py
+tests/test_cli_output_modes.py
+tests/test_cli_serve_config_precedence.py
+tests/test_cli_serve_missing_extra.py
+tests/test_cli_stdout_purity.py
+tests/test_cli_trailing_flags.py
+tests/test_collaborative_evals_contract.py
+tests/test_concurrency.py
+tests/test_config.py
+tests/test_config_not_tracked.py
+tests/test_config_scale.py
+tests/test_credential_source.py
+tests/test_dev_extra_deps.py
+tests/test_dispatcher.py
+tests/test_docs_entrypoint.py
+tests/test_docs_index.py
+tests/test_docs_model_ids.py
+tests/test_dogfood_p0_regressions.py
+tests/test_e2e.py
+tests/test_engine.py
+tests/test_engine_coverage.py
+tests/test_explicit_formation_dispatch_skip.py
+tests/test_finish_reason.py
+tests/test_format_negotiation_surface.py
+tests/test_formation_auto_builtin.py
+tests/test_formation_preset_validation.py
+tests/test_gateway.py
+tests/test_gateway_coverage.py
+tests/test_gateway_credential_remedy.py
+tests/test_gateway_custom_base_url.py
+tests/test_gateway_ds_done.py
+tests/test_gateway_retry_budget.py
+tests/test_gateway_retry_jitter.py
+tests/test_gateway_retry_observability.py
+tests/test_guard_docs.py
+tests/test_health_cache.py
+tests/test_health_endpoint_budget.py
+tests/test_health_identity.py
+tests/test_health_providers.py
+tests/test_idempotency.py
+tests/test_init.py
+tests/test_integration_config_fallback.py
+tests/test_iteration.py
+tests/test_litellm_logging_teardown.py
+tests/test_litellm_pin_check.py
+tests/test_litellm_prewarm.py
+tests/test_litellm_stdout_suppression.py
+tests/test_lock_override_discard.py
+tests/test_lsp_lint_plugins.py
+tests/test_mcp.py
+tests/test_mcp_dep_pin.py
+tests/test_mcp_error_contract.py
+tests/test_mcp_stdio_purity.py
+tests/test_metrics.py
+tests/test_model_sync_basename_dedupe.py
+tests/test_model_sync_cron_env.py
+tests/test_model_sync_lane_core_promotion.py
+tests/test_model_sync_provider_class.py
+tests/test_model_sync_recency.py
+tests/test_model_sync_reseller_watch.py
+tests/test_model_sync_routable_id.py
+tests/test_model_sync_score_from.py
+tests/test_model_sync_scoring.py
+tests/test_model_sync_seen.py
+tests/test_model_sync_source_coverage.py
+tests/test_no_private_host_leaks.py
+tests/test_observability.py
+tests/test_openai_model_optional.py
+tests/test_openai_models_envelope.py
+tests/test_parallel_stages.py
+tests/test_precommit_hook.py
+tests/test_precommit_leak_gate.py
+tests/test_probe_mcp_stdio.py
+tests/test_progressive_param.py
+tests/test_provider_configured_tracking.py
+tests/test_provider_discovery.py
+tests/test_provider_scoped_pricing.py
+tests/test_push_remotes.py
+tests/test_queue_feedback.py
+tests/test_quota_failover.py
+tests/test_rank_then_fuse.py
+tests/test_rate_limit_coverage.py
+tests/test_release_acceptance_check.py
+tests/test_release_template_formations.py
+tests/test_release_workflow.py
+tests/test_repo_hygiene.py
+tests/test_schema_array_normalization.py
+tests/test_security.py
+tests/test_selector.py
+tests/test_server_auth_key_but_disabled_warning.py
+tests/test_server_auth_startup_warning.py
+tests/test_server_coverage.py
+tests/test_smoke_live.py
+tests/test_spa_single_answer_bubble.py
+tests/test_spa_stage_listeners.py
+tests/test_sse_parser.py
+tests/test_stage_observer.py
+tests/test_task_router_registry.py
+tests/test_trace_provider_attribution.py
+tests/test_trace_viz_worker_failures.py
+tests/test_truncation_degraded_marker.py
+tests/test_version.py
+tests/test_web.py
+tests/test_web_all_workers_failed.py
+tests/test_web_auth.py
+tests/test_web_auth_spa.py
+tests/test_web_formation_validation.py
+tests/test_web_sse_live.py
+tests/test_web_sse_replay.py
+tests/test_web_static_assets.py
+tests/test_yaml_example_sanitized.py
+uv.lock
+
+### public API source
+$ git show HEAD:src/chimera/__init__.py (lines 40-92)
+rc=0
+stdout:
+
+def __getattr__(name: str) -> _Any:
+    """Lazily resolve ``trace_to_mermaid`` (PEP 562).
+
+    Importing the core package must NOT pull in ``chimera.web`` (FastAPI,
+    SSE, session store) — those live in the ``[server]``/``[full]`` extras.
+    The web symbol is only materialized on first attribute access, so a
+    bare ``pip install chimera-deliberation`` + ``from chimera import
+    Engine`` works without fastapi installed (CH-GAP-026).
+    """
+    if name == "trace_to_mermaid":
+        from chimera.web.trace_viz import trace_to_mermaid
+
+        return trace_to_mermaid
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+# Single source of truth for the version: pyproject.toml (via installed dist
+# metadata). The fallback only fires for source-tree runs where the
+# ``chimera-deliberation`` dist metadata is missing.
+_FALLBACK_VERSION = "0.4.0"
+
+try:
+    __version__ = _dist_version("chimera-deliberation")
+except _PackageNotFoundError:
+    __version__ = _FALLBACK_VERSION
+
+__all__ = [
+    "Aggregator",
+    "BudgetExhaustedError",
+    "ChimeraConfig",
+    "Defaults",
+    "DeliberationResult",
+    "DeliberationTrace",
+    "DispatchOutcome",
+    "DispatchRepair",
+    "DispatchResult",
+    "Dispatcher",
+    "Engine",
+    "FormationDAG",
+    "FormationPreset",
+    "Gateway",
+    "GatewayResponse",
+    "LiteLLMGateway",
+    "ModelEntry",
+    "Provider",
+    "Stage",
+    "StageSpan",
+    "WorkerPrompt",
+    "load_config",
+    "trace_to_mermaid",
+    "__version__",
+]
+
+### public API runtime import
+$ /home/kara/chimera-v2/.venv/bin/python -c "import chimera,json; names=['DispatchRepair','DispatchOutcome','FormationPreset','trace_to_mermaid']; print(json.dumps({n:hasattr(chimera,n) for n in names},sort_keys=True))"
+rc=0
+stdout:
+{"DispatchOutcome": true, "DispatchRepair": true, "FormationPreset": true, "trace_to_mermaid": true}
+
+### doc hits: DispatchRepair
+$ git grep -n DispatchRepair HEAD -- *.md
+rc=1
+
+### doc hits: DispatchOutcome
+$ git grep -n DispatchOutcome HEAD -- *.md
+rc=1
+
+### doc hits: FormationPreset
+$ git grep -n FormationPreset HEAD -- *.md
+rc=1
+
+### doc hits: trace_to_mermaid
+$ git grep -n trace_to_mermaid HEAD -- *.md
+rc=0
+stdout:
+HEAD:docs/dogfood/diagnostics.md:610:(`trace_viz.trace_to_mermaid`) plus per-turn history JSON. (3) The SPA
+HEAD:docs/dogfood/diagnostics.md:616:(with 0 tokens), and `trace_to_mermaid` colors nodes by stage KIND only —
+
+### OpenAI no-op table
+$ git show HEAD:docs/OPENAI_API.md (lines 232-245)
+rc=0
+stdout:
+OpenAI-strict clients ignore the unknown field. `POST /v1/deliberate`
+carries the same entries as `trace.worker_failures`.
+
+The following standard OpenAI fields are accepted for drop-in compatibility
+but are **documented no-ops** (never errors, never silently misapplied):
+
+| Field | Status |
+|---|---|
+| `n` | Accepted; `n > 1` is unsupported — the response always contains a single `chat.completion` choice |
+| `top_p` | Accepted; ignored — sampling temperature is fixed per stage |
+
+**Idempotency on `/v1/chat/completions`:** this endpoint also honors an
+optional `idempotency_key` (string) request-body field — the same contract as
+`POST /v1/deliberate` (see [Idempotency](#idempotency) under `/v1/deliberate`).
+
+### temperature source references
+$ git grep -n temperature HEAD -- src/chimera/api/server.py
+rc=0
+stdout:
+HEAD:src/chimera/api/server.py:685:    temperature: float | None = None
+HEAD:src/chimera/api/server.py:2551:                    temperature=1,
+
+### temperature doc references
+$ git grep -n temperature HEAD -- docs/OPENAI_API.md
+rc=0
+stdout:
+HEAD:docs/OPENAI_API.md:241:| `top_p` | Accepted; ignored — sampling temperature is fixed per stage |
+
+### web auth docs: route-table claim
+$ git show HEAD:docs/INTEGRATION.md (lines 118-128)
+rc=0
+stdout:
+`/web/sessions` is **POST-only** — a `GET /web/sessions` listing does not
+exist and returns **405** (`GET /web/sessions/{id}` is the per-session read,
+404 on an unknown id). `DELETE /web/sessions/{id}` is available for
+per-session cleanup (204 on success; unknown id -> 404); the global
+`POST /web/debug/reset` is the only bulk cleanup. The `/web` surface is
+served only when the `web` extra
+is installed (`pip install chimera-deliberation[web]`); open the UI at
+`/web/` and let it create the session and subscribe to `/web/sse/{id}`.
+
+Every `/web/*` row in that table requires the API key when `auth.enabled: true`
+— including `GET /web/` itself (see §3 below and `docs/SECURITY.md`).
+
+### web auth docs: auth section
+$ git show HEAD:docs/INTEGRATION.md (lines 180-197)
+rc=0
+stdout:
+When auth is disabled, requests pass through unauthenticated. The following
+endpoints are always open regardless of auth settings (safe for load-balancer
+health checks): `/health` (alias of the liveness probe `/v1/health/live`), `/v1/health`,
+`/v1/health/ready`, `/v1/health/live`, `/v1/models`, `/v1/formations`, `/docs`
+(plus `/docs/oauth2-redirect`), `/redoc`, `/openapi.json`,
+and the agent-discovery card `GET /.well-known/agent-card.json` (A2A-style
+`AgentCard` describing this server — name, version, base URL, capabilities,
+and the MCP tools as `skills[]`).
+
+The `/web/*` surface is **not** on that list: every data route under it —
+sessions, chat, history, the SSE stream — requires the API key whenever
+`auth.enabled: true`, because it runs deliberations through the same engine as
+`/v1/deliberate`. The SPA shell at `GET /web/` (and the vendored assets it
+loads) is served without a key so a browser can load the page that asks for
+one. The bundled web UI has a built-in key-entry box and works as-is behind an
+authenticating reverse proxy — see
+[docs/SECURITY.md — "Running the web UI behind auth"](SECURITY.md#running-the-web-ui-behind-auth)
+for both options and the full open/closed split.
+
+### web router source
+$ git show HEAD:src/chimera/web/routes.py (lines 810-824)
+rc=0
+stdout:
+    Without it the vendored file 404s and every DAG panel falls back to the
+    "renderer unavailable" banner.
+
+    DF-CHIMERA-V2-41: public (like the shell) even with ``auth.enabled=true`` —
+    a key-gated asset answers 401 and leaves the page it belongs to unrendered,
+    including the key prompt the shell ships.
+
+    Registration order makes the catch-all safe: it sits on the UI router (no
+    router-level dependency) which ``create_app`` mounts AFTER the gated web
+    router, so every real web route above matches first; this handler only ever
+    sees unknown ``GET /web/*`` paths. Confinement: the resolved file must
+    stay inside the static directory (``..`` traversal is rejected with 404,
+    never 400, so a hostile probe learns nothing about the filesystem), and
+    only ``.js`` / ``.css`` files are served — other payloads in ``static/``
+    (docs, sources) stay private.
+
+### CONTRIBUTING setup and test guidance
+$ git show HEAD:CONTRIBUTING.md (lines 6-41)
+rc=0
+stdout:
+## Quick Setup
+
+```bash
+git clone https://github.com/totalwindupflightsystems/chimera.git
+cd chimera
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[full]"
+```
+
+## Running Tests
+
+```bash
+# Unit tests (fast, offline — ~2000 tests, no API keys needed)
+pytest tests/ --ignore=tests/integration --ignore=tests/compat -W error
+
+# Integration tests (real API calls — needs --run-integration flag + API key)
+# Set DEEPSEEK_API_KEY in your environment first, then:
+pytest tests/integration/ --run-integration -v
+
+# Compatibility smoke tests (needs --run-compat flag)
+pytest tests/compat/ --run-compat -v
+
+# Coverage
+pytest tests/ --ignore=tests/integration --cov=src/chimera --cov-report=html
+```
+
+**Required environment variables for integration tests:**
+
+| Variable | Provider | Required |
+|---|---|---|
+| `DEEPSEEK_API_KEY` | DeepSeek | Yes |
+| `OPENROUTER_API_KEY` | OpenRouter | For multi-provider tests |
+
+CI runs unit tests on every push/PR (Python 3.11/3.12/3.13 matrix).
+Integration tests run on push to `main` using a dedicated CI API key.
+
+### CONTRIBUTING style and PR gates
+$ git show HEAD:CONTRIBUTING.md (lines 69-85)
+rc=0
+stdout:
+## Code Style
+
+- Python 3.11+ with full type hints
+- Pydantic v2 for all data models
+- `structlog` for structured logging
+- `ruff` for linting: `ruff check src/`
+- Pre-commit hook enforces: secrets scan, lint, tests
+
+## Pull Requests
+
+1. Fork and branch from `main`
+2. Write tests for your changes
+3. Run `pytest tests/ -q` — must pass
+4. Run `ruff check src/` — must pass
+5. Open a PR with a clear description
+6. CI runs Python 3.11/3.12/3.13 matrix automatically
+
+
+### CI lint and triggers
+$ git show HEAD:.github/workflows/ci.yml (lines 1-35)
+rc=0
+stdout:
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: [v*]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * *"  # daily at 6am UTC
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Create venv and install ruff
+        run: |
+          python -m venv .venv
+          # Quote the specifier: unquoted, the shell parses `ruff>=0.6.0` as
+          # `ruff` plus a `>` redirect into a file literally named `=0.6.0`, so
+          # the version floor never reaches pip and a stray artifact is written.
+          .venv/bin/pip install 'ruff>=0.6.0'
+
+      - name: Run ruff
+        run: .venv/bin/ruff check .
+
+  test:
+    runs-on: ubuntu-latest
+
+### install_hooks references in docs
+$ git grep -n install_hooks HEAD -- *.md
+rc=0
+stdout:
+HEAD:AGENTS.md:254:`scripts/install_hooks.sh` installs it (`--check` verifies parity).
+HEAD:docs/GITREINS.md:180:bash scripts/install_hooks.sh            # install / repair (idempotent)
+HEAD:docs/GITREINS.md:181:bash scripts/install_hooks.sh --check    # verify parity, write nothing (non-zero on drift)
+HEAD:docs/GITREINS.md:182:bash scripts/install_hooks.sh --dry-run  # print the plan, write nothing
+HEAD:docs/GITREINS.md:227:`scripts/install_hooks.sh` therefore derives its destination from
+HEAD:docs/GITREINS.md:238:bash scripts/install_hooks.sh --check
+
+### hook arms
+$ git show HEAD:.gitreins/pre-commit
+rc=0
+stdout:
+#!/usr/bin/env bash
+# GitReins Tier 1 — the pre-commit gate for this repo.
+#
+# Four arms, in this order:
+#
+#   1. the built-in secrets scan. It always runs, and it BLOCKS (exit 1). It is
+#      deliberately self-contained: it is the only gate still available on a box
+#      where the `gitreins` engine is not installed.
+#
+#   2. the private-host leak scan (DF-CHIMERA-V2-24). Every staged text file is
+#      scanned with the SAME pattern set the INT-CI-005 suite guard uses
+#      (tests/private_host_scan.py) and any private/CGNAT address or tailnet
+#      hostname BLOCKS (exit 1): a bunker address must be caught at commit
+#      time, not on the next full-suite run after the mirror already has it.
+#      It skips the same files the secrets scan skips (gitignored +
+#      .gitreins/secrets-ignore) and binary-looking files, and it is a loud
+#      SKIP — never a block — where no Python can be resolved or the scanner
+#      is missing from the repo layout (the suite guard still covers that tree).
+#
+#   3. the docs-index arm (INT-CI-014-R2). A dated docs/dogfood/ run log added in
+#      a commit that does not name it in docs/README.md BLOCKS (exit 1), graded
+#      against the index as committed. The suite detector for this class only
+#      fires on the NEXT push, which is why the class recurred five times.
+#
+#   4. the real quality harness — `gitreins guard` (docs/GITREINS.md). Its exit
+#      code is a VERDICT, not just an error level, so the hook maps it:
+#
+#        0  every substantive lane did work and passed           -> PASS, commit
+#        1  a lane RAN and FAILED (e.g. a ruff finding)          -> BLOCK, exit 1
+#        2  DEGRADED: a substantive lane did NO work (a skip)    -> warn, commit
+#        *  engine error, or no engine on PATH at all            -> warn, commit
+#
+#      Blocking on 2 would make the repo uncommittable on any box whose PATH
+#      lacks the lsp lane's tool (`pylsp`) — the run says "a gate never ran",
+#      which is not "a gate FAILED". Blocking on 1 is the point of this hook: a
+#      graded FAIL must not reach a commit.
+#
+# There is deliberately NO bypass variable. `git commit --no-verify` remains the
+# only escape hatch, and AGENTS.md forbids it for code changes.
+set -e
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+STAGED=$(git diff --cached --name-only --diff-filter=ACM)
+[ -z "$STAGED" ] && exit 0
+
+FAILED=0
+
+# ── 1. Secrets Scan ──────────────────────────────────────
+# The first alternative is the engine's own rule, verbatim (engine/guard_manager.py,
+# "OpenAI/OpenRouter API key"): a TOKEN BOUNDARY before the two-letter prefix, and a
+# body that is BOTH 20+ chars AND key-shaped (at least one uppercase letter or digit).
+# A bare `sk-[a-zA-Z0-9_-]{20,}` (no boundary, any body) matched ordinary kebab slugs:
+# a board row naming the registry-source component followed by "-home-fallback" gave a
+# 20+ char class run after the "sk-" inside "task-", so Tier 1 BLOCKED a legitimate
+# commit while gitleaks over the same file reported no leaks (DF-CHIMERA-V2-96).
+# The alternative is kept — it is what catches a real key — but slug text can no longer
+# match it. Per-file exemption via .gitreins/secrets-ignore was rejected as the fix:
+# it would blind the scan for a whole file that legitimately carries keys.
+SECRET_PATTERNS='\bsk-(?=[A-Za-z0-9_-]{20,})[A-Za-z0-9_-]*[A-Z0-9][A-Za-z0-9_-]*|ghp_[a-zA-Z0-9]{36}|-----BEGIN (RSA |EC |OPENSSH )PRIVATE KEY-----|(OPENROUTER|DEEPSEEK|ZAI|ANTHROPIC)_API_KEY\s*=\s*\S'
+# Honor .gitreins/secrets-ignore (same semantics as `gitreins guard`): a
+# staged file is skipped when its path equals an entry, or starts with an
+# entry ending in '/', or its path-part matches '<path>:<pattern>'.
+is_ignored() {
+  local file="$1" entry pathpart
+  [ -f .gitreins/secrets-ignore ] || return 1
+  while IFS= read -r entry; do
+    [ -z "$entry" ] && continue
+    case "$entry" in \#*) continue ;; esac
+    pathpart="${entry%%:*}"
+    [ "$file" = "$pathpart" ] && return 0
+    case "$pathpart" in */) case "$file" in "$pathpart"*) return 0 ;; esac ;; esac
+  done < .gitreins/secrets-ignore
+  return 1
+}
+
+while IFS= read -r file; do
+  [ ! -f "$file" ] && continue
+  git check-ignore -q "$file" 2>/dev/null && continue
+  if is_ignored "$file"; then
+    echo "  (skipped by .gitreins/secrets-ignore: $file)"
+    continue
+  fi
+  if grep -Pn "$SECRET_PATTERNS" "$file" 2>/dev/null; then
+    echo "⚠ SECRET DETECTED in $file" >&2
+    FAILED=1
+  fi
+done <<< "$STAGED"
+
+if [ $FAILED -eq 1 ]; then
+  echo "" >&2
+  echo "COMMIT BLOCKED: secrets found in staged files" >&2
+  exit 1
+fi
+echo "✓ GitReins Tier 1: Secrets scan — PASS"
+
+# ── 2. Private-host leak scan (DF-CHIMERA-V2-24) ─────────
+# The INT-CI-005 suite guard catches these only on the next full pytest run;
+# by then the public mirror already has the address. Scan every staged text
+# file with the SAME pattern set the guard uses and BLOCK on any hit.
+LEAK_SCANNER="tests/private_host_scan.py"
+LEAK_PY=""
+for candidate in "$ROOT/.venv/bin/python" "$(command -v python3 || true)"; do
+  if [ -n "$candidate" ] && [ -x "$candidate" ]; then
+    LEAK_PY="$candidate"
+    break
+  fi
+done
+
+if [ ! -f "$LEAK_SCANNER" ] || [ -z "$LEAK_PY" ]; then
+  REASON=""
+  [ ! -f "$LEAK_SCANNER" ] && REASON="$LEAK_SCANNER is missing"
+  [ -z "$LEAK_PY" ] && REASON="${REASON:+$REASON; }no python interpreter found"
+  echo "⚠ GitReins Tier 1: leak scan SKIPPED — $REASON (the suite guard still covers this tree)" >&2
+else
+  LEAK_FAILED=0
+  while IFS= read -r file; do
+    [ ! -f "$file" ] && continue
+    git check-ignore -q "$file" 2>/dev/null && continue
+    if is_ignored "$file"; then
+      echo "  (skipped by .gitreins/secrets-ignore: $file)"
+      continue
+    fi
+    set +e
+    HITS=$("$LEAK_PY" "$LEAK_SCANNER" --scan "$file" 2>/dev/null)
+    LEAK_RC=$?
+    set -e
+    if [ -n "$HITS" ]; then
+      echo "$HITS"
+      echo "⚠ PRIVATE HOST ADDRESS in $file" >&2
+      LEAK_FAILED=1
+    elif [ $LEAK_RC -ne 0 ]; then
+      echo "⚠ leak scan could not read $file (skipped)" >&2
+    fi
+  done <<< "$STAGED"
+
+  if [ $LEAK_FAILED -eq 1 ]; then
+    echo "" >&2
+    echo "COMMIT BLOCKED: private host address found in staged files" >&2
+    echo "  Publish the host NAME, never its address (e.g. 'bunker-las-03')." >&2
+    exit 1
+  fi
+  echo "✓ GitReins Tier 1: Private-host leak scan — PASS"
+fi
+
+# ── 3. Docs-index arm (INT-CI-014-R2) ────────────────────
+# A dated docs/dogfood/ run log that lands without its docs/README.md index line
+# turns main RED on the next push: tests/test_docs_index.py derives its parameter
+# list from `git ls-files docs/`, so the detector fires AFTER the commit. This arm
+# enforces the same-commit rule the detector cannot — the log and the index line
+# travel together, graded against the index AS COMMITTED. Fifth recurrence of the
+# class (CI-FIX-001, DOC-2, INT-CI-014), so it is a gate, not a reminder.
+DOCS_INDEX_GATE="scripts/check_docs_index.sh"
+# Fail closed (DF-CHIMERA-V2-135): a MISSING gate is not a pass. The old arm
+# warned "SKIPPED" and let the commit through, so deleting or renaming the
+# checker silently disarmed the same-commit rule — the exact shape of a bypass
+# that leaves no trace in the commit.
+if [ ! -f "$DOCS_INDEX_GATE" ]; then
+  echo "" >&2
+  echo "COMMIT BLOCKED: the docs-index gate is not armed — $DOCS_INDEX_GATE is missing." >&2
+  echo "  Restore it (git checkout -- $DOCS_INDEX_GATE) and re-commit." >&2
+  echo "  A gate that cannot run is not a gate that passed (DF-CHIMERA-V2-135)." >&2
+  exit 1
+fi
+set +e
+bash "$DOCS_INDEX_GATE"
+DOCS_RC=$?
+set -e
+if [ "$DOCS_RC" -ne 0 ]; then
+  echo "" >&2
+  echo "COMMIT BLOCKED: the docs-index gate refused this commit (exit $DOCS_RC)." >&2
+  exit 1
+fi
+
+# ── 4. The quality harness (gitreins guard) ──────────────
+# The verdict must be VISIBLE — the engine's own output is teed, never
+# swallowed — and the rc is handled explicitly, because `set -e` above would
+# otherwise turn every non-zero verdict into an indistinguishable abort.
+if ! command -v gitreins >/dev/null 2>&1; then
+  echo "" >&2
+  echo "⚠ GitReins Tier 1: harness did NOT run — engine not found ('gitreins' is not on PATH)." >&2
+  echo "  lint / tests / lsp did NOT grade this commit (the secrets scan above did)." >&2
+  echo "  Install the engine (pipx install gitreins) and re-commit to be graded." >&2
+  exit 0
+fi
+
+GUARD_LOG="$(mktemp "${TMPDIR:-/tmp}/gitreins-guard.XXXXXX" 2>/dev/null || true)"
+
+# Repo venv FIRST: GitReins resolves its lsp lane's tool (`pylsp`) from PATH
+# only, and a lane that finds no tool is a SKIP (docs/GITREINS.md, "Running it").
+set +e
+if [ -n "$GUARD_LOG" ]; then
+  trap 'rm -f "$GUARD_LOG"' EXIT
+  PATH="$ROOT/.venv/bin:$PATH" gitreins guard 2>&1 | tee "$GUARD_LOG"
+  RC=${PIPESTATUS[0]}
+else
+  # An unwritable TMPDIR must not turn the gate into an outage: run the guard
+  # anyway (only the per-lane skip detail is lost).
+  echo "⚠ GitReins Tier 1: no writable temp file for the guard log — running the guard uncaptured." >&2
+  PATH="$ROOT/.venv/bin:$PATH" gitreins guard
+  RC=$?
+fi
+set -e
+
+case "$RC" in
+  0)
+    echo "✓ GitReins Tier 1: PASS (gitreins guard)"
+    exit 0
+    ;;
+  1)
+    echo "" >&2
+    echo "COMMIT BLOCKED: gitreins guard reported FAIL" >&2
+    echo "  Fix the findings above, re-stage, and commit again." >&2
+    echo "  Do NOT reach for --no-verify on a code change (AGENTS.md)." >&2
+    exit 1
+    ;;
+  2)
+    SKIPS=""
+    if [ -n "$GUARD_LOG" ]; then
+      SKIPS="$(grep -E 'skipped' "$GUARD_LOG" 2>/dev/null || true)"
+    fi
+    echo "" >&2
+    echo "⚠ GitReins Tier 1: DEGRADED (gitreins guard exit 2) — the commit PROCEEDS anyway." >&2
+    echo "  A DEGRADED run means a substantive lane did NO work, not that a lane failed." >&2
+    if [ -n "$SKIPS" ]; then
+      echo "  Lanes that graded nothing this run:" >&2
+      printf '%s\n' "$SKIPS" | while IFS= read -r line; do
+        echo "    $line" >&2
+      done
+    else
+      echo "  (the engine named no individual skip lines — read the output above)" >&2
+    fi
+    echo "  Repair the skipped lane (pip install -e \".[dev]\" provides pylsp) and re-guard." >&2
+    exit 0
+    ;;
+  *)
+    echo "" >&2
+    echo "⚠ GitReins Tier 1: harness produced no verdict (gitreins guard exit $RC) — the commit PROCEEDS anyway." >&2
+    echo "  lint / tests / lsp did NOT grade this commit (the secrets scan above did)." >&2
+    exit 0
+    ;;
+esac
+
+### actrc
+$ git show HEAD:.actrc
+rc=0
+stdout:
+# act (local CI runner) configuration — repo-root `.actrc`.
+#
+# act reads this file automatically from the working directory, and its flags
+# apply BEFORE CLI-provided flags, so a plain `act -q --pull` (what the QA
+# battery / scripts/act-ci.sh run) gets these settings without any wrapper.
+#
+# WHY THIS FILE EXISTS
+# act's default runner image is `node:22-bookworm` (Debian). Every job in this
+# workflow starts with `actions/setup-python@v5`, and that action only publishes
+# toolcache builds for Ubuntu, so on Debian the first step dies with:
+#
+#   The version '3.11' with architecture 'x64' was not found for this operating
+#   system. ... https://raw.githubusercontent.com/actions/python-versions/main/versions-manifest.json
+#
+# ...and every job fails before its own first `run:` block — a runner-image gap,
+# not a workflow defect. Pinning a runner image whose base OS matches GitHub's
+# `ubuntu-latest` (Ubuntu 24.04) makes local act runs reproduce hosted CI rather
+# than the runner image's own gaps.
+#
+# The tag is pinned (`act-24.04`, not the rolling `act-latest`) so repeated local
+# runs and QA cells are reproducible.
+#
+# Verified: `act -j lint` and `act -j test --matrix python-version:3.11` both
+# exit 0 at HEAD with this file in place (856 passed, 1 skipped).
+-P ubuntu-latest=catthehacker/ubuntu:act-24.04
+# Keep the container platform explicit so runs are identical on arm64 hosts
+# (where the CI images would otherwise resolve to an architecture GitHub's
+# runners never use).
+--container-architecture linux/amd64
+
+### act-ci references
+$ git grep -n act-ci HEAD
+rc=0
+stdout:
+HEAD:.actrc:5:# battery / scripts/act-ci.sh run) gets these settings without any wrapper.
+
+### integration OpenRouter references
+$ git grep -n OPENROUTER HEAD -- tests/integration tests/compat
+rc=1

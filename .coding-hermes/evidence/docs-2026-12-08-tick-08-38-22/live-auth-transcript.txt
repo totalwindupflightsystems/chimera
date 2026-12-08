@@ -1,0 +1,34 @@
+chimera-v2 docs audit live auth probe
+audited revision: 1560914 (origin/main; source identical to 43d60c63 for all files in this probe)
+worktree: /home/kara/.hermes/cache/scratch/chimera-v2-docs-083822
+interpreter: /home/kara/chimera-v2/.venv/bin/python
+command: env CHIMERA_API_KEY=audit-key-12345 PYTHONPATH=/home/kara/.hermes/cache/scratch/chimera-v2-docs-083822/src /home/kara/chimera-v2/.venv/bin/python -m chimera --config /home/kara/.hermes/cache/scratch/chimera-v2-docs-083822-probe.yaml serve
+config: auth.enabled=true, auth.mode=env, server.host=127.0.0.1, server.port=28768
+server output: Uvicorn running on http://127.0.0.1:28768 (Press CTRL+C to quit)
+
+$ curl -s -o /dev/null -w 'web=%{http_code}\n' http://127.0.0.1:28768/web/
+web=200
+rc=0
+
+$ curl -s -o /dev/null -w 'metrics=%{http_code}\n' http://127.0.0.1:28768/metrics
+metrics=200
+rc=0
+
+$ curl -s -o /dev/null -w 'sessions=%{http_code}\n' http://127.0.0.1:28768/web/sessions
+sessions=404
+rc=0
+
+$ curl -s -o /dev/null -w 'deliberate=%{http_code}\n' -X POST -H 'Content-Type: application/json' -d '{}' http://127.0.0.1:28768/v1/deliberate
+deliberate=401
+rc=0
+
+server output after probes:
+INFO:     127.0.0.1:60774 - "GET /web/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60788 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60798 - "GET /web/sessions HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60802 - "POST /v1/deliberate HTTP/1.1" 401 Unauthorized
+INFO:     Shutting down
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2756777]
+
+First launch on port 18765 was refused with [Errno 98] address already in use; no result from that foreign listener was used. The server was explicitly killed after the successful 28768 probe; this is not a durable live endpoint witness.

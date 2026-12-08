@@ -1,0 +1,22 @@
+chimera-v2 docs audit missing-credential startup probe
+audited revision: 1560914 (origin/main)
+worktree: /home/kara/.hermes/cache/scratch/chimera-v2-docs-083822
+command: env CHIMERA_API_KEY=audit-key-12345 PYTHONPATH=/home/kara/.hermes/cache/scratch/chimera-v2-docs-083822/src /home/kara/chimera-v2/.venv/bin/python -m chimera --config /home/kara/.hermes/cache/scratch/chimera-v2-docs-083822-probe.yaml serve
+config difference from auth probe: providers.deepseek.api_key="", server.port=28769
+server output:
+INFO:     Started server process [2796616]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:28769 (Press CTRL+C to quit)
+INFO:     127.0.0.1:36108 - "GET /v1/health HTTP/1.1" 200 OK
+
+$ curl -s http://127.0.0.1:28769/v1/health
+{"status":"degraded","unhealthy_providers":["deepseek"],"discovered_not_configured":["cloudflare-ai-gateway","cloudflare-workers-ai","gitlab"],"slow_providers":[],"probe_skipped_providers":[],"in_flight_providers":[],"details":{"config_loaded":true,"models_configured":1,"providers_configured":1,"providers_discovered":["cloudflare-ai-gateway","cloudflare-workers-ai","gitlab"],"commit":"1560914","version":"0.4.0","credential_sources":{"deepseek":"missing"},"providers":{"deepseek":{"healthy":false,"error":"missing-credentials: no API key resolved for provider 'deepseek'","error_class":"missing_credentials"},"cloudflare-workers-ai":{"healthy":false,"note":"no models configured for provider"},"gitlab":{"healthy":false,"note":"no models configured for provider"},"cloudflare-ai-gateway":{"healthy":false,"note":"no models configured for provider"}},"age_s":0.0}}
+rc=0
+
+server output after probe:
+INFO:     Shutting down
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2796616]
+
+The process was explicitly killed after capture; this is not a durable live endpoint witness.
