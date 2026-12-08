@@ -1,0 +1,490 @@
+tick=chimera-v2-docs-2026-12-08-11-29-50 delivery=1
+probe_root=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-112950
+audited_tip=812ce58f45bd1e1ee6efc4d9479b1f6befc5e623
+
+$ git -C /home/kara/chimera-v2 rev-parse origin/main
+812ce58f45bd1e1ee6efc4d9479b1f6befc5e623
+
+exit=0
+
+$ git -C /home/kara/chimera-v2 ls-remote origin refs/heads/main
+812ce58f45bd1e1ee6efc4d9479b1f6befc5e623	refs/heads/main
+
+exit=0
+
+$ git -C /home/kara/.hermes/stand-in/docs/chimera-v2/probe-112950 rev-parse HEAD
+812ce58f45bd1e1ee6efc4d9479b1f6befc5e623
+
+exit=0
+
+$ git -C /home/kara/.hermes/stand-in/docs/chimera-v2/probe-112950 status --short
+(no output)
+exit=0
+
+$ git -C /home/kara/chimera-v2 rev-list --left-right --count origin/main...HEAD
+0	0
+
+exit=0
+
+$ newest origin/main subjects
+812ce58 chore(board): file dogfood rows DF-CHIMERA-V2-160/161 (tick chimera-v2-dogfood-2026-12-08-10-44-14)
+6390585 dogfood: chimera-v2 PROMISING-BUT-ROUGH — CLI surface: auto collapse with honest warning (rows DF-CHIMERA-V2-160/161); fresh-install battery OK (5771d3a0)
+0d134ee chore(board): harvest stranded board rows from tick chimera-v2-review-2026-12-08-08-15-18 (SCHED-GAP-17041)
+f74fb70 docs(releng): correct pass-05 release readiness claims
+f2fa4e0 docs(releng): pass-05 readiness sweep — bookkeeping-only tip advance, mirror lag 0 3, NO CUT stands
+66a84d6 docs(audit): file 3 documentation findings — tick chimera-v2-docs-2026-12-08-09-27-12
+
+exit=0
+SUBJECTS NAMING THIS TICK: 0 (0 = first delivery)
+
+$ git diff --name-only 66a84d6..tip (all changes since last docs filing)
+.coding-hermes/board/events.jsonl
+.coding-hermes/board/tasks.jsonl
+.coding-hermes/dogfood-log.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-10-44-14/.clean.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-10-44-14/.simple.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-10-44-14/.warm.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-10-44-14/cli-clean-time.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-10-44-14/cli-cold-time.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-10-44-14/cli-simple-time.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-10-44-14/cli-warm-time.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-10-44-14/cold-run-transcribed.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-10-44-14/summary.md
+.coding-hermes/evidence/release-readiness-2026-12-08T0939-correction.md
+.coding-hermes/evidence/release-readiness-2026-12-08T0939-pass05.md
+docs/README.md
+docs/dogfood/2026-12-08-104414-integration.md
+docs/dogfood/diagnostics.md
+skills/chimera-usage/SKILL.md
+
+exit=0
+
+$ git diff --name-only f74fb70..tip (delta since prior docs tick base)
+.coding-hermes/board/events.jsonl
+.coding-hermes/board/tasks.jsonl
+.coding-hermes/dogfood-log.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-10-44-14/.clean.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-10-44-14/.simple.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-10-44-14/.warm.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-10-44-14/cli-clean-time.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-10-44-14/cli-cold-time.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-10-44-14/cli-simple-time.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-10-44-14/cli-warm-time.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-10-44-14/cold-run-transcribed.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-10-44-14/summary.md
+docs/README.md
+docs/dogfood/2026-12-08-104414-integration.md
+docs/dogfood/diagnostics.md
+skills/chimera-usage/SKILL.md
+
+exit=0
+
+$ reader/agent-facing subset of that delta
+docs/README.md
+docs/dogfood/2026-12-08-104414-integration.md
+docs/dogfood/diagnostics.md
+skills/chimera-usage/SKILL.md
+
+exit=0
+
+=== C. path-ref liveness census (tracked corpus vs origin/main tree) ===
+distinct repo-relative .md path refs found in tracked corpus: 27
+alive at origin/main: 22
+DEAD at origin/main: 5
+  DEAD docs/chimera-v2/docs-audit-2026-10-10-17-40-53.md  <- docs/traceability-doctrine.md:126
+  DEAD docs/design-decisions.md  <- docs/traceability-doctrine.md:120, docs/traceability-doctrine.md:23
+  DEAD docs/dogfood/2026-12-08-080744-integration.md  <- skills/chimera-usage/SKILL.md:1629
+  DEAD docs/dogfood/2026-12-08-082656-integration.md  <- skills/chimera-usage/SKILL.md:1631
+  DEAD skills/coding-hermes-docs/SKILL.md  <- docs/traceability-doctrine.md:126, docs/traceability-doctrine.md:27
+control arm origin/main:docs/CONFIG.md cat-file rc=0 (0 = alive; proves the checker sees live refs)
+
+$ link census (doc_link_census.py) at audited tip   (cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-112950)
+root: /home/kara/.hermes/stand-in/docs/chimera-v2/probe-112950
+markdown files scanned: 136 (excluded: .git, .gitreins, node_modules, .venv, venv, dist, build, target, .coding-hermes/board/evidence)
+dead relative links: 1
+distinct dead targets: 1
+  resolve by suffix swap [('.md', '.spec.md')]: 0   <- mechanical generator class
+  resolve neither way: 1   <- pages never captured; needs a manifest, not a rewrite
+by top-level path:
+        1  .github
+SAMPLE .github/PULL_REQUEST_TEMPLATE.md -> CONTRIBUTING.md  [no renamed sibling (never captured)]
+
+exit=0
+
+$ anchor census (doc_anchor_census.py) at audited tip   (cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-112950)
+md files scanned: 47
+dead internal anchors: 3
+  docs/CONFIG.md -> #lock_dispatcher--lock_aggregator-what-a-locked-config-absorbs   [no heading slugs to 'lock_dispatcher--lock_aggregator-what-a-locked-config-absorbs']
+  docs/OPENAI_API.md -> #idempotency   [no heading slugs to 'idempotency']
+  docs/OPENAI_API.md -> #idempotency-on-v1chatcompletions   [no heading slugs to 'idempotency-on-v1chatcompletions']
+
+exit=1
+
+$ inbound census (doc_inbound_census.py, control=docs/CONFIG.md)   (cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-112950)
+corpus files: 36   internal edges: 75
+
+--- ZERO inbound internal refs ---
+  .github/ISSUE_TEMPLATE/bug_report.md
+  .github/ISSUE_TEMPLATE/feature_request.md
+  .github/PULL_REQUEST_TEMPLATE.md
+  .gitreins/COMPLETION-BUDGET.md
+  .gitreins/JUDGE-LANE.md
+  .gitreins/history/2026-06-21/a28de1c0/summary.md
+  .gitreins/history/2026-06-21/b5aba7fe/summary.md
+  .gitreins/history/2026-06-21/c1050e77/summary.md
+  .gitreins/history/2026-06-22/64f4250b/summary.md
+  SECURITY.md
+  docs/README_RELEASE_REVIEW_2026-10-27.md
+  src/chimera/web/static/vendor/README.md
+orphan count: 12
+
+--- CONTROL pages (must show inbound refs) ---
+  docs/CONFIG.md: 5 inbound ['README.md', 'docs/INTEGRATION.md', 'docs/OPENAI_API.md']
+
+--- decision rule ---
+A zero is a finding only when (a) the corpus excluded non-reader trees, (b) the control
+shows hits, and (c) no excluded corpus is the page's intended home. State the exclusion
+list in the row so the worker can re-run the same census.
+
+exit=0
+
+$ residue sweep A: foreman closeout residue patterns in reader corpus (expect no hits)
+(no output)
+exit=1
+
+$ residue sweep B: trace-token count per file in reader corpus (count-only output)
+docs/README.md:1
+docs/traceability-doctrine.md:9
+
+exit=0
+
+$ repo docs gate: pytest tests/test_docs_index.py (venv python, cwd=probe tip)   (cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-112950)
+........................................................................ [ 82%]
+...............                                                          [100%]
+87 passed in 0.31s
+
+stderr: /home/kara/chimera-v2/.venv/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+exit=0
+
+$ DOC-30 premise: unhealthy status literal in src/ (expect no hits)
+(no output)
+exit=1
+
+$ DOC-30 control (expect >=1)
+docs/RESILIENCE.md:2
+
+exit=0
+
+$ DOC-35 premise: key absent from docs/CONFIG.md (expect 0)
+(no output)
+exit=1
+
+$ DOC-44 premise (expect hit)
+docs/operations.md:65:| `quick-panel` | 3 flash-tier workers (`deepseek-v4-flash`, `openrouter/qwen/qwen3-coder`, `hermes/glm-5.3-flash`) → one `deepseek-v4-flash` aggregator | default agent lane: a merged answer at flash-tier prices |
+
+exit=0
+
+$ DOC-61 premise (expect hit)
+docs/operations.md:248:   key, both of which fail fast at startup by design.
+
+exit=0
+
+$ DOC-48 premise: current package version
+pyproject.toml:7:version = "0.4.0"
+
+exit=0
+
+$ DOC-52 premise: docker-compose.dev.yml exists at tip (expect nonzero = absent)
+(no output)
+exit=1
+
+$ DOC-64 anchor re-derivation: mutually-exclusive sentence line
+README.md:46:`--quiet` and `--json` are mutually exclusive group flags — place them
+
+exit=0
+
+$ DOC-62 anchor re-derivation: uppercase-grammar sentence line
+(no output)
+exit=1
+
+=== G. CLI surface spot at tip (T3: real console-script invocation) ===
+
+$ chimera --help (venv console script)
+Usage: chimera [OPTIONS] [COMMAND] [ARGS]...
+
+  Chimera — dynamic multi-model deliberation gateway.
+
+Options:
+  --version             Show the version and exit.
+  -f, --formation TEXT  Formation preset name.
+  -v, --verbose         Print the full trace.
+  --quiet               Print only the raw answer to stdout (warnings go to
+                        stderr).
+  --json                Print one JSON object (answer + full trace) to stdout.
+  -c, --config TEXT     Path to chimera.yaml (overrides the CHIMERA_CONFIG env
+                        var and the cwd search).
+  --allow-custom-dag    Accept a client-defined DAG (requires --dag).
+  --dag TEXT            Client-defined DAG as a JSON string ({stages:[...],
+                        edges:[[a,b]]}).
+  --stage-models TEXT   Per-stage model overrides as JSON (e.g.
+                        '{"worker_1":"zai-coding-plan/glm-5.2"}'); unknown
+                        stage ids are rejected.
+  --help                Show this message and exit.
+
+Commands:
+  config      Configuration helpers.
+  formations  List available formation presets.
+  mcp         Run the MCP server over stdio.
+  models      List available models with category weights.
+  run         Run a full deliberation for PROMPT (default when no...
+  serve       Run the REST API server.
+
+stderr: /home/kara/chimera-v2/src/chimera/blocked_models.py:640: UserWarning: blocked-models state outside any repo checkout: falling back to the machine-scoped ~/.chimera/blocked-models.json. Runs from a repo checkout keep per-install state instead (set CHIMERA_BLOCKED_MODELS_PATH to pin a location).
+  shared_registry = ModelBlockRegistry()
+exit=0
+
+$ chimera --help (parse source below)
+Usage: chimera [OPTIONS] [COMMAND] [ARGS]...
+
+  Chimera — dynamic multi-model deliberation gateway.
+
+Options:
+  --version             Show the version and exit.
+  -f, --formation TEXT  Formation preset name.
+  -v, --verbose         Print the full trace.
+  --quiet               Print only the raw answer to stdout (warnings go to
+                        stderr).
+  --json                Print one JSON object (answer + full trace) to stdout.
+  -c, --config TEXT     Path to chimera.yaml (overrides the CHIMERA_CONFIG env
+                        var and the cwd search).
+  --allow-custom-dag    Accept a client-defined DAG (requires --dag).
+  --dag TEXT            Client-defined DAG as a JSON string ({stages:[...],
+                        edges:[[a,b]]}).
+  --stage-models TEXT   Per-stage model overrides as JSON (e.g.
+                        '{"worker_1":"zai-coding-plan/glm-5.2"}'); unknown
+                        stage ids are rejected.
+  --help                Show this message and exit.
+
+Commands:
+  config      Configuration helpers.
+  formations  List available formation presets.
+  mcp         Run the MCP server over stdio.
+  models      List available models with category weights.
+  run         Run a full deliberation for PROMPT (default when no...
+  serve       Run the REST API server.
+
+stderr: /home/kara/chimera-v2/src/chimera/blocked_models.py:640: UserWarning: blocked-models state outside any repo checkout: falling back to the machine-scoped ~/.chimera/blocked-models.json. Runs from a repo checkout keep per-install state instead (set CHIMERA_BLOCKED_MODELS_PATH to pin a location).
+  shared_registry = ModelBlockRegistry()
+exit=0
+derived top-level verbs from --help: config, formations, mcp, models, run, serve
+  verb config: reader-corpus mention lines = 304
+  verb formations: reader-corpus mention lines = 115
+  verb mcp: reader-corpus mention lines = 73
+  verb models: reader-corpus mention lines = 319
+  verb run: reader-corpus mention lines = 638
+  verb serve: reader-corpus mention lines = 102
+  .pth: _editable_impl_chimera_deliberation.pth -> /home/kara/chimera-v2/src
+  dist-info: chimera_deliberation-0.4.0.dist-info
+    direct_url.json: {"url":"file:///home/kara/chimera-v2","dir_info":{"editable":true}}
+
+$ target worktree src/ dirty check (empty = src == audited tip)
+(no output)
+exit=0
+
+=== H. live boundary probes (T4, read-only GETs, no auth, no writes) ===
+
+$ GET http://127.0.0.1:8765/v1/health/live (status code only printed)
+200
+exit=0
+  body[:400]: {"status":"alive","uptime_models":45,"commit":"f708e92","version":"0.4.0"}
+
+$ GET http://127.0.0.1:8765/v1/health (status code only printed)
+200
+exit=0
+  body[:400]: {"status":"degraded","unhealthy_providers":["cliproxy","deepseek"],"discovered_not_configured":["openai","xai"],"slow_providers":[],"probe_skipped_providers":[],"in_flight_providers":[],"details":{"config_loaded":true,"models_configured":45,"providers_configured":8,"providers_discovered":["openai","xai"],"commit":"f708e92","version":"0.4.0","credential_sources":{"hermes":"hermes_dotenv_fallback","
+
+$ GET http://127.0.0.1:8765/web/sessions (status code only printed)
+404
+exit=0
+  body[:400]: {"detail":"Not found"}
+
+=== I. board readback from origin/main blob (parsed in-memory) ===
+parsed rows: 567
+open DOC-family rows: 36
+  ids: DOC-29-R2, DOC-30, DOC-31, DOC-32, DOC-33, DOC-34, DOC-35, DOC-36, DOC-37, DOC-38, DOC-39, DOC-40, DOC-41, DOC-42, DOC-43, DOC-44, DOC-45, DOC-46, DOC-47, DOC-48, DOC-49, DOC-50, DOC-51, DOC-52, DOC-53, DOC-54, DOC-55, DOC-56, DOC-57, DOC-58, DOC-59, DOC-60, DOC-61, DOC-62, DOC-63, DOC-64
+highest plain DOC id open: DOC-64
+open rows at P1-P3 (any family, re-triage census): 63
+  of which filed before 2026-09-30 (re-triage eligible by date): 1
+  CHIMERA-V2-REVIEW-010 | P2 | pending | 2026-11-26 | Locked uv install rejects the committed lockfile on a fresh clone
+  CHIMERA-V2-REVIEW-011 | P2 | pending | 2026-12-08 | Documented strict pytest command aborts before collection on pytest-asyncio warn
+  CHIMERA-V2-REVIEW-012 | P3 | pending | 2026-12-08 | SSE completion frame omits stage_count, so the answer bubble reports one stage f
+  CHIMERA-V2-REVIEW-013 | P2 | pending | 2026-12-08 | [P2] Built sdist publishes 613 operational board/evidence files plus 47 dogfood 
+  DF-CHIMERA-V2-101 | P2 | pending | 2026-11-16 | [feat] frugal cascade formation: cheapest-first with confidence-gated escalation
+  DF-CHIMERA-V2-103 | P2 | pending | 2026-11-16 | [feat] consensus formation: N samples from ONE strong model + consistency vote —
+  DF-CHIMERA-V2-105 | P3 | pending | 2026-11-16 | [feat] semantic pre-gate: embed the query to pick the formation in milliseconds 
+  DF-CHIMERA-V2-106 | P2 | pending | 2026-11-16 | [feat] streaming responses: stream:true on the OpenAI-compatible surface (curren
+  DF-CHIMERA-V2-107 | P3 | pending | 2026-11-16 | [feat] response cache: embedding-keyed reuse of prior deliberations for zero-sho
+  DF-CHIMERA-V2-109 | P2 | pending | 2026-11-16 | [feat] zero-shot that turns into a DAG: upfront context bundle + planner routing
+  DF-CHIMERA-V2-111 | P2 | pending | 2026-11-16 | [observability] /metrics is blind to a degraded deliberation: 2 of 2 workers fai
+  DF-CHIMERA-V2-111-R2 | P2 | pending | 2026-11-23 | P2 — recurrence of DF-CHIMERA-V2-111 on the RESPONSE surface: worker-layer wipeo
+  DF-CHIMERA-V2-112 | P3 | pending | 2026-11-16 | [observability] SSE stream connection lifetime lands in the shared request-durat
+  DF-CHIMERA-V2-114 | P2 | pending | 2026-11-16 | `simple` is the premium preset: 2.9x wall and 2.2x cost vs `auto` on the same pr
+  DF-CHIMERA-V2-121 | P2 | pending | 2026-11-20 | [dogfood] trace token/cost accounting trusts provider-reported usage: a 352-char
+  DF-CHIMERA-V2-122 | P2 | pending | 2026-11-20 | [dogfood] /v1/health reports status=healthy while /v1/health/ready returns 503 o
+  DF-CHIMERA-V2-124 | P3 | pending | 2026-11-20 | [dogfood] a fresh PyPI-style install prints a blocked-models UserWarning on ever
+  DF-CHIMERA-V2-125 | P2 | pending | 2026-11-20 | [P2] The documented deployment (docker compose up -d -> prod Dockerfile -> PyPI)
+  DF-CHIMERA-V2-129 | P2 | pending | 2026-11-20 | [P2] A provider's Retry-After header overrides retry.base_delay_ms entirely and 
+  DF-CHIMERA-V2-132 | P2 | pending | 2026-11-20 | [P2] A client that walks away is not noticed: the abandoned deliberation keeps t
+  DF-CHIMERA-V2-133 | P2 | pending | 2026-11-20 | [P2] Metrics book an abandoned request as a delivered 2xx success: 3 of 3 POST /
+  DF-CHIMERA-V2-134 | P3 | pending | 2026-11-20 | [P3] A stale deployment is invisible: /v1/health prints details.commit but nothi
+  DF-CHIMERA-V2-137 | P2 | pending | 2026-11-23 | P2 — README quickstart's first command takes 79 s (default auto formation); the 
+  DF-CHIMERA-V2-138 | P1 | pending | 2026-12-08 | Auto formation selects budget-exhausted providers; fresh runs re-attempt dead pr
+  DF-CHIMERA-V2-139 | P1 | pending | 2026-12-08 | dispatch stage not overridable via --stage-models; dead dispatcher provider coll
+  DF-CHIMERA-V2-140 | P2 | pending | 2026-12-08 | --json trace records a 195-char worker prompt while the provider reports 45,699 
+  DF-CHIMERA-V2-141 | P2 | pending | 2026-12-08 | chimera serve answers 404 on / — web UI only at /web/, no root redirect
+  DF-CHIMERA-V2-142 | P2 | pending | 2026-12-08 | GET /web/sessions 404s while the served OpenAPI spec advertises the route
+  DF-CHIMERA-V2-143 | P2 | pending | 2026-12-08 | chimera models lists 1,178 model rows with no credential/liveness/budget signal
+  DF-CHIMERA-V2-144 | P2 | pending | 2026-12-08 | [dogfood] shipped chimera.yaml.example advertises speed and quick-panel presets 
+  DF-CHIMERA-V2-145 | P3 | pending | 2026-12-08 | [dogfood] pre-config provider discovery logs bypass observability.log_level — ev
+  DF-CHIMERA-V2-146 | P2 | pending | 2026-12-08 | [dogfood] --stage-models cannot repair a preset whose worker model is missing fr
+  DF-CHIMERA-V2-147 | P2 | pending | 2026-12-08 | [dogfood] `chimera formations` lists presets that cannot load on the shipped con
+  DF-CHIMERA-V2-148 | P2 | pending | 2026-12-08 | [dogfood] the embedded-library failure contract is undocumented — `deliberate()`
+  DF-CHIMERA-V2-149 | P3 | pending | 2026-12-08 | [dogfood] the library per-call controls (`DeliberationOverrides`: max_tokens, ti
+  DF-CHIMERA-V2-150 | P2 | pending | 2026-12-08 | [dogfood] `timeout_total_s` is not a total — it clamps every stage, so a 2-stage
+  DF-CHIMERA-V2-151 | P1 | pending | 2026-12-08 | [P1] chat-surface idempotency ignores the request body: a reused key with a DIFF
+  DF-CHIMERA-V2-152 | P1 | pending | 2026-12-08 | [P1] web UI Live DAG panel silently stops rendering after its first render: stal
+  DF-CHIMERA-V2-153 | P3 | pending | 2026-12-08 | [P3] web UI formation select labels simple "Simple — single worker" but the ship
+  DF-CHIMERA-V2-154 | P3 | pending | 2026-12-08 | [P3] README promises /v1/health healthy means every provider probe SUCCEEDED, bu
+  DF-CHIMERA-V2-155 | P2 | pending | 2026-12-08 | /web/sessions conversation store is restart-ephemeral and undocumented; post-res
+  DF-CHIMERA-V2-156 | P2 | pending | 2026-12-08 | [P2] Every documented custom-DAG request logs a false unknown_formation warning 
+  DF-CHIMERA-V2-157 | P3 | pending | 2026-12-08 | [P3] README/docs custom-DAG example stage model anthropic/claude-sonnet-4.6 is a
+  DF-CHIMERA-V2-157-R2 | P3 | pending | 2026-12-08 | [P3] Recurrence of DF-CHIMERA-V2-157: claude-sonnet-4.6 also cited in docs/CONFI
+  DF-CHIMERA-V2-158 | P2 | pending | 2026-12-08 | [P2] Debate preset: README mermaid + docs/CONFIG.md say 3 workers, the shipped e
+  DF-CHIMERA-V2-159 | P2 | pending | 2026-12-08 | [P2] debate formation gives every worker the same generic prompt on the same mod
+  DF-CHIMERA-V2-160 | P2 | pending | 2026-12-08 | [P2] auto formation demotes to generic single-worker on dispatcher provider fail
+  DF-CHIMERA-V2-161 | P3 | pending | 2026-12-08 | [P3] every CLI invocation prints 7 healthy-state api_key_source_fallback WARNING
+  DF-CHIMERA-V2-53-R2 | P2 | pending | 2026-12-08 | [P2] chimera_format_negotiation reported on plain OpenAI-SDK calls: dispatcher-a
+  INT-PROV-HEALTH-2026-11-25 | P3 | pending | 2026-11-25 | [P3] /v1/health degraded 3/3 sequential probes: cliproxy missing-credentials + h
+  QA-CHIMERA-V2-46 | P2 | pending | 2026-11-16 | [qa] install-leg act CI cell captures no step output, so its three red matrix le
+  QA-CHIMERA-V2-47 | P2 | pending | 2026-11-16 | [qa] three install-leg cell verdicts contradict their own logs: chaos-shutdown s
+  QA-CHIMERA-V2-48 | P3 | pending | 2026-11-16 | [qa] docker-deploy is ungradable on a shared bunker host: the compose stack publ
+  QA-CHIMERA-V2-49 | P3 | pending | 2026-11-16 | [qa] ui-probe grades N/A on a repo that ships GET /web/: the deployed bunker-qa.
+  QA-CHIMERA-V2-50 | P2 | pending | 2026-11-16 | [qa] collect fails with 'cannot reach agent (ssh probe returned no state)' on an
+  QA-CHIMERA-V2-52 | P2 | pending | 2026-11-29 | [QA][harness] chimera-v2-qa battery blocked at preflight: bunker-qa.sh target-bi
+  QA-CHIMERA-V2-53 | P3 | pending | 2026-12-08 | [harness] chaos-corruption grades silent-success on a board-JSONL surface the pr
+  QA-CHIMERA-V2-DOCS-1 | P3 | pending |  | [P3] chimera-v2-docs battery evidence missing — the filed run is permanently unc
+  RELEASE-CLOSURE-TR251-2026-12-08 | P3 | pending | 2026-12-08 | Board-completion gate needs a CI-evidence closing path for release rows with no 
+  RELEASE-PARITY-2026-12-07 | P1 | blocked | 2026-12-08 | [releng] Restore GitHub mirror parity and exact-tip CI for v0.4.0
+  RELEASE-READINESS-2026-12-07 | P1 | pending | 2026-12-08 | [releng] v0.4.0 READY at 72511bc — all mechanical gates met; owner cut authoriza
+  REVIEW-CHIMERA-003 | P3 | blocked | 2026-09-22 | [P3] Dormant ~/chimera v1 duplicate: HEAD 81819db (2026-09-24, identical to chim
+  SKIPPED-INSTALL-CHIMERA-V2-22 | P2 | pending | 2026-12-07 | SKIPPED-install-bunker: lifecycle guard could not scan QA launcher
+
+$ owner search: rows mentioning chimera-usage/SKILL.md or dead/uncommitted path refs
+...[truncated head]...
+ P4 | hits=['SKILL.md'] | P4 — docs/REPO_LAYOUT.md 'Tracked root entries' table omits the tracked reports/ directory
+DOC-38 | pending | P4 | hits=['SKILL.md'] | P4 — docs/CONFIG.md formations reference omits the shipped speed and quick-panel presets (chimera.yaml.example
+CH-TRACE-001-R2 | pending | P4 | hits=['SKILL.md'] | P4 - recurrence of CH-TRACE-001: 4 board markers carry prompt= under prunable /tmp (3 dead links), a class the
+DOC-39 | pending | P4 | hits=['SKILL.md'] | P4 — chimera.yaml.fleet (declared internal-topology config) is served by the public GitHub mirror; only the wh
+DOC-40 | pending | P4 | hits=['chimera-usage', 'SKILL.md'] | P4 — private values in public teaching surfaces: absolute home paths in 3 docs, internal host names/ports in t
+DOC-42 | pending | P4 | hits=['chimera-usage', 'SKILL.md'] | P4 — skills/chimera-usage/SKILL.md:1446 teaches three wire response keys (moderation, service_tier, system_fin
+DOC-43 | pending | P5 | hits=['SKILL.md'] | P5 — docs/README.md index omits the shipped docs/README_RELEASE_REVIEW_2026-10-27.md (only reachable via a bac
+DOC-44 | pending | P4 | hits=['SKILL.md'] | P4 — docs/operations.md fleet formation tables drifted from the tracked references (quick-panel worker 3, pane
+DOC-45 | pending | P4 | hits=['SKILL.md'] | P4 — docs/operations.md:149 says bare /health is the container healthcheck route; the Dockerfile has always pr
+DOC-46 | pending | P4 | hits=['SKILL.md'] | P4 — docs/operations.md:233-234 invents a 'sessions directory for the web UI'; the web session store is in-pro
+DOC-47 | pending | P4 | hits=['SKILL.md'] | P4 — DOC-39/DOC-40 (pending) carry dead evidence pointers into the filing host's stand-in home dir; the repo m
+DOC-49 | pending | P4 | hits=['SKILL.md'] | P4 — operations.md names nonexistent observability.level; the shipped key is observability.log_level
+DOC-29-R2 | pending | P4 | hits=['SKILL.md'] | P4 — recurrence: operations.md still tells operators to credential-front keyless /metrics and omits it from th
+DOC-50 | pending | P4 | hits=['SKILL.md'] | P4 — Docker quickstart copies chimera.yaml but compose never mounts it, so documented customization is inert
+DOC-51 | pending | P4 | hits=['SKILL.md'] | P4 — Dockerfile compose quickstart exports DEEPSEEK_API_KEY but compose forwards only DEEPSEEK_KEY
+DOC-52 | pending | P4 | hits=['SKILL.md'] | P4 — Dockerfile.dev documents docker-compose.dev.yml, which does not exist
+DOC-53 | pending | P4 | hits=['SKILL.md'] | P4 — seven public Python exports have no maintained reference home
+DOC-54 | pending | P4 | hits=['SKILL.md'] | P4 — OpenAI reference omits temperature from its accepted no-op fields
+DOC-55 | pending | P4 | hits=['SKILL.md'] | P4 — INTEGRATION.md contradicts itself on whether GET /web/ requires auth
+DOC-56 | pending | P4 | hits=['SKILL.md'] | P4 — CONTRIBUTING lint command under-scopes CI: ruff check src/ versus ruff check .
+DOC-57 | pending | P4 | hits=['SKILL.md'] | P4 — CONTRIBUTING claims a pre-commit gate but its setup never installs the hook and lists only three of four 
+DOC-58 | pending | P5 | hits=['SKILL.md'] | P5 — CONTRIBUTING requires OPENROUTER_API_KEY for integration tests that deliberately avoid OpenRouter
+DOC-59 | pending | P5 | hits=['SKILL.md'] | P5 — CONTRIBUTING says CI runs on every push/PR, but pushes only trigger on main and version tags
+DOC-60 | pending | P5 | hits=['SKILL.md'] | P5 — .actrc references nonexistent scripts/act-ci.sh and carries an undated 856-test result
+DOC-61 | pending | P4 | hits=['SKILL.md'] | P4 — incident runbook says a missing provider key fails fast at startup; the server starts and reports degrade
+DOC-62 | pending | P4 | hits=['SKILL.md'] | P4 — environment-substitution reference omits the uppercase-only token grammar
+DOC-63 | pending | P4 | hits=['SKILL.md'] | P4 — formations reference omits worker_models ordering and fallback semantics
+DOC-64 | pending | P4 | hits=['SKILL.md'] | P4 — CLI reference says output flags must precede run, but run accepts them
+
+exit=0
+
+$ row-marker-integrity checker at tip board (prior baseline: 72 pre-existing violations)
+...[truncated head]...
+EPS-20261012-CHIMERA: evidence artifact missing: pyproject.toml+uv.lock+pytest+uv-lock-check+pip-check+gitreins-verdict-d957473e
+FAIL DF-CHIMERA-V2-78: marker fields missing: ['spec', 'wave', 'test', 'doc', 'prompt']
+FAIL DF-CHIMERA-V2-80: marker fields missing: ['spec', 'wave', 'test', 'doc', 'prompt', 'memory']
+FAIL DF-CHIMERA-V2-80: evidence artifact missing: .gitreins/history/2026-10-12/6b29e58b/verdict.json+tests/test_api.py+src/chimera/api/server.py
+FAIL DF-CHIMERA-V2-91: marker fields missing: ['prompt']
+FAIL DF-CHIMERA-V2-91: evidence artifact missing: docs/USAGE.md+c3cb1b5
+FAIL DF-CHIMERA-V2-91: test symbol not found: tests/test_mcp.py::test_*
+FAIL DF-CHIMERA-V2-92: evidence artifact missing: tests/test_yaml_example_sanitized.py+4f9b514+74326da
+FAIL RELEASE-READINESS-2026-10-22: marker fields missing: ['spec', 'wave', 'test', 'doc', 'prompt', 'commit', 'memory']
+FAIL INT-CI-014-R2: expected exactly one marker, found 2
+FAIL QA-CHIMERA-V2-43: marker fields missing: ['wave', 'test', 'doc', 'prompt', 'commit', 'memory']
+FAIL QA-CHIMERA-V2-43: spec file missing: ~/.hermes/scripts/bunker-qa.sh
+FAIL DOC-25: expected exactly one marker, found 2
+FAIL DOC-26: expected exactly one marker, found 2
+FAIL DOC-27: spec anchor does not resolve: docs/traceability-doctrine.md#The-marker
+FAIL QA-CHIMERA-V2-44: evidence artifact missing: .gitreins/history/2026-10-26/1e44eee5/verdict.json
+FAIL DF-CHIMERA-V2-100: marker fields missing: ['wave', 'doc', 'prompt', 'memory']
+FAIL DF-CHIMERA-V2-100: spec anchor does not resolve: scripts/probe_mcp_stdio.py#plan_config_provision
+FAIL DF-CHIMERA-V2-100: evidence artifact missing: .gitreins/history/2026-10-26/833810a1/verdict.json
+FAIL QA-CHIMERA-V2-RELENG-1: marker fields missing: ['spec', 'wave', 'test', 'doc', 'prompt', 'commit', 'memory']
+FAIL QA-CHIMERA-V2-RELENG-2: marker fields missing: ['spec', 'wave', 'test', 'doc', 'prompt', 'commit', 'memory']
+FAIL RELEASE-BLOCKER-004: marker fields missing: ['wave', 'doc', 'prompt', 'memory']
+FAIL README-14: spec anchor does not resolve: docs/traceability-doctrine.md#The-marker
+FAIL CH-TRACE-001: marker fields missing: ['spec', 'wave', 'test', 'doc', 'prompt', 'witness', 'verdict', 'memory']
+FAIL README-15: marker fields missing: ['wave', 'test', 'prompt']
+FAIL DOC-39: evidence artifact missing: ~/.hermes/stand-in/docs/chimera-v2/docs-audit-2026-12-08-042859.md
+FAIL DOC-40: evidence artifact missing: ~/.hermes/stand-in/docs/chimera-v2/docs-audit-2026-12-08-042859.md
+RESULT FAIL (72)
+
+exit=1
+
+$ boardctl validate at tip board (prior baseline: OK, 406 warnings, 0 errors)
+...[truncated head]...
+ine 922: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 929: event id "INT-CI-015-close" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 936: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 937: event id "DF-CHIMERA-V2-89" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 938: event id "DF-CHIMERA-V2-90" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 958: event id "evt-1792335863" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 960: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 961: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 962: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 963: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 964: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 965: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 966: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 967: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 968: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 969: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 970: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 971: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 972: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 976: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 984: event id "" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 985: event id "" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 986: event id "" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 1001: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 1002: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 1067: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 1097: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 1228: event id "evt-2026-11-20T09:24:41Z-INT-CI-022-filed" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 1233: event id "evt-2026-11-20T09:38:49Z-INT-CI-021-complete" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 1234: event id "evt-2026-11-20T09:38:49Z-tick-491" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 1236: event id "evt-2026-11-20T10:07:49Z-INT-CI-021-verdict-note-tick-491" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 1290: duplicate event id 3053 (also line 1289) — benign legacy duplicates exist on live boards
+[warn] events.jsonl line 1425: duplicate event id 3187 (also line 1424) — benign legacy duplicates exist on live boards
+RESULT: OK (406 warning(s))
+
+exit=0
+
+END OF BATTERY
