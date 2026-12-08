@@ -33,6 +33,8 @@ Early, dated artifacts kept for history. They are **not** current documentation
 
 ## Dogfood run logs
 
+- [dogfood/2026-12-08-053200-integration.md](dogfood/2026-12-08-053200-integration.md) — web UI walked by a real instrumented browser: the Live DAG panel silently never renders after its first paint (stale mermaid `data-processed`; raw markup shown, Fit/zoom inert, zero console errors), the formation select under-labels `simple`'s two workers, and README's `/v1/health` semantics contradict the shipped in-flight behavior; deliberations, stats and metrics all honest; 93 ms page load, 14.4 s cold / 12.9 s warm chat (2026-12-08)
+
 - [dogfood/2026-12-08-045624-integration.md](dogfood/2026-12-08-045624-integration.md) — OpenAI drop-in walked by the official `openai` SDK: stream/model/token/422/idempotency-replay contracts all held, but `/v1/chat/completions` idempotency is body-blind — a reused key with a different prompt returns the earlier answer (200, `X-Idempotent-Replay: true`) while `/v1/deliberate` 409s; measured 4.4 s warm deliberation, 1.8 ms wrong-answer replay (2026-12-08)
 
 - [dogfood/2026-12-08-042804-integration.md](dogfood/2026-12-08-042804-integration.md) — embedded-library walk: the library works (README snippet verbatim, structured output, concurrent calls) but its failure contract is undocumented, `DeliberationOverrides` is documented nowhere, and `timeout_total_s` clamps per stage (2 s budget -> 4.01 s); fresh bunker install at HEAD with 2439/2439 tests (2026-12-08)

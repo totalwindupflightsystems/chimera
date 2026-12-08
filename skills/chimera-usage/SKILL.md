@@ -1451,3 +1451,37 @@ a strict allow-list client will not.
 `probe_openai_sdk.py` (A-arms), `probe_followup.py` (B-arms), `probe_format_removed.py`,
 `probe_contracts.py`, their JSONL output, and the server logs with the negotiation stamps.
 Row: `DF-CHIMERA-V2-151` (P1, chat-surface body-mismatch).
+
+## Run 52 (2026-12-08) — the web UI: what a browser user actually gets
+
+Drive `/web/` with a real browser on a scratch port (`chimera serve --port 8821` from a
+fresh `git archive HEAD` install). Answers, the transcript, per-stage token/cost stats and
+the session API are honest; keyless servers are detected correctly. But:
+
+- **The Live DAG panel never renders after its first paint (DF-CHIMERA-V2-152, P1).**
+  The panel shows raw Mermaid markup text on every turn (SSE path, POST fallback path,
+  even a fresh page load of a session with turns), while the small per-message DAG in the
+  transcript renders fine. Mechanism: the panel element is reused and its Mermaid
+  `data-processed` attribute survives every `textContent` overwrite, so `mermaid.run`
+  succeeds *by skipping*. Nothing is logged; Fit/zoom/collapse are inert. When hacking on
+  the UI, check `document.getElementById('dag-viz').getAttribute('data-processed')` before
+  blaming the Mermaid string. Fix direction: clear the attribute before each rerun of
+  `#dag-viz` (`index.html:941`, `:1175`), or render the panel into a fresh element per
+  update the way `addMessageBubble` already does.
+- **Formation labels are hardcoded lies about cost (DF-CHIMERA-V2-153, P3).**
+  `simple` is labeled "single worker" (`index.html:570`) but the shipped preset is
+  `workers: 2` (`chimera.yaml.example:36-38`, `/v1/formations` agrees). Trust
+  `GET /v1/formations`, not the label.
+- **Trust `/metrics` over UI claims** — it is keyless, Prometheus 0.0.4, and its
+  `chimera_requests_total` counters reflect real traffic exactly; use it as ground truth
+  when the page shows something odd.
+- **Timings** (scratch server, trivial prompt, glm-5.2 via zai): page doc 93 ms cold /
+  29 ms warm (72.9 KB); `/web` chat 14.40 s cold / 12.94 s warm with trace elapsed
+  12,942 ms — product overhead ≈0-9 ms, provider inference is the whole felt wait.
+
+**Materials.** `.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-05-32-00/` —
+`real-use.md` (instrumented walk), `health.json`/`health-settled.json` (in-flight vs
+settled), `webchat-cold/warm.json`, `session-final.json`, `formations.json`,
+`metrics.txt`, `ui-defect-raw-mermaid.png`. Rows: `DF-CHIMERA-V2-152` (P1),
+`DF-CHIMERA-V2-153` (P3), `DF-CHIMERA-V2-154` (P3, README health semantics vs
+operations.md).
