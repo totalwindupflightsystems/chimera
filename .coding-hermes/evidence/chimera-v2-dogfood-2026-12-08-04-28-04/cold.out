@@ -1,0 +1,49 @@
+# Quantum Computing
+
+## The Core Idea
+
+Classical computers process information using **bits**, which are always either 0 or 1. Quantum computers use **qubits**, which exploit quantum mechanics to behave in fundamentally different ways. They aren't just "faster computers" — they offer a different model of computation that can solve certain problems dramatically faster than any classical machine.
+
+## Key Quantum Principles
+
+**1. Superposition**
+A qubit can exist in a combination of 0 and 1 simultaneously, described by amplitudes (probability-like values that can be negative or complex). A system of *n* qubits represents 2ⁿ amplitudes at once — 300 qubits would require more amplitudes to describe classically than there are atoms in the observable universe.
+
+**2. Entanglement**
+Qubits can become correlated so that measuring one instantly determines properties of the others, even across distance. This correlation has no classical analogue and is a key resource for quantum algorithms.
+
+**3. Interference**
+This is where the actual power comes from. Quantum algorithms manipulate amplitudes so that paths leading to *wrong* answers cancel out (destructive interference) while paths to *correct* answers reinforce (constructive interference). When you finally measure, the right answer dominates.
+
+**4. Measurement**
+Reading a qubit collapses its superposition to a definite 0 or 1, probabilistically. This is why quantum computers *don't* simply "try all answers at once" — you only get one sampled outcome per run.
+
+## How It Works in Practice
+
+- **Quantum gates** (unitary operations) transform qubit amplitudes, analogous to classical logic gates but reversible.
+- An **algorithm** is a sequence of gates engineered to produce useful interference patterns.
+- **Measurement** extracts the result, often repeated many times to gather statistics.
+
+## What Quantum Computers Are Good At
+
+| Problem | Algorithm | Advantage |
+|---|---|---|
+| Factoring large numbers | Shor's algorithm | Exponential speedup (threatens RSA encryption) |
+| Unstructured search | Grover's algorithm | Quadratic speedup |
+| Simulating molecules/materials | Quantum simulation | The original motivation — nature is quantum, so simulating it classically is exponentially hard |
+| Certain optimization & linear-algebra tasks | QAOA, HHL | Promising but more speculative |
+
+Importantly, quantum computers are **not** faster for typical tasks like email, spreadsheets, or gaming. Classical computers remain superior for almost everything.
+
+## Current State and Challenges
+
+We are in the **NISQ era** (Noisy Intermediate-Scale Quantum): machines with roughly 100–1,000 qubits exist from companies like IBM, Google, IonQ, and Quantinuum, using superconducting circuits, trapped ions, and other platforms.
+
+The central obstacles:
+- **Decoherence**: qubits lose their quantum state due to environmental noise within microseconds to seconds.
+- **Error rates**: gates fail at rates far above classical computing.
+- **Error correction**: the solution requires many physical qubits (hundreds to thousands) to encode one reliable "logical qubit." Recent demonstrations of logical qubits mark major progress.
+
+## Bottom Line
+
+Quantum computing replaces the classical bit with the qubit, harnessing superposition, entanglement, and especially interference to solve a specific class of problems — factoring, quantum simulation, some search and optimization problems — exponentially or polynomially faster than classical machines. Building large, error-corrected machines remains the field's central engineering challenge, but steady progress is being made toward that goal.

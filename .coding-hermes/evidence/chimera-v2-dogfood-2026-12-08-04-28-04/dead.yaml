@@ -1,0 +1,33 @@
+# Negative control: every provider unreachable. A real integrator's worst case.
+api_keys: {}
+defaults:
+  dispatcher: fake/m1
+  default_worker: fake/m1
+  default_aggregator: fake/m1
+  lock_dispatcher: false
+  lock_aggregator: true
+auth:
+  enabled: false
+  mode: env
+formations:
+  simple:
+    aggregator: fake/m1
+    workers: 2
+    worker_models: [fake/m1, fake/m1]
+providers:
+  fake:
+    base_url: http://127.0.0.1:9/v1
+models:
+  fake/m1:
+    categories:
+      general_knowledge/reasoning/explanation: 50
+    cost_tier: budget
+    provider: fake
+    enabled: true
+observability:
+  log_level: warning
+  use_stdout: false
+  trace_enabled: true
+server:
+  host: 127.0.0.1
+  port: 8899

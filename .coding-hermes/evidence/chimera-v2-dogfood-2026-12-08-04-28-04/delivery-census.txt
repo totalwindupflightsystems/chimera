@@ -1,0 +1,46 @@
+# Delivery census — tick chimera-v2-dogfood-2026-12-08-04-28-04
+
+Fetch time: 2026-12-08T04:29Z (scratch /home/kara/.hermes/cache/scratch/cv2dog-0428)
+
+## Scheduler family (chimera%)
+`GET /api/v1/projects?limit=1000` echoed `limit=500`, page1 length 500, `total=743`;
+page2 (`offset=500`) echoed `limit=500`, offset 500, length 243 -> 500+243 = 743 = total.
+
+| name | enabled | disabled_at | disabled_by | workdir |
+|---|---|---|---|---|
+| chimera-v2-docs | 1 | - | - | /home/kara/.hermes/stand-in/docs/chimera-v2 |
+| chimera-v2-dogfood | 1 | - | - | /home/kara/.hermes/stand-in/dogfood/chimera-v2 |
+| chimera-v2-foreman | 1 | - | - | /home/kara/chimera-v2 |
+| chimera-v2-ops | 1 | - | - | /home/kara/.hermes/stand-in/pm-lane/chimera-v2 |
+| chimera-v2-perf | 1 | - | - | /home/kara/.hermes/stand-in/perf/chimera-v2 |
+| chimera-v2-pm | 1 | - | - | /home/kara/.hermes/stand-in/pm-lane/chimera-v2 |
+| chimera-v2-qa | 1 | - | - | /home/kara/.hermes/stand-in/pm/chimera-v2 |
+| chimera-v2-readme | 1 | - | - | /home/kara/.hermes/stand-in/readme/chimera-v2 |
+| chimera-v2-releng | 1 | - | - | /home/kara/.hermes/stand-in/releng-lane/chimera-v2 |
+| chimera-v2-review | 1 | - | - | /home/kara/.hermes/stand-in/review/chimera-v2 |
+| chimera-v2-sync | 1 | - | - | /home/kara/.hermes/sync-workdirs/chimera-v2-sync |
+
+11 rows, all enabled, all `disabled_at`/`disabled_by` empty -> not parked.
+
+## Duplicate-delivery check
+`GET /api/v1/ticks?limit=500` (top-level `{count, ticks}`), filter `project_name == chimera-v2-dogfood`:
+
+- rows in the fetched window: 20
+- rows whose id contains `2026-12-08-04-28-04`: exactly 1 — this tick, `status=running`,
+  `spawned_at=2026-12-07T23:28:04-05:00`
+- prior labels today (not duplicates): 03-47-27, 04-01-54, 04-16-50
+- `~/.hermes/logs/agent.log` lines containing the tick label: 1 (this delivery's turn context)
+
+=> fire 1 of this label. A real-use workflow is required (not a stand-down).
+
+## Tree under test
+`git -C /home/kara/chimera-v2 rev-parse HEAD` = `9a580c54c17374908fa904a4f3db4c0305508a9c` = `origin/main` at fetch.
+Working tree dirty (13 entries) from concurrent non-dogfood writers; `git status --porcelain src/` = 0 lines and
+`git diff --stat HEAD -- src` = 0 lines, so the source under test is the committed tree.
+Product-path diff `3e8575d..HEAD -- src pyproject.toml chimera.yaml.example` = 0 files (records/docs only since the
+prior battery's tested SHA).
+
+## Board census (before filing)
+522 rows / 522 distinct ids; 461 complete / 59 pending / 2 blocked.
+After filing DF-CHIMERA-V2-148/149/150: 525 rows / 525 distinct; `boardctl validate` RESULT: OK (405 pre-existing
+legacy warnings, no duplicate task ids); events 3180-3182 = `task_created` for the three new rows.

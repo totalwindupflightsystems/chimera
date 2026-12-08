@@ -1,0 +1,7 @@
+RETURNED-NORMALLY
+answer repr: '[stage aggregator (fake/m1) unavailable: fake/m1 call failed after 3 attempts: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.]'
+answer_degraded: True
+answer_error: 'fake/m1 call failed after 3 attempts: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.'
+trace.degraded_reasons: []
+trace.worker_failures: [{"stage_id": "worker_1", "model": "fake/m1", "error": "fake/m1 call failed after 3 attempts: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error."}, {"stage_id": "worker_2", "model": "fake/m1", "error": "fake/m1 call failed after 3 attempts: litellm.InternalServerEr
+trace.total_cost: 0.0 total_tokens: 0

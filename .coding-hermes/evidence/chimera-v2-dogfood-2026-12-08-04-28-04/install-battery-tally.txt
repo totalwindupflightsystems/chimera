@@ -1,0 +1,32 @@
+Install battery — bunker agent d634c6ed @ bunker-mvp (launched 2026-12-08T04:31:47Z, cell phase finished 2026-12-08T04:52Z)
+Command: BUNKER_QA_PROJECT_IDENTITY=chimera ~/.hermes/scripts/bunker-qa.sh launch /home/kara/chimera-v2
+tested_sha 9a580c54c17374908fa904a4f3db4c0305508a9c (= HEAD); launcher recorded dirty=13 (concurrent writers' pyproject.toml/uv.lock/tests/reports/.gitreins files were synced alongside; src/ was clean)
+
+Tally over 26 ledger rows (each status token counted separately):
+  OK          17
+  PASS         1  (chaos-resource, 3G cap)
+  FAIL         2  (ci-pass; chaos-corruption)
+  UNVERIFIED   2  (ci-act; chaos-disconnect)
+  SKIPPED      2  (docker-deploy, chaos-shutdown — controller is the live Hermes host, safety gate)
+  N/A          1  (ui-probe: "no web UI detected")
+  INFO         1  (chaos-errorpath: "application started but exited cleanly on missing config (rc=0)")
+
+Install-relevant cells, all OK: toolchain-bootstrap x10 (go 1.27.4, venv+pytest, gcc/g++, make, jq, compose, buildx,
+node 22.15.0, HARNESS-COMPOSE, HARNESS_NODE), fresh-install (chimera-deliberation-0.4.0 from synced source),
+lint (ruff rc=0), tests (pytest -x -q rc=0, 2439/2439), docker_build (rc=0, 33.7 MB context), compose_config (rc=0),
+upgrade (pip chimera-deliberation==0.3.0 tag v0.3.0 -> HEAD install clean).
+
+Attribution of the two FAILs (neither is a new product finding):
+- ci-pass FAIL / ci-act UNVERIFIED: `act` failed while copying the actions/setup-python@v5 action into the act
+  container ("Set up Python 3.11" step), i.e. harness/act environment, not a product test step; the native
+  agent-host `pytest -x -q` in the same battery returned rc=0. Harness class owned by QA-CHIMERA-V2-51
+  (act replay environment, complete) and QA-CHIMERA-V2-52 (battery preflight, pending).
+- chaos-corruption FAIL: torn-line and malformed-line controls on ./.coding-hermes/board/events.jsonl were
+  silently accepted by the next start (rc=0). Same class as QA-CHIMERA-V2-53 (pending, board-JSONL surface) —
+  re-confirmed live, no duplicate row filed.
+
+Completion: `~/qa-run.finished` present (empty marker) at 2026-12-08T04:52:31Z, so collection is COMPLETE.
+Teardown: the agent was still alive (ttl 4h) at read time; the harness's own teardown step did not run
+because the agent outlives collection by design -> teardown remains UNVERIFIED (not claimed).
+Wrapper bug reproduced: `bunker-qa.sh: line 2160: with:: command not found` printed twice at launch (harness defect,
+pre-existing, not a product finding).

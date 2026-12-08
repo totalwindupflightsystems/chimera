@@ -1,0 +1,48 @@
+engine_construct=0.00s
+== call1 warmup (plain): wall=13.39s
+   result fields: ['answer', 'trace', 'answer_degraded', 'answer_error', 'answer_degraded_reason', 'worker_outputs']
+   trace fields: ['request_id', 'formation', 'source', 'dispatch', 'workers', 'aggregator', 'stages', 'answer_stage_id', 'total_duration_ms', 'total_cost', 'total_tokens', 'iteration_count', 'dispatch_note', 'dispatch_fallback_reason', 'dispatch_repairs', 'discarded_overrides', 'worker_failures', 'credential_sources', 'degraded_reasons', 'aggregator_model', 'aggregator_fallbacks']
+   trace.request_id = '8e44d972d8504635'
+   trace.formation = 'simple'
+   trace.degraded_reasons = []
+   stage: {'stage_id': 'worker_1', 'kind': 'worker', 'model': 'zai-coding-plan/glm-5.2', 'latency_ms': 10293, 'prompt_tokens': None, 'completion_tokens': None, 'cost_usd': None, 'status': None}
+   stage: {'stage_id': 'worker_2', 'kind': 'worker', 'model': 'zai-coding-plan/glm-5.2', 'latency_ms': 6076, 'prompt_tokens': None, 'completion_tokens': None, 'cost_usd': None, 'status': None}
+   stage: {'stage_id': 'aggregator', 'kind': 'aggregator', 'model': 'zai-coding-plan/glm-5.2', 'latency_ms': 3096, 'prompt_tokens': None, 'completion_tokens': None, 'cost_usd': None, 'status': None}
+   answer[:180]: {"verdict": "buggy", "issues": [{"line": 3, "problem": "pct.endswith('%') raises AttributeError when pct is a number (e.g., 10), since int/float objects have no 'endswith' method. 
+   structured-output: answer parses as JSON
+== call2 (plain): wall=11.58s
+   result fields: ['answer', 'trace', 'answer_degraded', 'answer_error', 'answer_degraded_reason', 'worker_outputs']
+   trace fields: ['request_id', 'formation', 'source', 'dispatch', 'workers', 'aggregator', 'stages', 'answer_stage_id', 'total_duration_ms', 'total_cost', 'total_tokens', 'iteration_count', 'dispatch_note', 'dispatch_fallback_reason', 'dispatch_repairs', 'discarded_overrides', 'worker_failures', 'credential_sources', 'degraded_reasons', 'aggregator_model', 'aggregator_fallbacks']
+   trace.request_id = 'b362b684497043f8'
+   trace.formation = 'simple'
+   trace.degraded_reasons = []
+   stage: {'stage_id': 'worker_1', 'kind': 'worker', 'model': 'zai-coding-plan/glm-5.2', 'latency_ms': 7649, 'prompt_tokens': None, 'completion_tokens': None, 'cost_usd': None, 'status': None}
+   stage: {'stage_id': 'worker_2', 'kind': 'worker', 'model': 'zai-coding-plan/glm-5.2', 'latency_ms': 5956, 'prompt_tokens': None, 'completion_tokens': None, 'cost_usd': None, 'status': None}
+   stage: {'stage_id': 'aggregator', 'kind': 'aggregator', 'model': 'zai-coding-plan/glm-5.2', 'latency_ms': 3927, 'prompt_tokens': None, 'completion_tokens': None, 'cost_usd': None, 'status': None}
+   answer[:180]: {"verdict": "buggy", "issues": [{"line": 3, "problem": "pct.endswith(\"%\") raises AttributeError when pct is a number (e.g., 10 or 10.5), because int/float has no endswith() metho
+   structured-output: answer parses as JSON
+== call3 (output_schema): wall=9.88s
+   result fields: ['answer', 'trace', 'answer_degraded', 'answer_error', 'answer_degraded_reason', 'worker_outputs']
+   trace fields: ['request_id', 'formation', 'source', 'dispatch', 'workers', 'aggregator', 'stages', 'answer_stage_id', 'total_duration_ms', 'total_cost', 'total_tokens', 'iteration_count', 'dispatch_note', 'dispatch_fallback_reason', 'dispatch_repairs', 'discarded_overrides', 'worker_failures', 'credential_sources', 'degraded_reasons', 'aggregator_model', 'aggregator_fallbacks']
+   trace.request_id = '6c4a842bc3344d43'
+   trace.formation = 'simple'
+   trace.degraded_reasons = []
+   stage: {'stage_id': 'worker_1', 'kind': 'worker', 'model': 'zai-coding-plan/glm-5.2', 'latency_ms': 6945, 'prompt_tokens': None, 'completion_tokens': None, 'cost_usd': None, 'status': None}
+   stage: {'stage_id': 'worker_2', 'kind': 'worker', 'model': 'zai-coding-plan/glm-5.2', 'latency_ms': 7485, 'prompt_tokens': None, 'completion_tokens': None, 'cost_usd': None, 'status': None}
+   stage: {'stage_id': 'aggregator', 'kind': 'aggregator', 'model': 'zai-coding-plan/glm-5.2', 'latency_ms': 2391, 'prompt_tokens': None, 'completion_tokens': None, 'cost_usd': None, 'status': None}
+   answer[:180]: {"verdict": "buggy", "issues": [{"line": 3, "problem": "pct.endswith(\"%\") raises AttributeError: 'int'/'float' object has no attribute 'endswith' when pct is a number, but the co
+   structured-output: answer parses as JSON
+== concurrent pair: wall=9.58s answers=['One benefit of unit tests is that they c', '{   "risk": "False sense of security (fa']
+== bounded(1s): TimeoutError raised after 1.00s
+== call4 after cancellation: wall=11.79s
+   result fields: ['answer', 'trace', 'answer_degraded', 'answer_error', 'answer_degraded_reason', 'worker_outputs']
+   trace fields: ['request_id', 'formation', 'source', 'dispatch', 'workers', 'aggregator', 'stages', 'answer_stage_id', 'total_duration_ms', 'total_cost', 'total_tokens', 'iteration_count', 'dispatch_note', 'dispatch_fallback_reason', 'dispatch_repairs', 'discarded_overrides', 'worker_failures', 'credential_sources', 'degraded_reasons', 'aggregator_model', 'aggregator_fallbacks']
+   trace.request_id = '4e970bf2a0c14c41'
+   trace.formation = 'simple'
+   trace.degraded_reasons = []
+   stage: {'stage_id': 'worker_1', 'kind': 'worker', 'model': 'zai-coding-plan/glm-5.2', 'latency_ms': 6499, 'prompt_tokens': None, 'completion_tokens': None, 'cost_usd': None, 'status': None}
+   stage: {'stage_id': 'worker_2', 'kind': 'worker', 'model': 'zai-coding-plan/glm-5.2', 'latency_ms': 7133, 'prompt_tokens': None, 'completion_tokens': None, 'cost_usd': None, 'status': None}
+   stage: {'stage_id': 'aggregator', 'kind': 'aggregator', 'model': 'zai-coding-plan/glm-5.2', 'latency_ms': 4649, 'prompt_tokens': None, 'completion_tokens': None, 'cost_usd': None, 'status': None}
+   answer[:180]: {"verdict": "buggy", "issues": [{"line": 3, "problem": "pct.endswith(\"%\") raises AttributeError when pct is an int/float (e.g., apply_discount(100, 10)), even though the comment 
+   structured-output: answer parses as JSON
+SUMMARY {"walls": [13.39, 11.58, 9.88, 11.79]}

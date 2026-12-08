@@ -1,0 +1,3 @@
+{"label": "baseline", "outcome": "returned", "wall_s": 77.22, "tokens_output_per_stage": [616, 2710, 6738], "total_tokens": 11275, "answer_degraded": false, "answer_chars": 2163}
+{"label": "max_tokens=40", "outcome": "returned", "wall_s": 3.41, "tokens_output_per_stage": [40, 40, 40], "total_tokens": 471, "answer_degraded": false, "answer_chars": 2}
+{"label": "timeout_total_s=2", "outcome": "returned", "wall_s": 4.01, "tokens_output_per_stage": [0, 0, 0], "total_tokens": 0, "answer_degraded": true, "answer_chars": 76}
