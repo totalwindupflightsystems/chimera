@@ -1,0 +1,13 @@
+Tick: chimera-v2-qa-2026-12-08-12-35-27
+Controller HEAD at preflight: 0ba85848774dee46e4b2c67c45b1f622aaf185be
+Driver SHA256: 20a6a890acc098ea2f9c486b7acf490e6900733d294feb7500e138522a8e3963
+Command: CODING_HERMES_PROJECT=chimera-v2-qa CODING_HERMES_QA_TARGET=chimera-v2 CODING_HERMES_TICK=chimera-v2-qa-2026-12-08-12-35-27 bash ~/.hermes/scripts/bunker-qa.sh __target-bind /home/kara/chimera-v2
+Resolve: /home/kara/chimera-v2
+Target binding:
+  target=chimera-v2
+  runner=chimera-v2-qa
+  repo-identity=chimera (source=origin-remote)
+  evidence-project=chimera
+  verdict=target-invalid
+  MISMATCH: scheduler target 'chimera-v2' != resolved repository identity 'chimera' (source=origin-remote, repo=/home/kara/chimera-v2)
+Outcome: no launch; no agent; no product cells. Existing owner QA-CHIMERA-V2-52 remains pending. Alternate host bunker-las-02 was empty but cannot repair target identity; no spawn attempted.
