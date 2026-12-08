@@ -1,0 +1,9 @@
+Usage: chimera config [OPTIONS] COMMAND [ARGS]...
+
+  Configuration helpers.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  init  Bootstrap chimera.yaml from the shipped chimera.yaml.example.

@@ -1414,3 +1414,49 @@ Install leg: the gateway lifecycle guard refused `bunker-qa.sh launch` pre-execu
 agent launched; census shows 8 of 18 bunker servers ONLINE including bunker-mvp. The cell
 class is owned by `SKIPPED-INSTALL-CHIMERA-V2-22`; this fire appended audit event 3137
 instead of a sibling skip row.
+
+## Run 49 (2026-12-08) — the repair path a preset failure does not have
+
+**How the preset layer is built, and why the error arrives before any override.** A
+preset (`formations.<name>` in `chimera.yaml`) is turned into a DAG by
+`_build_preset_dag`, which resolves `worker_models` / `aggregator` through
+`config.resolve_model_alias` and then calls `_validate_dag`
+(`src/chimera/dispatcher.py:362`). `_validate_dag` refuses any stage whose model is not a
+key of `models:` — `raise ValueError(f"Stage {stage.id!r} uses unknown model ...")` at
+`src/chimera/dispatcher.py:451`. Per-request `stage_models` overrides are a different,
+later mechanism: they are applied to the finished run by `_apply_stage_models`
+(`src/chimera/engine.py:440`) at `src/chimera/engine.py:1559`. So a preset whose
+`worker_models` names a model absent from the catalog dies at build time, before the
+override exists. Measured this tick on the shipped template: `chimera -f speed
+--stage-models '{"worker_1":…,"worker_2":…,"aggregator":…}'` (every stage overridden with a
+catalog model) exits 2 in 0.40 s with the same unknown-model error — the advertised
+per-stage override is inert against that failure (`DF-CHIMERA-V2-146`).
+
+**The right way to read a refusal like this.** The error names the stage and the model but
+not the remedy. The same function, four lines lower (`dispatcher.py:453-458`), has a
+remedy-bearing sibling for the disabled-model case ("Set enabled: true in chimera.yaml to
+re-enable it."). Treat the unknown-model refusal as "edit `chimera.yaml`" until the row
+lands, and know that `--stage-models` is for choosing models on a *loadable* preset, not
+for repairing an unloadable one. The repair that works: replace the missing model id in
+`formations.<preset>.worker_models`, then run with `-c <file>`; measured rc=0 in 14.36 s
+with two workers + aggregator, `answer_degraded=false`.
+
+**The listing has the information and does not use it.** `chimera formations` builds the
+same config object that later rejects the preset, yet prints `speed` and `quick-panel` as
+ordinary rows; `chimera models` in the same session already prints a "Blocked models"
+section, so the asymmetry is visible in one terminal (`DF-CHIMERA-V2-147`). There is no
+`chimera config validate` — `chimera config --help` lists only `init` — so a hand-edited
+config can only be tested by spending a deliberation.
+
+**Quota remaps are loud, and that is the model to copy.** When `deepseek/deepseek-v4-flash`
+was quota-blocked, every stage that named it emitted `engine_quota_blocked_remap` with
+`{stage, original, remapped, provider, reason}` on stderr, and `trace.aggregator_model`
+named the model that actually served the merge. A user reading stderr cannot mistake a
+remapped run for the configured one. Do not silence these.
+
+**Install observation (carried, collected not relaunched).** Agent `00ab663e` @ bunker-mvp
+(tested_sha 3e8575d) progressed 15 -> 20 ledger rows during this fire: `fresh-install` OK,
+`tests` OK (2437/2437), `lint` OK, `docker_build` OK, `compose_config` OK, then the chaos
+cells (`tmpdir-preflight before chaos`), with no `~/qa-run.finished` marker at last read.
+Battery completion and teardown are unverified; the three concurrent `pytest` processes on
+that agent during the read are the battery's own cells, not stray residue.

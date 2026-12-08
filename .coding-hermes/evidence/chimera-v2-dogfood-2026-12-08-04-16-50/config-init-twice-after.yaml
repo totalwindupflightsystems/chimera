@@ -1,0 +1,123 @@
+# chimera.yaml.example — minimal, public-safe starter config.
+#
+# Chimera boots from this file as-is: export at least DEEPSEEK_API_KEY and the
+# `simple` formation works. It deliberately carries a tiny catalog and two
+# standard providers. For the full operator reference — 40+ models with
+# complete category maps, custom DAG formations, lane aliases, local-gateway
+# and CLI-proxy providers, tuning knobs — see chimera.yaml.fleet in the repo
+# root (kept in the checkout only; it is NOT shipped in the wheel).
+#
+# Every credential below is a ${ENV_VAR} reference, resolved at load time from
+# the environment or a .env file next to your config. Never inline a real key.
+api_keys:
+  deepseek: ${DEEPSEEK_API_KEY}
+  openrouter: ${OPENROUTER_API_KEY}
+  zai: ${ZAI_API_KEY}
+defaults:
+  dispatcher: deepseek/deepseek-v4-flash
+  default_worker: deepseek/deepseek-v4-pro
+  default_aggregator: deepseek/deepseek-v4-flash
+  lock_dispatcher: false
+  lock_aggregator: true
+  # Merge fallback chain (in order) when the aggregator call fails, so paid
+  # worker output is never discarded. `default` = default_aggregator.
+  aggregator_fallbacks: ["deepseek/deepseek-v4-pro", "default"]
+# REST API auth. Left OFF in the public starter so a fresh checkout answers on
+# localhost with no setup; set `enabled: true` once the service is reachable from
+# anywhere but loopback. Health, /v1/models and /v1/formations stay keyless even
+# when it is on. The key comes from CHIMERA_API_KEY (env or .env file).
+auth:
+  enabled: false
+  mode: env
+formations:
+  # CLI default (`chimera -f auto`): the dispatcher designs the DAG itself.
+  auto:
+    mode: auto
+  simple:
+    aggregator: default
+    workers: 2
+  speed:
+    aggregator: deepseek/deepseek-v4-flash
+    workers: 2
+    worker_models:
+      - deepseek/deepseek-v4-flash
+      - openrouter/qwen/qwen3-coder
+  debate:
+    aggregators:
+      - default
+      - default
+    merge: best_of_n
+    workers: 2
+  # Fast agent lane: 3 flash-tier workers + one small aggregator. The budget cap
+  # is the model tier — no pro/premium/quota-limited lanes in this preset. The
+  # operator lane aliases for it (9router prefix-stripped `quick`) live in
+  # chimera.yaml.fleet.
+  quick-panel:
+    aggregator: deepseek/deepseek-v4-flash
+    workers: 3
+    worker_models:
+      - deepseek/deepseek-v4-flash
+      - openrouter/qwen/qwen3-coder
+      - zai-coding-plan/glm-5.2
+  # Post-hoc auditor stage. The web-SSE integration battery posts
+  # simple/debate/audit; CI runs against THIS file, so it must exist here.
+  audit:
+    audit: default
+    aggregator: default
+    workers: 2
+# Public provider endpoints. Any OpenAI-compatible endpoint — local or remote —
+# is another entry here plus matching catalog entries. Examples: chimera.yaml.fleet
+# and docs/CONFIG.md ("Custom OpenAI-compatible endpoints").
+providers:
+  deepseek:
+    base_url: https://api.deepseek.com/v1
+  openrouter:
+    base_url: https://openrouter.ai/api/v1
+  zai:
+    base_url: https://api.z.ai/api/coding/paas/v4
+# Catalog the dispatcher and selector score against. Entries are required for
+# every model referenced by defaults/formations (unknown ids are rejected at
+# load). A real catalog gives each model a full category map — these are
+# abridged; see chimera.yaml.fleet for fleet-scale entries.
+models:
+  deepseek/deepseek-v4-flash:
+    categories:
+      technology_code/code_generation/python: 88
+      technology_code/code_generation/javascript: 85
+      complex_reasoning_agency/multi_step_planning/task_decomposition: 68
+      general_knowledge/reasoning/explanation: 75
+      creative_conversational/creative_writing/storytelling: 60
+    cost_tier: budget
+    provider: deepseek
+    enabled: true
+  deepseek/deepseek-v4-pro:
+    categories:
+      technology_code/code_generation/python: 92
+      technology_code/code_generation/javascript: 90
+      complex_reasoning_agency/multi_step_planning/task_decomposition: 75
+      general_knowledge/reasoning/explanation: 80
+      creative_conversational/creative_writing/storytelling: 65
+    cost_tier: standard
+    provider: deepseek
+    enabled: true
+  zai-coding-plan/glm-5.2:
+    categories:
+      technology_code/code_generation/python: 94
+      complex_reasoning_agency/multi_step_planning/task_decomposition: 90
+      general_knowledge/reasoning/explanation: 90
+      creative_conversational/creative_writing/storytelling: 88
+    cost_tier: premium
+    provider: zai
+    enabled: true
+server:
+  host: 0.0.0.0
+  port: 8765
+
+observability:
+  log_level: warning
+  use_stdout: false
+  trace_enabled: true
+
+# MY EDIT
+server:
+  port: 9999

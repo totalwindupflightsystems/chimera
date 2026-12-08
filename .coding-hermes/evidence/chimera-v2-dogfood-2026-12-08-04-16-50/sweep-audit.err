@@ -1,0 +1,29 @@
+/home/kara/chimera-v2/src/chimera/blocked_models.py:640: UserWarning: blocked-models state outside any repo checkout: falling back to the machine-scoped ~/.chimera/blocked-models.json. Runs from a repo checkout keep per-install state instead (set CHIMERA_BLOCKED_MODELS_PATH to pin a location).
+  shared_registry = ModelBlockRegistry()
+{"provider": "deepseek", "env_var": "DEEPSEEK_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T04:20:27.989408Z"}
+{"provider": "openrouter", "env_var": "OPENROUTER_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T04:20:27.989488Z"}
+{"provider": "zai", "env_var": "ZAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T04:20:27.989515Z"}
+{"source": "task-router", "path": "/home/kara/task-router/data/tables/models.jsonl", "providers": 21, "event": "registry_source_selected", "level": "info", "timestamp": "2026-12-08T04:20:28.022795Z"}
+{"age_s": 1691, "providers": 329, "stale": false, "event": "provider_cache_hit", "level": "info", "timestamp": "2026-12-08T04:20:28.088181Z"}
+{"providers": 6, "models": 9491, "unattributed": 5675, "event": "provider_discovery_done", "level": "info", "timestamp": "2026-12-08T04:20:28.110164Z"}
+{"stage": "worker_1", "kind": "worker", "original": "deepseek/deepseek-v4-pro", "remapped": "zai-coding-plan/glm-5.2", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "request_id": "bc8743d95273457b", "formation": "audit", "level": "warning", "timestamp": "2026-12-08T04:20:28.119024Z"}
+{"stage": "worker_2", "kind": "worker", "original": "deepseek/deepseek-v4-pro", "remapped": "zai-coding-plan/glm-5.2", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "request_id": "bc8743d95273457b", "formation": "audit", "level": "warning", "timestamp": "2026-12-08T04:20:28.119102Z"}
+{"stage": "aggregator", "kind": "aggregator", "original": "deepseek/deepseek-v4-flash", "remapped": "zai-coding-plan/glm-5.2", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "request_id": "bc8743d95273457b", "formation": "audit", "level": "warning", "timestamp": "2026-12-08T04:20:28.119130Z"}
+{"stage": "audit", "kind": "audit", "original": "deepseek/deepseek-v4-flash", "remapped": "zai-coding-plan/glm-5.2", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "request_id": "bc8743d95273457b", "formation": "audit", "level": "warning", "timestamp": "2026-12-08T04:20:28.119150Z"}
+[92m23:20:29 - LiteLLM:INFO[0m: utils.py:4007 - 
+LiteLLM completion() model= glm-5.2; provider = openai
+
+LiteLLM completion() model= glm-5.2; provider = openai
+[92m23:20:29 - LiteLLM:INFO[0m: utils.py:4007 - 
+LiteLLM completion() model= glm-5.2; provider = openai
+
+LiteLLM completion() model= glm-5.2; provider = openai
+[92m23:20:31 - LiteLLM:INFO[0m: utils.py:4007 - 
+LiteLLM completion() model= glm-5.2; provider = openai
+
+LiteLLM completion() model= glm-5.2; provider = openai
+[92m23:20:33 - LiteLLM:INFO[0m: utils.py:4007 - 
+LiteLLM completion() model= glm-5.2; provider = openai
+
+LiteLLM completion() model= glm-5.2; provider = openai
+WALL=7.99 rc=0

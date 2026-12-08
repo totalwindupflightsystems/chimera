@@ -1,0 +1,12 @@
+formations.rc=0
+2
+                                                                            Formations                                                                            
+┏━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ name        ┃ definition                                                                                                                                       ┃
+┡━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ auto        │ mode=auto                                                                                                                                        │
+│ simple      │ workers=2; aggregator=default                                                                                                                    │
+quick-panel.rc=2
+error: Stage 'worker_2' uses unknown model 'openrouter/qwen/qwen3-coder'
+full-override.rc=2
+error: Stage 'worker_2' uses unknown model 'openrouter/qwen/qwen3-coder'

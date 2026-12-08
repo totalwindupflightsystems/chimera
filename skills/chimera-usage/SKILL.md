@@ -1345,3 +1345,48 @@ Evidence: `.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/` (col
 traces + stderr journals, quiet byte transcript, dispatch-override refusal, bunker census,
 server curls). Install leg: SKIPPED — gateway lifecycle guard scan-budget refusal again
 (owned by `SKIPPED-INSTALL-CHIMERA-V2-22`; bunker-mvp ONLINE, census committed).
+
+## Update 2026-12-08 (run 49) — presets that cannot load, and the repair that actually works
+
+**Read this before choosing a preset.** On the shipped template (`chimera config init` in
+an empty dir) two of the six presets the product advertises refuse to load:
+
+| preset | works? | note |
+|---|---|---|
+| `auto` | rc=0 | dispatch may degrade to one worker when the dispatcher lane is dead (DF-138/139) |
+| `simple` | rc=0, ~5.8 s | 2 workers + aggregator, the safe default for a quick answer |
+| `debate` | rc=0, ~9.0 s | |
+| `audit` | rc=0, ~8.0 s | |
+| `speed` | **rc=2** | `error: Stage 'worker_2' uses unknown model 'openrouter/qwen/qwen3-coder'` |
+| `quick-panel` | **rc=2** | same error |
+
+**`--stage-models` will NOT fix that.** The flag is documented as per-stage model
+overrides and it does work on a loadable preset, but the refusal happens while the preset
+DAG is validated (`src/chimera/dispatcher.py:362` / `:451`), before overrides are applied
+(`src/chimera/engine.py:1559`). Overriding every stage still exits 2 in ~0.4 s. Repair by
+editing the config: put a catalog model into `formations.speed.worker_models` (and
+`quick-panel`'s), then run with `-c <file>`. Verified working recipe:
+
+```bash
+sed 's#openrouter/qwen/qwen3-coder#zai-coding-plan/glm-5.2#g' chimera.yaml > chimera-fixed.yaml
+chimera -c ./chimera-fixed.yaml --json -f speed "Compare SQLite and PostgreSQL for a small web app"
+# rc=0, wall 14.36 s, trace 13406 ms, USD 0.006055, answer_degraded=false
+```
+
+**Reading `--json` as an integrator.** Worker text lives at `trace.stages[].response`
+(`stages[].output` does not exist); top-level `worker_outputs` is `{}` on success (it is
+the failure-path carrier from `docs/CONFIG.md:234`); top-level `request_id` is `null` —
+use `trace.request_id`. `trace.aggregator_model` names the model that actually served the
+merge, which can differ from the preset's configured aggregator.
+
+**Quota remaps are announced on stderr** as `engine_quota_blocked_remap` with
+`{stage, original, remapped, provider, reason}` — a run can silently jump from deepseek to
+zai, so grep stderr when you care which model answered.
+
+**Trust check:** `chimera config init` never overwrites an existing file (it refuses
+without `--force`, hash unchanged) — safe to re-run.
+
+Rows: `DF-CHIMERA-V2-146` (override cannot repair an unresolvable preset; error names no
+remedy), `DF-CHIMERA-V2-147` (formations listing carries no validity signal; no
+`chimera config validate`). Evidence:
+`.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/`.
