@@ -1,0 +1,4 @@
+{"arm": "D1-max-alias", "finish_reason": "stop", "usage": {"completion_tokens": 101, "prompt_tokens": 905, "total_tokens": 1006, "completion_tokens_details": null, "prompt_tokens_details": null}, "degraded_reasons": [], "content_len": 34}
+{"arm": "D2-empty-model", "status": 422, "body": "{\"detail\":[{\"type\":\"string_too_short\",\"loc\":[\"body\",\"model\"],\"msg\":\"String should have at least 1 character\",\"input\":\"\",\"ctx\":{\"min_length\":1}}]}"}
+{"arm": "D3-no-messages", "status": 422, "body": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"body\",\"messages\"],\"msg\":\"Field required\",\"input\":{}}]}"}
+{"arm": "D4-queue-header", "status": 200, "queue_pos": "1", "replay": null}

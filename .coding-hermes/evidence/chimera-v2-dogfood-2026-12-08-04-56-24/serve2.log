@@ -1,0 +1,107 @@
+{"provider": "deepseek", "env_var": "DEEPSEEK_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T05:03:10.056115Z"}
+{"provider": "openrouter", "env_var": "OPENROUTER_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T05:03:10.056194Z"}
+{"provider": "zai", "env_var": "ZAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T05:03:10.056217Z"}
+{"source": "task-router", "path": "/home/kara/task-router/data/tables/models.jsonl", "providers": 21, "event": "registry_source_selected", "level": "info", "timestamp": "2026-12-08T05:03:10.093545Z"}
+{"age_s": 201, "providers": 329, "stale": false, "event": "provider_cache_hit", "level": "info", "timestamp": "2026-12-08T05:03:10.188852Z"}
+{"providers": 6, "models": 9495, "unattributed": 5677, "event": "provider_discovery_done", "level": "info", "timestamp": "2026-12-08T05:03:10.282734Z"}
+INFO:     Started server process [2457393]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8801 (Press CTRL+C to quit)
+[92m00:03:12 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= gpt-3.5-turbo; provider = openai
+
+LiteLLM completion() model= gpt-3.5-turbo; provider = openai
+INFO:     127.0.0.1:56684 - "GET /v1/health/live HTTP/1.1" 200 OK
+{"stage": "worker_1", "kind": "worker", "original": "deepseek/deepseek-v4-pro", "remapped": "zai-coding-plan/glm-5.2", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "formation": "simple", "request_id": "6fd75e40e5f24e92", "level": "warning", "timestamp": "2026-12-08T05:03:35.816067Z"}
+{"stage": "worker_2", "kind": "worker", "original": "deepseek/deepseek-v4-pro", "remapped": "zai-coding-plan/glm-5.2", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "formation": "simple", "request_id": "6fd75e40e5f24e92", "level": "warning", "timestamp": "2026-12-08T05:03:35.816152Z"}
+{"stage": "aggregator", "kind": "aggregator", "original": "deepseek/deepseek-v4-flash", "remapped": "zai-coding-plan/glm-5.2", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "formation": "simple", "request_id": "6fd75e40e5f24e92", "level": "warning", "timestamp": "2026-12-08T05:03:35.816179Z"}
+{"source": "preset", "stages": ["worker_1", "worker_2", "aggregator"], "event": "engine_dispatched", "formation": "simple", "request_id": "6fd75e40e5f24e92", "level": "info", "timestamp": "2026-12-08T05:03:35.816242Z"}
+{"stages": ["worker_1", "worker_2"], "wave_size": 2, "event": "engine_wave_parallel", "formation": "simple", "request_id": "6fd75e40e5f24e92", "level": "info", "timestamp": "2026-12-08T05:03:35.816273Z"}
+[92m00:03:35 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= glm-5.2; provider = openai
+
+LiteLLM completion() model= glm-5.2; provider = openai
+[92m00:03:35 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= glm-5.2; provider = openai
+
+LiteLLM completion() model= glm-5.2; provider = openai
+{"stage": "worker_1", "kind": "worker", "model": "zai-coding-plan/glm-5.2", "latency_ms": 1853, "tokens": 72, "started_at": 1483946.863757634, "ended_at": 1483948.716772437, "event": "engine_stage_done", "formation": "simple", "request_id": "6fd75e40e5f24e92", "level": "info", "timestamp": "2026-12-08T05:03:37.669448Z"}
+{"stage": "worker_2", "kind": "worker", "model": "zai-coding-plan/glm-5.2", "latency_ms": 1851, "tokens": 72, "started_at": 1483946.864066336, "ended_at": 1483948.715676758, "event": "engine_stage_done", "formation": "simple", "request_id": "6fd75e40e5f24e92", "level": "info", "timestamp": "2026-12-08T05:03:37.669510Z"}
+{"stage": "aggregator", "kind": "aggregator", "model": "zai-coding-plan/glm-5.2", "n_inputs": 2, "structured": false, "max_prompt_tokens": null, "ranked": false, "event": "aggregator_execute", "formation": "simple", "request_id": "6fd75e40e5f24e92", "level": "info", "timestamp": "2026-12-08T05:03:37.669806Z"}
+[92m00:03:37 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= glm-5.2; provider = openai
+
+LiteLLM completion() model= glm-5.2; provider = openai
+{"stage": "aggregator", "kind": "aggregator", "model": "zai-coding-plan/glm-5.2", "latency_ms": 1523, "tokens": 285, "started_at": 1483948.717212052, "ended_at": 1483950.240313228, "event": "engine_stage_done", "formation": "simple", "request_id": "6fd75e40e5f24e92", "level": "info", "timestamp": "2026-12-08T05:03:39.193005Z"}
+INFO:     127.0.0.1:56696 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56696 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+{"stage": "worker_1", "kind": "worker", "original": "deepseek/deepseek-v4-pro", "remapped": "zai-coding-plan/glm-5.2", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "formation": "simple", "request_id": "205a17bdc828408c", "level": "warning", "timestamp": "2026-12-08T05:03:39.203261Z"}
+{"stage": "worker_2", "kind": "worker", "original": "deepseek/deepseek-v4-pro", "remapped": "zai-coding-plan/glm-5.2", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "formation": "simple", "request_id": "205a17bdc828408c", "level": "warning", "timestamp": "2026-12-08T05:03:39.203327Z"}
+{"stage": "aggregator", "kind": "aggregator", "original": "deepseek/deepseek-v4-flash", "remapped": "zai-coding-plan/glm-5.2", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "formation": "simple", "request_id": "205a17bdc828408c", "level": "warning", "timestamp": "2026-12-08T05:03:39.203359Z"}
+{"source": "preset", "stages": ["worker_1", "worker_2", "aggregator"], "event": "engine_dispatched", "formation": "simple", "request_id": "205a17bdc828408c", "level": "info", "timestamp": "2026-12-08T05:03:39.203413Z"}
+{"stages": ["worker_1", "worker_2"], "wave_size": 2, "event": "engine_wave_parallel", "formation": "simple", "request_id": "205a17bdc828408c", "level": "info", "timestamp": "2026-12-08T05:03:39.203450Z"}
+[92m00:03:39 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= glm-5.2; provider = openai
+
+LiteLLM completion() model= glm-5.2; provider = openai
+[92m00:03:39 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= glm-5.2; provider = openai
+
+LiteLLM completion() model= glm-5.2; provider = openai
+{"stage": "worker_1", "kind": "worker", "model": "zai-coding-plan/glm-5.2", "latency_ms": 1327, "tokens": 69, "started_at": 1483950.250936234, "ended_at": 1483951.578561624, "event": "engine_stage_done", "formation": "simple", "request_id": "205a17bdc828408c", "level": "info", "timestamp": "2026-12-08T05:03:40.531249Z"}
+{"stage": "worker_2", "kind": "worker", "model": "zai-coding-plan/glm-5.2", "latency_ms": 1222, "tokens": 72, "started_at": 1483950.251262849, "ended_at": 1483951.473565196, "event": "engine_stage_done", "formation": "simple", "request_id": "205a17bdc828408c", "level": "info", "timestamp": "2026-12-08T05:03:40.531309Z"}
+{"stage": "aggregator", "kind": "aggregator", "model": "zai-coding-plan/glm-5.2", "n_inputs": 2, "structured": false, "max_prompt_tokens": null, "ranked": false, "event": "aggregator_execute", "formation": "simple", "request_id": "205a17bdc828408c", "level": "info", "timestamp": "2026-12-08T05:03:40.531414Z"}
+[92m00:03:40 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= glm-5.2; provider = openai
+
+LiteLLM completion() model= glm-5.2; provider = openai
+{"stage": "aggregator", "kind": "aggregator", "model": "zai-coding-plan/glm-5.2", "latency_ms": 1390, "tokens": 278, "started_at": 1483951.578815013, "ended_at": 1483952.969603926, "event": "engine_stage_done", "formation": "simple", "request_id": "205a17bdc828408c", "level": "info", "timestamp": "2026-12-08T05:03:41.922292Z"}
+INFO:     127.0.0.1:56702 - "POST /v1/deliberate HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39430 - "POST /v1/deliberate HTTP/1.1" 409 Conflict
+{"stage": "worker_1", "kind": "worker", "original": "deepseek/deepseek-v4-pro", "remapped": "zai-coding-plan/glm-5.2", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "formation": "simple", "request_id": "db112cfdebef4e0b", "level": "warning", "timestamp": "2026-12-08T05:03:41.932884Z"}
+{"stage": "worker_2", "kind": "worker", "original": "deepseek/deepseek-v4-pro", "remapped": "zai-coding-plan/glm-5.2", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "formation": "simple", "request_id": "db112cfdebef4e0b", "level": "warning", "timestamp": "2026-12-08T05:03:41.932963Z"}
+{"stage": "aggregator", "kind": "aggregator", "original": "deepseek/deepseek-v4-flash", "remapped": "zai-coding-plan/glm-5.2", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "formation": "simple", "request_id": "db112cfdebef4e0b", "level": "warning", "timestamp": "2026-12-08T05:03:41.933004Z"}
+{"source": "preset", "stages": ["worker_1", "worker_2", "aggregator"], "event": "engine_dispatched", "formation": "simple", "request_id": "db112cfdebef4e0b", "level": "info", "timestamp": "2026-12-08T05:03:41.933063Z"}
+{"stages": ["worker_1", "worker_2"], "wave_size": 2, "event": "engine_wave_parallel", "formation": "simple", "request_id": "db112cfdebef4e0b", "level": "info", "timestamp": "2026-12-08T05:03:41.933105Z"}
+[92m00:03:41 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= glm-5.2; provider = openai
+
+LiteLLM completion() model= glm-5.2; provider = openai
+[92m00:03:41 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= glm-5.2; provider = openai
+
+LiteLLM completion() model= glm-5.2; provider = openai
+{"stage": "worker_1", "kind": "worker", "model": "zai-coding-plan/glm-5.2", "latency_ms": 10904, "tokens": 749, "started_at": 1483952.980602499, "ended_at": 1483963.885324161, "event": "engine_stage_done", "formation": "simple", "request_id": "db112cfdebef4e0b", "level": "info", "timestamp": "2026-12-08T05:03:54.196228Z"}
+{"stage": "worker_2", "kind": "worker", "model": "zai-coding-plan/glm-5.2", "latency_ms": 12262, "tokens": 891, "started_at": 1483952.980959891, "ended_at": 1483965.243554729, "event": "engine_stage_done", "formation": "simple", "request_id": "db112cfdebef4e0b", "level": "info", "timestamp": "2026-12-08T05:03:54.196280Z"}
+{"stage": "aggregator", "kind": "aggregator", "model": "zai-coding-plan/glm-5.2", "n_inputs": 2, "structured": true, "max_prompt_tokens": null, "ranked": false, "event": "aggregator_execute", "formation": "simple", "request_id": "db112cfdebef4e0b", "level": "info", "timestamp": "2026-12-08T05:03:54.196378Z"}
+[92m00:03:54 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= glm-5.2; provider = openai
+
+LiteLLM completion() model= glm-5.2; provider = openai
+{"stage": "aggregator", "kind": "aggregator", "model": "zai-coding-plan/glm-5.2", "latency_ms": 7322, "tokens": 1382, "started_at": 1483965.243784184, "ended_at": 1483972.566392842, "event": "engine_stage_done", "formation": "simple", "request_id": "db112cfdebef4e0b", "level": "info", "timestamp": "2026-12-08T05:04:01.519131Z"}
+INFO:     127.0.0.1:56696 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+{"stage": "aggregator", "kind": "aggregator", "original": "deepseek/deepseek-v4-flash", "remapped": "zai-coding-plan/glm-5.2", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "formation": "simple", "request_id": "9d718fe5f5ad4f2f", "level": "warning", "timestamp": "2026-12-08T05:04:01.522636Z"}
+{"source": "preset", "stages": ["worker_1", "worker_2", "aggregator"], "event": "engine_dispatched", "formation": "simple", "request_id": "9d718fe5f5ad4f2f", "level": "info", "timestamp": "2026-12-08T05:04:01.522746Z"}
+{"stages": ["worker_1", "worker_2"], "wave_size": 2, "event": "engine_wave_parallel", "formation": "simple", "request_id": "9d718fe5f5ad4f2f", "level": "info", "timestamp": "2026-12-08T05:04:01.522793Z"}
+[92m00:04:01 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= glm-5.2; provider = openai
+
+LiteLLM completion() model= glm-5.2; provider = openai
+[92m00:04:01 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= glm-5.2; provider = openai
+
+LiteLLM completion() model= glm-5.2; provider = openai
+{"stage": "worker_1", "kind": "worker", "model": "zai-coding-plan/glm-5.2", "latency_ms": 8255, "tokens": 675, "started_at": 1483972.570302073, "ended_at": 1483980.825394007, "event": "engine_stage_done", "formation": "simple", "request_id": "9d718fe5f5ad4f2f", "level": "info", "timestamp": "2026-12-08T05:04:12.020196Z"}
+{"stage": "worker_2", "kind": "worker", "model": "zai-coding-plan/glm-5.2", "latency_ms": 10496, "tokens": 677, "started_at": 1483972.570708295, "ended_at": 1483983.067492322, "event": "engine_stage_done", "formation": "simple", "request_id": "9d718fe5f5ad4f2f", "level": "info", "timestamp": "2026-12-08T05:04:12.020274Z"}
+{"stage": "aggregator", "kind": "aggregator", "model": "zai-coding-plan/glm-5.2", "n_inputs": 2, "structured": true, "max_prompt_tokens": null, "ranked": false, "event": "aggregator_execute", "formation": "simple", "request_id": "9d718fe5f5ad4f2f", "level": "info", "timestamp": "2026-12-08T05:04:12.020402Z"}
+[92m00:04:12 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= glm-5.2; provider = openai
+
+LiteLLM completion() model= glm-5.2; provider = openai
+{"stage": "aggregator", "kind": "aggregator", "model": "zai-coding-plan/glm-5.2", "latency_ms": 6559, "tokens": 1238, "started_at": 1483983.067798279, "ended_at": 1483989.627475201, "event": "engine_stage_done", "formation": "simple", "request_id": "9d718fe5f5ad4f2f", "level": "info", "timestamp": "2026-12-08T05:04:18.580140Z"}
+INFO:     127.0.0.1:56696 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2457393]

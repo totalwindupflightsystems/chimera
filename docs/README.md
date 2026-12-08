@@ -33,6 +33,8 @@ Early, dated artifacts kept for history. They are **not** current documentation
 
 ## Dogfood run logs
 
+- [dogfood/2026-12-08-045624-integration.md](dogfood/2026-12-08-045624-integration.md) — OpenAI drop-in walked by the official `openai` SDK: stream/model/token/422/idempotency-replay contracts all held, but `/v1/chat/completions` idempotency is body-blind — a reused key with a different prompt returns the earlier answer (200, `X-Idempotent-Replay: true`) while `/v1/deliberate` 409s; measured 4.4 s warm deliberation, 1.8 ms wrong-answer replay (2026-12-08)
+
 - [dogfood/2026-12-08-042804-integration.md](dogfood/2026-12-08-042804-integration.md) — embedded-library walk: the library works (README snippet verbatim, structured output, concurrent calls) but its failure contract is undocumented, `DeliberationOverrides` is documented nowhere, and `timeout_total_s` clamps per stage (2 s budget -> 4.01 s); fresh bunker install at HEAD with 2439/2439 tests (2026-12-08)
 
 - [dogfood/2026-12-08-041650-integration.md](dogfood/2026-12-08-041650-integration.md) — preset walk: `speed`/`quick-panel` cannot load on the shipped template and `--stage-models` cannot repair them; the repair that does, plus scoped timings (2026-12-08)

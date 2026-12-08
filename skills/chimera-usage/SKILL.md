@@ -1390,3 +1390,64 @@ Rows: `DF-CHIMERA-V2-146` (override cannot repair an unresolvable preset; error 
 remedy), `DF-CHIMERA-V2-147` (formations listing carries no validity signal; no
 `chimera config validate`). Evidence:
 `.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-16-50/`.
+
+## Update 2026-12-08 (run 51) — the OpenAI drop-in, driven by the official SDK
+
+**What the promise covers, and what it costs.** With `pip install openai` and one line of
+configuration the whole chat path works — `client.models.list()` parses into typed objects
+(411 ms, three models; `models.retrieve(id)` is a documented 404), `stream:true` raises a
+`BadRequestError` with the documented `stream_not_supported` body, a catalog id in `model`
+raises a 404 `model_not_found` that teaches the formation concept, `max_tokens=40` returns
+`finish_reason="length"` plus `chimera_degraded_reasons: [worker_1/worker_2/aggregator: token_limit]`,
+and a plain ask on the shipped template answers in **4.4 s** with `usage` 565 completion tokens.
+
+```python
+from openai import OpenAI
+c = OpenAI(base_url="http://127.0.0.1:8765/v1", api_key="unused")  # api_key is not validated by default
+r = c.chat.completions.create(model="simple", messages=[{"role": "user", "content": "hi"}])
+r.chimera_degraded_reasons, r.chimera_worker_failures   # extra keys land on the SDK object
+```
+
+**The one trap: idempotency on `/v1/chat/completions` is body-blind.** The cache key is the
+`idempotency_key` (+ `X-Chimera-Timeout`) only. Reuse a key with a *different* prompt and you
+get the earlier answer back, HTTP 200, in ~2 ms, with `X-Idempotent-Replay: true` and no other
+signal (`finish_reason` says `stop`). `/v1/deliberate` does the right thing — 409 with
+`X-Idempotent-Body-Match: false` — so the surfaces disagree (DF-CHIMERA-V2-151).
+
+Until that is fixed: **derive the key from the body** (e.g. `sha256(json.dumps(body, sort_keys=True))`)
+or omit it. Never use a stable per-conversation or per-task key for requests whose prompt can change.
+
+```python
+import hashlib, json
+def idem(body):                      # safe key = key over the exact request
+    return hashlib.sha256(json.dumps(body, sort_keys=True, default=str).encode()).hexdigest()
+```
+
+**`response_format` json_schema is passed through, not enforced.** On the shipped template the
+schema reaches the aggregator (`structured: true` in the engine log) and prose comes back —
+`chimera_format_negotiation` is *absent*, which is correct: the field only reports a lossy
+negotiation on the answering stage, and a provider that ignores the parameter is not a
+negotiation. Use the documented canary:
+
+```python
+schema = {"type": "json_schema", "json_schema": {"name": "x", "strict": True,
+          "schema": {"type": "object", "properties": {"marker": {"type": "string"}},
+                     "required": ["marker"], "additionalProperties": False}}}
+# ask for {"marker": "CANARY-9f3a"} and assert the literal appears; if it does not, the
+# provider dropped your schema and you must validate the output yourself.
+```
+
+**Who actually answered.** `trace.aggregator_model` does not exist on this surface; read
+`chimera_worker_failures` (per-stage provider errors) and `chimera_discarded_overrides` (named
+overrides dropped because a formation locks that stage) off the response body, and grep the
+server log for `engine_quota_blocked_remap` / `gateway_format_removed` — those are `log.info`,
+so a server started at the default `log_level: warning` has no audit trail of either.
+
+**Extra response keys not in `docs/OPENAI_API.md`:** `moderation`, `service_tier`,
+`system_fingerprint`, `chimera_discarded_overrides` (0 doc hits each). The SDK tolerates them;
+a strict allow-list client will not.
+
+**Materials.** `.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/` —
+`probe_openai_sdk.py` (A-arms), `probe_followup.py` (B-arms), `probe_format_removed.py`,
+`probe_contracts.py`, their JSONL output, and the server logs with the negotiation stamps.
+Row: `DF-CHIMERA-V2-151` (P1, chat-surface body-mismatch).

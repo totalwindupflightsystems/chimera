@@ -1,0 +1,42 @@
+{"provider": "deepseek", "env_var": "DEEPSEEK_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T05:10:28.322862Z"}
+{"provider": "openrouter", "env_var": "OPENROUTER_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T05:10:28.322972Z"}
+{"provider": "zai", "env_var": "ZAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T05:10:28.323003Z"}
+{"source": "task-router", "path": "/home/kara/task-router/data/tables/models.jsonl", "providers": 21, "event": "registry_source_selected", "level": "info", "timestamp": "2026-12-08T05:10:28.367420Z"}
+{"age_s": 640, "providers": 329, "stale": false, "event": "provider_cache_hit", "level": "info", "timestamp": "2026-12-08T05:10:28.468458Z"}
+{"providers": 6, "models": 9495, "unattributed": 5677, "event": "provider_discovery_done", "level": "info", "timestamp": "2026-12-08T05:10:28.596937Z"}
+INFO:     Started server process [2559806]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8801 (Press CTRL+C to quit)
+[92m00:10:31 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= gpt-3.5-turbo; provider = openai
+
+LiteLLM completion() model= gpt-3.5-turbo; provider = openai
+INFO:     127.0.0.1:49878 - "GET /v1/health/live HTTP/1.1" 200 OK
+{"stage": "aggregator", "kind": "aggregator", "original": "deepseek/deepseek-v4-flash", "remapped": "zai-coding-plan/glm-5.2", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "request_id": "80d6e56956b7403f", "formation": "simple", "level": "warning", "timestamp": "2026-12-08T05:10:35.087004Z"}
+{"source": "preset", "stages": ["worker_1", "worker_2", "aggregator"], "event": "engine_dispatched", "request_id": "80d6e56956b7403f", "formation": "simple", "level": "info", "timestamp": "2026-12-08T05:10:35.087123Z"}
+{"stages": ["worker_1", "worker_2"], "wave_size": 2, "event": "engine_wave_parallel", "request_id": "80d6e56956b7403f", "formation": "simple", "level": "info", "timestamp": "2026-12-08T05:10:35.087165Z"}
+[92m00:10:35 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= qwen/qwen3-coder; provider = openrouter
+
+LiteLLM completion() model= qwen/qwen3-coder; provider = openrouter
+[92m00:10:35 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= qwen/qwen3-coder; provider = openrouter
+
+LiteLLM completion() model= qwen/qwen3-coder; provider = openrouter
+{"stage": "worker_1", "model": "openrouter/qwen/qwen3-coder", "error": "openrouter/qwen/qwen3-coder call failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/47e13f17c69f970f0c2743376aa39948d4dd0b8f0599e7fd86bc504c670e592c $50.19 of $50.00 used; does not reset. Limit: Per-API key limit.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_limit\",\"remedy_hint\":\"Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/47e13f17c69f970f0c2743376aa39948d4dd0b8f0599e7fd86bc504c670e592c, or use a key without a limit.\",\"scope\":\"key_limit\",\"limit_usd\":50,\"spend_usd\":50.191105535,\"resets_at\":null,\"manage_url\":\"https://openrouter.ai/workspaces/default/keys/47e13f17c69f970f0c2743376aa39948d4dd0b8f0599e7fd86bc504c670e592c\"}}}", "event": "engine_stage_failed", "request_id": "80d6e56956b7403f", "formation": "simple", "level": "warning", "timestamp": "2026-12-08T05:10:35.253923Z"}
+{"stage": "worker_2", "model": "openrouter/qwen/qwen3-coder", "error": "openrouter/qwen/qwen3-coder call failed: litellm.APIError: APIError: OpenrouterException - {\"error\":{\"message\":\"Key limit exceeded (total limit). Manage it using https://openrouter.ai/workspaces/default/keys/47e13f17c69f970f0c2743376aa39948d4dd0b8f0599e7fd86bc504c670e592c $50.19 of $50.00 used; does not reset. Limit: Per-API key limit.\",\"code\":403,\"metadata\":{\"limit_source\":\"openrouter_key_limit\",\"remedy_hint\":\"Raise or remove this API key's usage limit at https://openrouter.ai/workspaces/default/keys/47e13f17c69f970f0c2743376aa39948d4dd0b8f0599e7fd86bc504c670e592c, or use a key without a limit.\",\"scope\":\"key_limit\",\"limit_usd\":50,\"spend_usd\":50.191105535,\"resets_at\":null,\"manage_url\":\"https://openrouter.ai/workspaces/default/keys/47e13f17c69f970f0c2743376aa39948d4dd0b8f0599e7fd86bc504c670e592c\"}}}", "event": "engine_stage_failed", "request_id": "80d6e56956b7403f", "formation": "simple", "level": "warning", "timestamp": "2026-12-08T05:10:35.277317Z"}
+{"stage": "worker_1", "kind": "worker", "model": "openrouter/qwen/qwen3-coder", "latency_ms": 166, "tokens": 0, "started_at": 1484366.134661959, "ended_at": 1484366.301436433, "event": "engine_stage_done", "request_id": "80d6e56956b7403f", "formation": "simple", "level": "info", "timestamp": "2026-12-08T05:10:35.277520Z"}
+{"stage": "worker_2", "kind": "worker", "model": "openrouter/qwen/qwen3-coder", "latency_ms": 189, "tokens": 0, "started_at": 1484366.135072941, "ended_at": 1484366.324833863, "event": "engine_stage_done", "request_id": "80d6e56956b7403f", "formation": "simple", "level": "info", "timestamp": "2026-12-08T05:10:35.277556Z"}
+{"stage": "aggregator", "total_deps": 2, "degraded": 2, "healthy": 0, "event": "aggregator_partial_inputs", "request_id": "80d6e56956b7403f", "formation": "simple", "level": "warning", "timestamp": "2026-12-08T05:10:35.277679Z"}
+{"stage": "aggregator", "kind": "aggregator", "model": "zai-coding-plan/glm-5.2", "n_inputs": 2, "structured": true, "max_prompt_tokens": null, "ranked": false, "event": "aggregator_execute", "request_id": "80d6e56956b7403f", "formation": "simple", "level": "info", "timestamp": "2026-12-08T05:10:35.277721Z"}
+[92m00:10:35 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= glm-5.2; provider = openai
+
+LiteLLM completion() model= glm-5.2; provider = openai
+{"stage": "aggregator", "kind": "aggregator", "model": "zai-coding-plan/glm-5.2", "latency_ms": 10114, "tokens": 1488, "started_at": 1484366.325073226, "ended_at": 1484376.439674992, "event": "engine_stage_done", "request_id": "80d6e56956b7403f", "formation": "simple", "level": "info", "timestamp": "2026-12-08T05:10:45.392408Z"}
+INFO:     127.0.0.1:49882 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2559806]
