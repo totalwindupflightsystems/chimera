@@ -1,0 +1,8 @@
+=== live /health probe 2026-12-08T01:20:38Z:
+{"status":"alive","uptime_models":45,"commit":"f708e92","version":"0.4.0"}
+=== deploy commit f708e92 vs HEAD d2ad884:
+f708e92 IS ancestor of HEAD
+=== material diff f708e92..HEAD (src/ scripts/ tests/ pyproject.toml Dockerfile* Makefile):
+(empty = byte-identical product paths)
+=== full delta file count:
+ 33 files changed, 2418 insertions(+), 7 deletions(-)
