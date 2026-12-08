@@ -1,0 +1,18 @@
+$ git rev-parse HEAD
+rc=0
+d658259ca8f506de010bd2bf54eaaff017ef8892
+
+$ git grep -n 0.0-1.0\|code: 0.88\|code: 90 -- docs/model-catalog.yaml docs/CONFIG.md
+rc=0
+docs/CONFIG.md:603:below — a model configured with `{code: 90}` scores on every path under
+docs/CONFIG.md:805:      code: 90
+docs/model-catalog.yaml:2:# Research-based category weights (0.0-1.0) using latest benchmarks:
+docs/model-catalog.yaml:21:      code: 0.88
+docs/model-catalog.yaml:383:      code: 0.88
+
+$ /home/kara/chimera-v2/.venv/bin/python .coding-hermes/board/evidence/docs-2026-12-08-tick-19-14-02/scale_proof.py
+rc=0
+import: /home/kara/.hermes/stand-in/docs/chimera-v2/audit-191402-worktree/src/chimera/__init__.py
+task=python
+scores= {'fractional': 0.88, 'integer': 88.0}
+rank= ['integer', 'fractional']
