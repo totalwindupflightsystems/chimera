@@ -1,0 +1,347 @@
+tick=chimera-v2-docs-2026-12-08-12-46-30
+probe_root=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-124630
+published_tip=30cbbd454e6f27c7f0627cdad5938f4a6c484642
+status=
+
+=== docs gate ===
+argv=["/home/kara/chimera-v2/.venv/bin/python", "-m", "pytest", "-q", "tests/test_docs_index.py", "tests/test_docs_model_ids.py"]
+rc=1
+STDOUT:
+...................................................................F.... [ 64%]
+...........F............................                                 [100%]
+=================================== FAILURES ===================================
+_ test_tracked_docs_file_is_reachable[docs/dogfood/2026-12-08-112446-integration.md] _
+
+rel_path = 'docs/dogfood/2026-12-08-112446-integration.md'
+
+    @pytest.mark.parametrize("rel_path", TRACKED_DOCS)
+    def test_tracked_docs_file_is_reachable(rel_path: str) -> None:
+        """Every tracked docs/ file is named in README.md or docs/README.md."""
+        text = _index_text()
+        basename = Path(rel_path).name
+>       assert rel_path in text or basename in text, (
+            f"{rel_path} is referenced nowhere: link it from README.md (if it is "
+            f"current documentation) or list it in docs/README.md — in the "
+            f"'{HISTORICAL_HEADING}' / '{DOGFOOD_HEADING}' section if it is historical"
+        )
+E       AssertionError: docs/dogfood/2026-12-08-112446-integration.md is referenced nowhere: link it from README.md (if it is current documentation) or list it in docs/README.md — in the '## Historical / archived' / '## Dogfood run logs' section if it is historical
+E       assert ('docs/dogfood/2026-12-08-112446-integration.md' in '# Chimera — Dynamic Multi-Model Deliberation Gateway\n\n![Chimera Banner](docs/banner.png)\n\n[![CI](https://github.c... (2026-11-23)\n- [dogfood/diagnostics.md](dogfood/diagnostics.md) — build/diagnostic trail behind the 2026-08-03 run\n' or '2026-12-08-112446-integration.md' in '# Chimera — Dynamic Multi-Model Deliberation Gateway\n\n![Chimera Banner](docs/banner.png)\n\n[![CI](https://github.c... (2026-11-23)\n- [dogfood/diagnostics.md](dogfood/diagnostics.md) — build/diagnostic trail behind the 2026-08-03 run\n')
+
+tests/test_docs_index.py:102: AssertionError
+___________________ test_no_dogfood_log_is_stranded_at_head ____________________
+
+    def test_no_dogfood_log_is_stranded_at_head() -> None:
+        """The invariant: nothing tracked under docs/dogfood/ is unindexed at HEAD."""
+        stranded = _orphaned_dogfood_logs()
+>       assert not stranded, (
+            "these tracked run logs are referenced nowhere in README.md / "
+            f"docs/README.md: {stranded} — list each one under '{DOGFOOD_HEADING}' "
+            "in docs/README.md"
+        )
+E       AssertionError: these tracked run logs are referenced nowhere in README.md / docs/README.md: ['docs/dogfood/2026-12-08-112446-integration.md'] — list each one under '## Dogfood run logs' in docs/README.md
+E       assert not ['docs/dogfood/2026-12-08-112446-integration.md']
+
+tests/test_docs_index.py:194: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_docs_index.py::test_tracked_docs_file_is_reachable[docs/dogfood/2026-12-08-112446-integration.md]
+FAILED tests/test_docs_index.py::test_no_dogfood_log_is_stranded_at_head - As...
+2 failed, 110 passed in 3.83s
+
+STDERR:
+/home/kara/chimera-v2/.venv/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+
+=== cli  ===
+argv=["/home/kara/chimera-v2/.venv/bin/python", "-m", "chimera", "--help"]
+rc=0
+STDOUT:
+Usage: python -m chimera [OPTIONS] [COMMAND] [ARGS]...
+
+  Chimera — dynamic multi-model deliberation gateway.
+
+Options:
+  --version             Show the version and exit.
+  -f, --formation TEXT  Formation preset name.
+  -v, --verbose         Print the full trace.
+  --quiet               Print only the raw answer to stdout (warnings go to
+                        stderr).
+  --json                Print one JSON object (answer + full trace) to stdout.
+  -c, --config TEXT     Path to chimera.yaml (overrides the CHIMERA_CONFIG env
+                        var and the cwd search).
+  --allow-custom-dag    Accept a client-defined DAG (requires --dag).
+  --dag TEXT            Client-defined DAG as a JSON string ({stages:[...],
+                        edges:[[a,b]]}).
+  --stage-models TEXT   Per-stage model overrides as JSON (e.g.
+                        '{"worker_1":"zai-coding-plan/glm-5.2"}'); unknown
+                        stage ids are rejected.
+  --help                Show this message and exit.
+
+Commands:
+  config      Configuration helpers.
+  formations  List available formation presets.
+  mcp         Run the MCP server over stdio.
+  models      List available models with category weights.
+  run         Run a full deliberation for PROMPT (default when no...
+  serve       Run the REST API server.
+
+STDERR:
+
+
+=== cli run ===
+argv=["/home/kara/chimera-v2/.venv/bin/python", "-m", "chimera", "run", "--help"]
+rc=0
+STDOUT:
+Usage: python -m chimera run [OPTIONS] [PROMPT]...
+
+  Run a full deliberation for PROMPT (default when no subcommand given).
+
+  DF-CHIMERA-V2-81: these options mirror the group-level flags because
+  ``ChimeraGroup.resolve_command`` redirects an unknown first token (the
+  implicit-prompt form) to THIS command with the remaining args — including
+  any flags the user placed AFTER the prompt (``chimera "hello" -f debate``).
+  Without them, click rejected such flags with "No such option" (exit 2).
+  Flags given BEFORE the prompt still parse on the group (the documented
+  convention); a flag explicitly passed to ``run`` overrides the group value,
+  detected via click's parameter source so the plain default never clobbers
+  what the group already resolved.
+
+Options:
+  -f, --formation TEXT  Formation preset name.
+  -v, --verbose         Print the full trace.
+  --quiet               Print only the raw answer to stdout.
+  --json                Print one JSON object (answer + full trace) to stdout.
+  --help                Show this message and exit.
+
+STDERR:
+
+
+=== cli config ===
+argv=["/home/kara/chimera-v2/.venv/bin/python", "-m", "chimera", "config", "--help"]
+rc=0
+STDOUT:
+Usage: python -m chimera config [OPTIONS] COMMAND [ARGS]...
+
+  Configuration helpers.
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  init  Bootstrap chimera.yaml from the shipped chimera.yaml.example.
+
+STDERR:
+
+
+=== cli serve ===
+argv=["/home/kara/chimera-v2/.venv/bin/python", "-m", "chimera", "serve", "--help"]
+rc=0
+STDOUT:
+Usage: python -m chimera serve [OPTIONS]
+
+  Run the REST API server.
+
+Options:
+  --host TEXT     Bind address (default: from config or CHIMERA_HOST env var).
+  --port INTEGER  Bind port (default: from config or CHIMERA_PORT env var).
+  --help          Show this message and exit.
+
+STDERR:
+
+
+=== cli mcp ===
+argv=["/home/kara/chimera-v2/.venv/bin/python", "-m", "chimera", "mcp", "--help"]
+rc=0
+STDOUT:
+Usage: python -m chimera mcp [OPTIONS]
+
+  Run the MCP server over stdio.
+
+Options:
+  --help  Show this message and exit.
+
+STDERR:
+
+
+=== cli models ===
+argv=["/home/kara/chimera-v2/.venv/bin/python", "-m", "chimera", "models", "--help"]
+rc=0
+STDOUT:
+Usage: python -m chimera models [OPTIONS]
+
+  List available models with category weights.
+
+Options:
+  --help  Show this message and exit.
+
+STDERR:
+
+
+=== cli formations ===
+argv=["/home/kara/chimera-v2/.venv/bin/python", "-m", "chimera", "formations", "--help"]
+rc=0
+STDOUT:
+Usage: python -m chimera formations [OPTIONS]
+
+  List available formation presets.
+
+Options:
+  --help  Show this message and exit.
+
+STDERR:
+
+
+=== cli config init ===
+argv=["/home/kara/chimera-v2/.venv/bin/python", "-m", "chimera", "config", "init", "--help"]
+rc=0
+STDOUT:
+Usage: python -m chimera config init [OPTIONS]
+
+  Bootstrap chimera.yaml from the shipped chimera.yaml.example.
+
+  CH-GAP-050: the first-run dead-end was that every config-needing command
+  crashed with a raw traceback when chimera.yaml was missing — and the error's
+  own remedy ("Copy chimera.yaml.example to chimera.yaml") was impossible for
+  pip users because the example file was not in the wheel. This command
+  performs the copy for them, using the wheel-shipped template (CH-GAP-049
+  force-include) when no local copy exists.
+
+Options:
+  --force  Overwrite an existing chimera.yaml.
+  --help   Show this message and exit.
+
+STDERR:
+
+
+=== cli --version ===
+argv=["/home/kara/chimera-v2/.venv/bin/python", "-m", "chimera", "--version", "--help"]
+rc=0
+STDOUT:
+chimera 0.4.0
+
+STDERR:
+
+
+=== doctrine example grammar ===
+example=1 source_line=17 present=['commit', 'doc', 'evidence', 'memory', 'prompt', 'row', 'spec', 'test', 'verdict', 'wave', 'witness'] missing=[]
+selected_values={"commit": "<commit-hash>", "evidence": "<evidence-path>", "row": "<ID>", "verdict": "<verdict-id>", "witness": "<witness-type>"}
+example=2 source_line=108 present=['evidence', 'row', 'witness'] missing=['spec', 'wave', 'test', 'doc', 'prompt', 'verdict', 'commit', 'memory']
+selected_values={"commit": null, "evidence": ".coding-hermes/board/tasks.jsonl#REVIEW-CHIMERA-001", "row": "REVIEW-CHIMERA-001", "verdict": null, "witness": "live:ps-eo-pid,ppid,etime-rss-7-procs-all-parents-alive"}
+example=3 source_line=114 present=['row', 'verdict', 'witness'] missing=['spec', 'wave', 'test', 'doc', 'prompt', 'evidence', 'commit', 'memory']
+selected_values={"commit": null, "evidence": null, "row": "INT-CI-006", "verdict": "none:live-provider-flake-recurrence", "witness": "gh-run-38362578606-2026-10-10"}
+example=4 source_line=126 present=['commit', 'doc', 'evidence', 'memory', 'prompt', 'row', 'spec', 'test', 'verdict', 'wave', 'witness'] missing=[]
+selected_values={"commit": "board-filing", "evidence": "/home/kara/.hermes/stand-in/docs/chimera-v2/docs-audit-2026-10-10-17-40-53.md", "row": "DOC-8", "verdict": "none:not-judged", "witness": "none:static-source-and-doc-read-no-live-service"}
+examples_checked=4
+doctrine_required_field_sentence_line=34
+doctrine_evidence_rule_line=94
+
+=== documented config init --force ===
+argv=["/home/kara/chimera-v2/.venv/bin/python", "-m", "chimera", "config", "init", "--force"]
+rc=0
+STDOUT:
+Created chimera.yaml from /home/kara/.hermes/stand-in/docs/chimera-v2/probe-124630/chimera.yaml.example.
+
+STDERR:
+/home/kara/.hermes/stand-in/docs/chimera-v2/probe-124630/src/chimera/blocked_models.py:640: UserWarning: blocked-models state outside any repo checkout: falling back to the machine-scoped ~/.chimera/blocked-models.json. Runs from a repo checkout keep per-install state instead (set CHIMERA_BLOCKED_MODELS_PATH to pin a location).
+  shared_registry = ModelBlockRegistry()
+
+force_target_exists=True
+force_sentinel_survives=False
+force_target_equals_template=True
+
+=== source surface ===
+route src/chimera/api/server.py:1484 GET /metrics
+route src/chimera/api/server.py:1502 GET /v1/health
+route src/chimera/api/server.py:1682 GET /v1/health/ready
+route src/chimera/api/server.py:1777 GET /v1/health/live
+route src/chimera/api/server.py:1796 GET /health
+route src/chimera/api/server.py:1812 GET /v1/formations
+route src/chimera/api/server.py:1817 GET /.well-known/agent-card.json
+route src/chimera/api/server.py:1853 GET /v1/models
+route src/chimera/api/server.py:1896 POST /v1/deliberate
+route src/chimera/api/server.py:1964 POST /v1/chat/completions
+route src/chimera/web/routes.py:234 POST /sessions
+route src/chimera/web/routes.py:241 POST /sessions/{session_id}/chat
+route src/chimera/web/routes.py:551 GET /sessions/{session_id}
+route src/chimera/web/routes.py:578 DELETE /sessions/{session_id}
+route src/chimera/web/routes.py:591 POST /debug/reset
+route src/chimera/web/routes.py:613 GET /sse/{session_id}
+route src/chimera/web/routes.py:777 GET /
+route src/chimera/web/routes.py:803 GET /{asset_path:path}
+config_class LangfuseConfig fields=enabled,host,public_key,secret_key
+config_class RetryConfig fields=max_attempts,base_delay_ms,max_delay_ms,backoff_multiplier
+config_class QueueConfig fields=max_concurrent,max_queue_depth
+config_class ServerConfig fields=host,port,health_timeout_s,health_probe_grace_s,health_endpoint_budget_s,litellm_prewarm
+config_class AuthConfig fields=enabled,mode,keys
+config_class RateLimitConfig fields=enabled,requests_per_minute,burst_size
+config_class CircuitBreakerConfig fields=failure_threshold,recovery_timeout_s,half_open_max_requests
+config_class SelectorConfig fields=price_sensitivity
+config_class AutoFormationConfig fields=restrict_to_credentialed_providers
+config_class StageTimeoutConfig fields=total_s,per_stage_s,idle_s,min_tokens_per_second,connect_s,read_s,retry_s
+config_class ChimeraConfig fields=providers,models,configured_provider_names,defaults,formations,observability,server,retry,queue,auth,rate_limit,circuit_breakers,api_keys,selector,auto_formation,provider_discovery,timeout,max_aggregator_context_tokens,credential_sources,cost_provenance
+exports src/chimera/__init__.py:67 Aggregator,BudgetExhaustedError,ChimeraConfig,Defaults,DeliberationResult,DeliberationTrace,DispatchOutcome,DispatchRepair,DispatchResult,Dispatcher,Engine,FormationDAG,FormationPreset,Gateway,GatewayResponse,LiteLLMGateway,ModelEntry,Provider,Stage,StageSpan,WorkerPrompt,load_config,trace_to_mermaid,__version__
+exports src/chimera/aggregator.py:853 Aggregator,RankPass,RankPolicy,RankedCandidate,StageResult,build_merge_prompt,build_rank_prompt,parse_rank_scores
+exports src/chimera/api/server.py:2783 RequestQueue,create_app,run
+exports src/chimera/blocked_models.py:649 CREDENTIAL_ERROR_RE,DEFAULT_BLOCK_COOLDOWN_S,DEFAULT_QUOTA_BLOCK_COOLDOWN_S,DEFAULT_STATE_PATH,GUARDRAIL_ERROR_RE,NO_CREDENTIAL,QUOTA_ERROR_RE,QUOTA_ERROR_TOKENS,RATE_LIMIT_ERROR_TOKENS,REASON_CREDENTIAL,REASON_GUARDRAIL,REASON_QUOTA,STATE_PATH_ENV,ModelBlockRegistry,classify_error,default_state_path,is_credential_error,is_guardrail_error,is_quota_error,set_shared_registry,shared_registry
+exports src/chimera/config.py:1478 AuthConfig,AuthKeyEntry,AutoFormationConfig,ChimeraConfig,CircuitBreakerConfig,Defaults,FormationPreset,LangfuseConfig,ModelEntry,Observability,Provider,QueueConfig,RateLimitConfig,RetryConfig,SelectorConfig,ServerConfig,DEFAULT_COST_RATES,credential_fingerprint,credentialed_enabled_models,find_config_path,find_example_config_path,load_config,model_credential_fingerprint,provider_api_key_env,provider_credential_fingerprint,provider_credential_resolved,provider_credential_source
+exports src/chimera/dispatcher.py:1195 DispatchOutcome,DispatchResult,DiscardedOverride,Dispatcher,FormationDAG,Stage,WorkerPrompt,build_dag_from_dict,build_dispatcher_prompt,build_preset_dag,parse_dispatch_result,synthesize_explicit_plan
+exports src/chimera/engine.py:3119 DeliberationResult,DeliberationTrace,Engine,StageSpan,WorkerFailure
+exports src/chimera/exceptions.py:164 BudgetExhaustedError,ConfigError,DagShapeError,LaneUnreachableError,NoHealthyCandidateError,override_discard_clause
+exports src/chimera/gateway.py:1322 FormatCapability,Gateway,GatewayError,GatewayResponse,LiteLLMGateway,BudgetExhaustedError,_get_format_capability,_is_retryable,_litellm_acomplete,_litellm_sync_complete,credential_remedy,ensure_litellm_quiet,negotiate_response_format,prewarm_litellm,prewarm_litellm_background,resolve_litellm_model,stamp_route_attribution
+exports src/chimera/mcp/server.py:360 build_server,run
+exports src/chimera/metrics.py:45 DEFAULT_BUCKETS,METRIC_PREFIX,RETRY_REASONS,MetricsMiddleware,classify_error,classify_retry,observe_request,observe_retry,render_metrics,reset_metrics
+exports src/chimera/observability.py:199 _log_stream,apply_config_observability,configure_logging,get_langfuse,get_logger
+exports src/chimera/task_router_registry.py:235 TASK_ROUTER_HOME_ENV,TASK_ROUTER_MODELS_ENV,TASK_ROUTER_REGISTRY_RELATIVE_PATH,TaskRouterRegistryError,load_task_router_registry,locate_task_router_models
+exports src/chimera/web/__init__.py:8 router,SessionManager,Session,Turn,SSEBroadcaster,SSEEvent,trace_to_mermaid
+
+=== link census ===
+argv=["/home/kara/.hermes/installs/b0e47ae07995f891/environments/c560b7e5dfd04ffdbd618f993b7c84dc/venv/bin/python3", "/home/kara/.hermes/skills/coding-hermes/coding-hermes-docs/scripts/doc_link_census.py", "/home/kara/.hermes/stand-in/docs/chimera-v2/probe-124630", "--samples", "20"]
+rc=0
+STDOUT:
+root: /home/kara/.hermes/stand-in/docs/chimera-v2/probe-124630
+markdown files scanned: 139 (excluded: .git, .gitreins, node_modules, .venv, venv, dist, build, target, .coding-hermes/board/evidence)
+dead relative links: 1
+distinct dead targets: 1
+  resolve by suffix swap [('.md', '.spec.md')]: 0   <- mechanical generator class
+  resolve neither way: 1   <- pages never captured; needs a manifest, not a rewrite
+by top-level path:
+        1  .github
+SAMPLE .github/PULL_REQUEST_TEMPLATE.md -> CONTRIBUTING.md  [no renamed sibling (never captured)]
+
+STDERR:
+
+
+=== anchor census ===
+argv=["/home/kara/.hermes/installs/b0e47ae07995f891/environments/c560b7e5dfd04ffdbd618f993b7c84dc/venv/bin/python3", "/home/kara/.hermes/skills/coding-hermes/coding-hermes-docs/scripts/doc_anchor_census.py", "/home/kara/.hermes/stand-in/docs/chimera-v2/probe-124630"]
+rc=1
+STDOUT:
+md files scanned: 47
+dead internal anchors: 3
+  docs/CONFIG.md -> #lock_dispatcher--lock_aggregator-what-a-locked-config-absorbs   [no heading slugs to 'lock_dispatcher--lock_aggregator-what-a-locked-config-absorbs']
+  docs/OPENAI_API.md -> #idempotency   [no heading slugs to 'idempotency']
+  docs/OPENAI_API.md -> #idempotency-on-v1chatcompletions   [no heading slugs to 'idempotency-on-v1chatcompletions']
+
+STDERR:
+
+
+=== trace marker checker ===
+argv=["/home/kara/.hermes/installs/b0e47ae07995f891/environments/c560b7e5dfd04ffdbd618f993b7c84dc/venv/bin/python3", "/home/kara/.hermes/scripts/trace_marker_check.py", "/home/kara/.hermes/stand-in/docs/chimera-v2/probe-124630"]
+rc=1
+STDOUT:
+TRACE-MARKER VIOLATIONS in /home/kara/.hermes/stand-in/docs/chimera-v2/probe-124630 (11):
+  - R2 evidence path does not resolve | DF-CHIMERA-V2-28:174 | .gitreins/history/2026-10-23/1eb0ef1a/verdict.json
+  - R2 evidence path does not resolve | QA-CHIMERA-V2-39:292 | .gitreins/history/2026-10-04/93202c9f/verdict.json
+  - R2 evidence path does not resolve | REV-CHIMERA-V2-20261005-1:305 | .gitreins/history/2026-10-06/67485484/verdict.json
+  - R2 evidence path does not resolve | REV-CHIMERA-V2-20261005-3:307 | .gitreins/history/2026-10-06/56efb209/verdict.json
+  - R2 evidence path does not resolve | DF-CHIMERA-V2-80:332 | .gitreins/history/2026-10-12/6b29e58b/verdict.json+tests/test_api.py+src/chimera/api/server.py
+  - R2 evidence path does not resolve | DOC-25:385 | .gitreins/history/2026-10-24/931e7b38/verdict.json
+  - R2 evidence path does not resolve | DOC-26:386 | .gitreins/history/2026-10-25/602da39c/verdict.json
+  - R2 evidence path does not resolve | QA-CHIMERA-V2-44:390 | .gitreins/history/2026-10-26/1e44eee5/verdict.json
+  - R2 evidence path does not resolve | DF-CHIMERA-V2-100:392 | .gitreins/history/2026-10-26/833810a1/verdict.json
+  - R2 evidence path does not resolve | DOC-39:526 | ~/.hermes/stand-in/docs/chimera-v2/docs-audit-2026-12-08-042859.md
+  - R2 evidence path does not resolve | DOC-40:527 | ~/.hermes/stand-in/docs/chimera-v2/docs-audit-2026-12-08-042859.md
+
+STDERR:
+
