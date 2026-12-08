@@ -661,4 +661,4 @@ mechanism not exercisable on this deploy (lock_aggregator + all-deepseek
 formations); row ACs pin the source contract + unit-level regression.
 
 2026-12-08 (run 56, OpenAI-SDK consumer) | verdict: PROMISING-BUT-ROUGH | promise: any OpenAI SDK + base_url = a team-of-models chat.completion — the promise is real and the best-documented surface, but every plain auto call reports a format removal the client never requested | filed DF-CHIMERA-V2-53-R2 (P2)
-ch:trace row=DF-CHIMERA-V2-53-R2 spec=docs/dogfood/2026-12-08-072229-integration.md evidence=.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-07-22-29 verdict=promising-but-rough record=duckbrain:chimera-v2:/dogfood/chimera-v2/2026-12-08-07-22-29 commit=pending
+ch:trace row=DF-CHIMERA-V2-53-R2 spec=docs/dogfood/2026-12-08-072229-integration.md evidence=.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-07-22-29 verdict=promising-but-rough record=duckbrain:chimera-v2:/dogfood/chimera-v2/2026-12-08-07-22-29 commit=13283c7
