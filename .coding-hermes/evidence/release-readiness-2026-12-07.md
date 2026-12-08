@@ -1,7 +1,8 @@
 # Release readiness sweep — chimera-v2 — 2026-12-07
 
-Measured by tick chimera-v2-releng-2026-12-07-23-56-00 (pass 01). All SHAs validated with
-`git cat-file -e <sha>^{commit}` before use. CI receipts cite run id + headSha.
+Correction: the census below was rerun on 2299b2e. Run 47949458435 subsequently completed successfully on 37ce931d, not 2299b2e. Open-row counts were taken from the divergent local checkout, not the authority board, and are not an authority-wide census. The prior claim that a release would automatically tag different commits was incorrect. Historical pass-01, dogfood recency, full SHA validation, exact-judge-absence and prior authorization statements were not independently established. Hosted CI check-runs for 2299b2e returned HTTP 422: GitHub does not have the commit. A fresh exact-candidate verdict, dogfood, build and tag CI remain unverified.
+
+Measured by tick chimera-v2-releng-2026-12-07-23-56-00. Correction: the original census was run against local HEAD rather than the stated authority tip; the corrected counts below use 2299b2e. The tick ledger was not read before this report; fire ordinal and a full SHA validation are unverified. CI receipts cite run id + headSha.
 
 ## Identity resolution
 
@@ -11,9 +12,7 @@ Measured by tick chimera-v2-releng-2026-12-07-23-56-00 (pass 01). All SHAs valid
 - Product root: `/home/kara/chimera-v2`. Remotes: `origin` =
   gitlab.readydedis.com:totalwindup/chimera.git (canonical release authority), `github` =
   github.com:totalwindupflightsystems/chimera (mirror; runs the CI).
-- Fire ordinal: first live releng fire since 2026-11-23 — scheduler rows for 11-26/27/28/29
-  all failed or deferred at the gateway (429/502/503 classes). No 12-07 sibling sweep on the
-  board, no same-tick ledger key, no release published inside this tick window → pass 01.
+- Fire ordinal: UNVERIFIED. Recent scheduler rows include failed and deferred fires; the full tick ledger and delivery history were not inspected.
 
 ## Baseline and candidate
 
@@ -27,8 +26,8 @@ Measured by tick chimera-v2-releng-2026-12-07-23-56-00 (pass 01). All SHAs valid
 
 ## Census v0.3.0..origin/main (2299b2e)
 
-- 88 non-merge commits; `conventional-commit-census.py` sum_check 88 = 88 (parser-verified).
-- feat=1, fix=11, chore=26, docs=7; unrecognized conventional types: board=30, ops=6,
+- 88 non-merge commits; `conventional-commit-census.py` sum_check 88 = 88 (parser-verified against 2299b2e).
+- feat=1, fix=11, chore=24, docs=9; unrecognized conventional types: board=30, ops=6,
   dogfood=2, qa=2; other_conventional=40; non_conventional=3 (SUP-DEPS patch upgrades
   b6e242b, PM acceptance-wording 762b898, pm-lane defer 861853a — classified by touched
   paths, not subject).
@@ -57,9 +56,7 @@ Measured by tick chimera-v2-releng-2026-12-07-23-56-00 (pass 01). All SHAs valid
   the other lacks (rev-list left-right 1|1 at fetch time). The local checkout additionally
   holds harvest commits 875c897 + 9a679a5 (readme/dogfood board-row harvests, SCHED-GAP-17041)
   absent from both remotes.
-- Consequence: a v0.4.0 tag cut now would not name one tree across the remotes; the tag +
-  Release preflight cannot run cleanly. Same class as RELEASE-PARITY-2026-11-16 (cleared
-  11-21 by reconciling both remotes).
+- Consequence: the remotes have different main trees; release candidate and exact-SHA CI must be reconciled before tagging. Divergence does not itself imply that a single explicitly chosen tag would name different trees.
 - Remedy: the direct-pushing satellite lanes (docs, qa) and the board harvester converge
   their tips (rebase the local-only harvests onto the moved tip, push, then mirror catches
   up). This lane does not rebase the service-owned checkout. Filed as
@@ -105,11 +102,8 @@ Measured by tick chimera-v2-releng-2026-12-07-23-56-00 (pass 01). All SHAs valid
 
 ## Decision: NO CUT — v0.4.0 remains proposed, not tagged
 
-1. Owner authorization for the v0.4.0 cut is NOT present (standing gates AC1/AC4 of
-   RELEASE-READINESS-2026-11-27; no RELEASE-CUT row for 0.4.0 exists). Releng proposes;
-   the owner confirms the tag.
-2. NEW blocker: three-way remote divergence (above). A tag pushed before convergence would
-   name different trees per remote.
+1. The current scheduler instruction authorizes a normal patch/minor release when its gates pass; the older board note's statement that separate owner approval is absent must not override that instruction. Major releases require explicit confirmation.
+2. Remote main branches diverge; reconcile the candidate and its exact-SHA CI evidence before the cut.
 3. Exact-SHA CI absent on the authority tip 2299b2e (structural: mirror lag + no GitLab CI).
 4. Installability leg unverified this window (guard refusal; re-fire owed by the dogfood lane).
 
