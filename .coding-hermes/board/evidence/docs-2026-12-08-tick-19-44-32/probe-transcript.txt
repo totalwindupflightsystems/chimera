@@ -1,0 +1,45 @@
+$ git rev-parse HEAD
+87a2fe396228e8cd320af743b794d22f333ff512
+exit=0
+
+$ grep -nE 'CHIMERA_HOST|CHIMERA_PORT|CHIMERA_DISPATCHER|CHIMERA_WORKER|CHIMERA_AGGREGATOR|CHIMERA_LOG_LEVEL' docs/CONFIG.md
+exit=1
+
+$ grep -nE 'CHIMERA_HOST|CHIMERA_PORT|CHIMERA_DISPATCHER|CHIMERA_WORKER|CHIMERA_AGGREGATOR|CHIMERA_LOG_LEVEL' src/chimera/config.py
+1300:    * ``CHIMERA_HOST`` / ``CHIMERA_PORT`` → ``server.host`` / ``server.port``
+1301:    * ``CHIMERA_DISPATCHER`` / ``CHIMERA_WORKER`` / ``CHIMERA_AGGREGATOR``
+1303:    * ``CHIMERA_LOG_LEVEL`` → ``observability.log_level``
+1381:    if _os.environ.get("CHIMERA_HOST"):
+1382:        config.server.host = _os.environ["CHIMERA_HOST"]
+1383:    if _os.environ.get("CHIMERA_PORT"):
+1384:        config.server.port = int(_os.environ["CHIMERA_PORT"])
+1387:    if _os.environ.get("CHIMERA_DISPATCHER"):
+1388:        config.defaults.dispatcher = _os.environ["CHIMERA_DISPATCHER"]
+1389:    if _os.environ.get("CHIMERA_WORKER"):
+1390:        config.defaults.default_worker = _os.environ["CHIMERA_WORKER"]
+1391:    if _os.environ.get("CHIMERA_AGGREGATOR"):
+1392:        config.defaults.default_aggregator = _os.environ["CHIMERA_AGGREGATOR"]
+1395:    if _os.environ.get("CHIMERA_LOG_LEVEL"):
+1396:        config.observability.log_level = _os.environ["CHIMERA_LOG_LEVEL"]
+exit=0
+
+$ grep -nE 'CHIMERA_HOST|CHIMERA_PORT|CHIMERA_DISPATCHER|CHIMERA_WORKER|CHIMERA_AGGREGATOR|CHIMERA_LOG_LEVEL' README.md
+204:- `CHIMERA_HOST`, `CHIMERA_PORT` — server bind address and port (`CHIMERA_PORT`
+207:- `CHIMERA_DISPATCHER`, `CHIMERA_WORKER`, `CHIMERA_AGGREGATOR` — model defaults
+208:- `CHIMERA_LOG_LEVEL` — observability log level
+730:The images do not pin a `--port` flag: `CHIMERA_PORT` is the one knob that
+735:docker run -p 8791:8791 -e CHIMERA_PORT=8791 -e DEEPSEEK_API_KEY chimera-dev
+736:CHIMERA_PORT=8791 docker compose up -d          # publishes AND listens on 8791
+exit=0
+
+$ grep -nE '^## `defaults`|^## `server`|^## `observability`' docs/CONFIG.md
+136:## `defaults`
+1086:## `observability`
+1103:## `server`
+exit=0
+
+$ /home/kara/chimera-v2/.venv/bin/python /home/kara/.hermes/stand-in/docs/chimera-v2/audit-20261208-194432/.coding-hermes/board/evidence/docs-2026-12-08-tick-19-44-32/config-precedence-probe.py
+YAML only: 8765 yaml-model
+YAML + environment: 9876 env-model
+exit=0
+
