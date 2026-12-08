@@ -1513,3 +1513,40 @@ operations.md).
 `real-use.md` narrative, arm-a (catalogs), arm-b/b2 (cold/warm deliberate), arm-c1..c3
 (error contracts), arm-d1..d5 (session lifecycle incl. post-restart 404), arm-e metrics,
 arm-f settled health. Row: `DF-CHIMERA-V2-155` (P2).
+
+## Run 54 — custom-DAG surface (tick chimera-v2-dogfood-2026-12-08-06-24-36, HEAD c848e10)
+
+The custom-DAG contract (`model: "custom"` + `allow_custom_dag: true` + `dag{stages,
+edges}` on `POST /v1/chat/completions`; README:841, docs/OPENAI_API.md:444) is the
+surface to reach for when you need a SPECIFIC pipeline instead of the dispatcher's
+choice. It works, and it is cheap: no dispatcher model call is spent on your structure
+(PERF-2 — the plan is synthesized deterministically). Measured: 3-stage chain 5.28 s
+cold / 4.92 s warm, 4-stage fan-out 7.48 s, ~2.2 s per serial stage of zai glm-5.2
+inference on a fresh scratch install of HEAD.
+
+- **Your structure is honored** — degraded reasons and stage events carry YOUR stage
+  ids (`"final: token_limit"` names the client's aggregator id), and wall time scales
+  with DAG size. Verify structure via `chimera_degraded_reasons`; the chat surface
+  returns no trace (trace is the `/v1/deliberate` differentiator by design).
+- **Ignore the `unknown_formation` warning in your server log (DF-CHIMERA-V2-156).**
+  Every successful custom request logs `{"formation": "custom", "using": "auto",
+  "event": "unknown_formation", level: warning}` because dispatcher.dispatch resolves
+  the preset before the custom_dag branch (src/chimera/dispatcher.py:1117). The request
+  is fine; the warning is a false positive until fixed. Do NOT build alerts or log
+  accounting on `unknown_formation` while this is open — legitimate custom traffic
+  trips it 5/5.
+- **Do not copy the README example's model ids (DF-CHIMERA-V2-157).** The documented
+  custom-DAG example uses `anthropic/claude-sonnet-4.6`, which no shipped catalog
+  defines — the copy-paste body 400s. Take stage ids from `GET /v1/models` or your
+  config's `models:` block (a `providers.` entry alone is not dispatchable; the 400's
+  remediation text is excellent and says exactly this).
+- **Error arms, all measured 2026-12-08 on c848e10:** `dag` without
+  `allow_custom_dag` → 400 `"Custom DAG requires allow_custom_dag=true"` (1.1 ms);
+  `custom` with no `dag` → hard 404 (0.8 ms); `formation: "custom"` on
+  `/v1/deliberate` → 422 "Unknown formation: custom" (0.8 ms); unknown stage model →
+  400 in ~2 ms with the catalog remedy. Custom DAGs are chat-completions-only.
+
+**Materials.** `.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-24-36/` —
+`real-use.md`, `customdag-arms.jsonl` (8 arms), error bodies E/C/D,
+`serve-log-custom-warnings.txt`, `install-and-teardown.txt`. Rows: DF-CHIMERA-V2-156
+(P2), DF-CHIMERA-V2-157 (P3). Report: `docs/dogfood/2026-12-08-062436-integration.md`.

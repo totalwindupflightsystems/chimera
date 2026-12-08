@@ -1,0 +1,8 @@
+{"arm": "catalog", "http": 200, "wall_ms": 0, "extra": {"zai": ["zai-coding-plan/glm-5.2"]}, "trace_ms": null, "trace_source": null, "trace_formation": null, "answer_head": "", "model": null, "failures": null, "stages": []}
+{"arm": "A-chain-cold", "http": 200, "wall_ms": 5284.1, "extra": {"idem_replay": null, "queue_pos": null}, "trace_ms": null, "trace_source": null, "trace_formation": null, "answer_head": "{\"", "model": "custom", "failures": null, "stages": []}
+{"arm": "A-chain-warm", "http": 200, "wall_ms": 4922.3, "extra": {}, "trace_ms": null, "trace_source": null, "trace_formation": null, "answer_head": "{\"", "model": "custom", "failures": null, "stages": []}
+{"arm": "B-fanout", "http": 200, "wall_ms": 7476.1, "extra": {}, "trace_ms": null, "trace_source": null, "trace_formation": null, "answer_head": "\"", "model": "custom", "failures": null, "stages": []}
+{"arm": "C-no-allow-flag", "http": 400, "wall_ms": 1.1, "extra": {}, "trace_ms": null, "trace_source": null, "trace_formation": null, "answer_head": null, "model": null, "failures": null, "stages": []}
+{"arm": "C2-custom-no-dag", "http": 404, "wall_ms": 0.8, "extra": {}, "trace_ms": null, "trace_source": null, "trace_formation": null, "answer_head": null, "model": null, "failures": null, "stages": []}
+{"arm": "D-deliberate-custom", "http": 422, "wall_ms": 0.8, "extra": {}, "trace_ms": null, "trace_source": null, "trace_formation": null, "answer_head": null, "model": null, "failures": null, "stages": []}
+{"arm": "E-unknown-model", "http": 400, "wall_ms": 1.9, "extra": {}, "trace_ms": null, "trace_source": null, "trace_formation": null, "answer_head": null, "model": null, "failures": null, "stages": []}

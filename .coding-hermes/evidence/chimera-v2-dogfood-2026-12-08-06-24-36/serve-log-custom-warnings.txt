@@ -1,0 +1,11 @@
+{"formation": "custom", "using": "auto", "event": "unknown_formation", "request_id": "e7b145c345e3482c", "level": "warning", "timestamp": "2026-12-08T06:33:42.598489Z"}
+{"model": "zai-coding-plan/glm-5.2", "tokens_input": 206, "tokens_output": 80, "event": "token_limit_reached", "request_id": "e7b145c345e3482c", "formation": "custom", "level": "warning", "timestamp": "2026-12-08T06:33:47.879471Z"}
+{"formation": "custom", "using": "auto", "event": "unknown_formation", "request_id": "95e29762a4ad4274", "level": "warning", "timestamp": "2026-12-08T06:33:47.882662Z"}
+{"model": "zai-coding-plan/glm-5.2", "tokens_input": 203, "tokens_output": 80, "event": "token_limit_reached", "request_id": "95e29762a4ad4274", "formation": "custom", "level": "warning", "timestamp": "2026-12-08T06:33:52.801853Z"}
+{"formation": "custom", "using": "auto", "event": "unknown_formation", "request_id": "baf9e5d03a7648e2", "level": "warning", "timestamp": "2026-12-08T06:33:52.804985Z"}
+{"model": "zai-coding-plan/glm-5.2", "tokens_input": 50, "tokens_output": 60, "event": "token_limit_reached", "request_id": "baf9e5d03a7648e2", "formation": "custom", "level": "warning", "timestamp": "2026-12-08T06:33:55.904209Z"}
+{"model": "zai-coding-plan/glm-5.2", "tokens_input": 50, "tokens_output": 60, "event": "token_limit_reached", "request_id": "baf9e5d03a7648e2", "formation": "custom", "level": "warning", "timestamp": "2026-12-08T06:33:57.901083Z"}
+{"model": "zai-coding-plan/glm-5.2", "tokens_input": 50, "tokens_output": 60, "event": "token_limit_reached", "request_id": "baf9e5d03a7648e2", "formation": "custom", "level": "warning", "timestamp": "2026-12-08T06:33:58.267454Z"}
+{"model": "zai-coding-plan/glm-5.2", "tokens_input": 232, "tokens_output": 60, "event": "token_limit_reached", "request_id": "baf9e5d03a7648e2", "formation": "custom", "level": "warning", "timestamp": "2026-12-08T06:34:00.278132Z"}
+{"formation": "custom", "using": "auto", "event": "unknown_formation", "request_id": "38a79d06e2774541", "level": "warning", "timestamp": "2026-12-08T06:34:17.211333Z"}
+{"model": "zai-coding-plan/glm-5.2", "tokens_input": 192, "tokens_output": 60, "event": "token_limit_reached", "request_id": "38a79d06e2774541", "formation": "custom", "level": "warning", "timestamp": "2026-12-08T06:34:20.224791Z"}

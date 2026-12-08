@@ -1,0 +1,4 @@
+# install leg (local fresh install of HEAD c848e10, records-only delta since 3e8575d/9a580c5 bunker coverage)
+uv venv + uv pip install '.[full]' rc=0 seconds=7.65, chimera 0.4.0
+scratch server: 127.0.0.1:8831, /v1/health/live 200 in 9.1ms, /v1/health status=healthy
+teardown: server killed, port 8831 free (live probe 000 after kill)

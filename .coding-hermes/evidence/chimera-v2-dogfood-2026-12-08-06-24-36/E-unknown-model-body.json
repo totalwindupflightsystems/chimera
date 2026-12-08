@@ -1,0 +1,1 @@
+{"detail":"Unknown model/formation: Stage 'solo' uses unknown model 'nosuchprovider/nosuch-model' A model id must be declared in the `models:` catalog section of chimera.yaml (a `providers.<name>` entry alone is not enough) before it is dispatchable; see docs/CONFIG.md."}
