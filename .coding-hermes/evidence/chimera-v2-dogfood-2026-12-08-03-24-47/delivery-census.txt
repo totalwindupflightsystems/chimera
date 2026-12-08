@@ -1,0 +1,22 @@
+# delivery census, fire chimera-v2-dogfood-2026-12-08-03-24-47, generated 2026-12-08T03:33:01Z
+ticks API window fetched: GET /api/v1/ticks?limit=200 -> 200 rows (echo limit 200)
+lane rows for chimera-v2-dogfood in window: 13
+rows for THIS label: 1 (status running, spawned 2026-12-07T22:24:47-05:00) -> fire ordinal 1, no duplicate stand-down
+
+Prior deliveries in this bounded 200-tick snapshot (12 labels, chronological; current delivery excluded):
+  chimera-v2-dogfood-2026-12-07-23-59-21 status=completed outcome=dry_run completed_at=2026-12-07T19:08:05-05:00 commits=0 DRY_RUN-no-log-entry
+  chimera-v2-dogfood-2026-12-08-00-09-25 status=completed outcome=committed completed_at=2026-12-07T19:22:02-05:00 commits=4
+  chimera-v2-dogfood-2026-12-08-00-22-22 status=completed outcome=committed completed_at=2026-12-07T19:49:44-05:00 commits=2
+  chimera-v2-dogfood-2026-12-08-00-50-02 status=completed outcome=committed completed_at=2026-12-07T20:10:49-05:00 commits=10
+  chimera-v2-dogfood-2026-12-08-01-13-45 status=completed outcome=committed completed_at=2026-12-07T20:26:42-05:00 commits=2
+  chimera-v2-dogfood-2026-12-08-01-30-31 status=completed outcome=committed completed_at=2026-12-07T20:43:06-05:00 commits=3
+  chimera-v2-dogfood-2026-12-08-01-44-27 status=completed outcome=committed completed_at=2026-12-07T21:00:06-05:00 commits=2
+  chimera-v2-dogfood-2026-12-08-02-03-30 status=completed outcome=committed completed_at=2026-12-07T21:43:32-05:00 commits=6
+  chimera-v2-dogfood-2026-12-08-02-43-54 status=completed outcome=committed completed_at=2026-12-07T21:52:36-05:00 commits=2
+  chimera-v2-dogfood-2026-12-08-02-54-32 status=completed outcome=committed completed_at=2026-12-07T22:03:14-05:00 commits=3
+  chimera-v2-dogfood-2026-12-08-03-03-36 status=completed outcome=committed completed_at=2026-12-07T22:15:36-05:00 commits=6
+  chimera-v2-dogfood-2026-12-08-03-16-37 status=completed outcome=committed completed_at=2026-12-07T22:24:25-05:00 commits=2
+
+DISCLOSED: 1 of those deliveries ended outcome=dry_run (error=recovery_available)
+and left no dogfood-log entry: chimera-v2-dogfood-2026-12-07-23-59-21
+The bounded API snapshot contains 13 lane ticks including this fire. This is not a full historical census. Configured cooldown_s is 259200 seconds; cadence is a scheduler-plane observation, not a diagnosis.

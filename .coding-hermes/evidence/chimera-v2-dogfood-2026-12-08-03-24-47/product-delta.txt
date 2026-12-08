@@ -1,0 +1,16 @@
+# product delta, fire chimera-v2-dogfood-2026-12-08-03-24-47, generated 2026-12-08T03:33:01Z
+HEAD 8915b4d61a59d7c2ef53d452ee75495ca5f8b020
+HEAD...origin/main left/right divergence: 0	0
+
+git diff --stat 9a679a5..HEAD -- src/ scripts/ tests/ pyproject.toml Dockerfile Dockerfile.cas Makefile
+  -> (empty)
+
+git diff --stat ad919a58..HEAD -- src/ scripts/ tests/ pyproject.toml Dockerfile Dockerfile.cas Makefile
+  -> (empty)
+
+git diff --stat f708e92..HEAD -- src/ scripts/ tests/ pyproject.toml Dockerfile Dockerfile.cas Makefile
+  -> (empty)
+
+merge-base --is-ancestor 9a679a5 HEAD -> rc implies NOT-ancestor
+merge-base --is-ancestor ad919a5 HEAD -> rc implies ancestor
+merge-base --is-ancestor f708e92 HEAD -> rc implies ancestor

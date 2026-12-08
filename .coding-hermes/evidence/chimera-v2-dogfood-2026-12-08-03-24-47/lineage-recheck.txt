@@ -1,0 +1,38 @@
+# lineage pointer check at origin/main blob, fire chimera-v2-dogfood-2026-12-08-03-24-47, generated 2026-12-08T03:33:01Z
+board rows 517 / distinct ids 517 / duplicate ids 0
+status counts: {"blocked": 3, "complete": 461, "pending": 53}
+
+OK .coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/fixture.yaml
+OK .coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/metrics-final.txt
+OK .coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/probe_abandon.sh
+OK .coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/run34-results.txt
+OK .coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/stub-arrivals.jsonl
+OK .coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/stub_slow.py
+OK .coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/usage-section.md
+OK .coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/
+OK .coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/cli-cold.out
+OK .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/cold.json
+OK .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/server_curls.txt
+EXTRACTION ARTIFACT: trailing sentence punctuation incorrectly included; server_curls.txt without the final dot resolves at origin/main.
+OK .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/warm_live.json
+OK .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-03-30/battery-tally.txt
+
+lineage rows: 18; 13 distinct valid paths resolved; one extra trailing-period extraction artifact, not a missing path.
+CHIMERA-V2-REVIEW-011 status=pending worktree=None branch=None
+CHIMERA-V2-REVIEW-012 status=pending worktree=None branch=None
+DF-CHIMERA-V2-130 status=complete worktree=/home/kara/worktrees/chimera-v2-DF-CHIMERA-V2-130 branch=wt/DF-CHIMERA-V2-130
+DF-CHIMERA-V2-131 status=complete worktree=/home/kara/worktrees/chimera-v2-DF-CHIMERA-V2-131 branch=wt/DF-CHIMERA-V2-131
+DF-CHIMERA-V2-132 status=pending worktree=None branch=None
+DF-CHIMERA-V2-133 status=pending worktree=None branch=None
+DF-CHIMERA-V2-134 status=pending worktree=None branch=None
+DF-CHIMERA-V2-135 status=complete worktree=/home/kara/worktrees/chimera-v2-DF-CHIMERA-V2-135 branch=wt/DF-CHIMERA-V2-135
+DF-CHIMERA-V2-136 status=pending worktree=None branch=None
+DF-CHIMERA-V2-137 status=pending worktree=None branch=None
+DF-CHIMERA-V2-138 status=pending worktree=None branch=None
+DF-CHIMERA-V2-139 status=pending worktree=None branch=None
+DF-CHIMERA-V2-140 status=pending worktree=None branch=None
+DF-CHIMERA-V2-141 status=pending worktree=None branch=None
+DF-CHIMERA-V2-142 status=pending worktree=None branch=None
+DF-CHIMERA-V2-143 status=pending worktree=None branch=None
+QA-CHIMERA-V2-53 status=pending worktree=None branch=None
+SKIPPED-INSTALL-CHIMERA-V2-22 status=pending worktree=None branch=None

@@ -1,0 +1,16 @@
+# perf re-derivation, fire chimera-v2-dogfood-2026-12-08-03-24-47, generated 2026-12-08T03:33:01Z
+bundle .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22 committed-blob check:
+  origin/main:.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/warm_live.json exists rc=0
+  origin/main:.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/cold.json exists rc=0
+
+WARM (warm_live.json @ origin/main blob):
+  trace.total_duration_ms 147631  total_cost USD 0.012823
+  dispatch deepseek/deepseek-v4-flash latency_ms 3851
+  workers: worker model=hermes/glm-5.3-flash latency_ms=77478 tokens_input=45699
+  aggregator hermes/glm-5.3-flash latency_ms 66298
+
+COLD (cold.json @ origin/main blob):
+  trace.total_duration_ms 6772  dispatch deepseek/deepseek-v4-flash latency_ms 5674
+  answer excerpt: [stage aggregator (openrouter/qwen/qwen3.7-max) unavailable: openrouter/qwen/qwen3.7-max call failed: litellm.APIError: APIError: OpenrouterException - {"error":{"message":"Key limit exceeded (total l
+
+Historical warm run took 147.631 s. Provider stages dominate that trace, but no fresh successful cold/warm pair was measured in this tick. The prior cold sample failed and is not comparable to the successful warm sample. No new performance finding is established.
