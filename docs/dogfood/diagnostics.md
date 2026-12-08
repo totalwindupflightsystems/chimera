@@ -1484,3 +1484,37 @@ its probe request id, and the circuit breaker demonstrably self-heals selection 
 run that lost both template workers to the quota-dead lane was followed by a warm run
 that dispatched all three stages to zai with zero failures. Judge provider selection from
 two runs, never one.
+## Run 55 (2026-12-08, tick 06-46-18) — why the debate formation converges, and where its minute goes
+
+**How it works.** A preset formation is resolved at request time from the config's
+`formations:` block; `debate` expands to 2 generic workers → 2 aggregators (each
+receiving BOTH worker outputs) → a best_of_n merge. The dispatcher model that
+writes per-worker prompts (the `auto` path in the README sequence diagram) is NOT
+in this path: preset workers get a fixed template — `## User request\n<prompt>\n\n##
+Your assigned task\nYou are worker 'worker_N'. Solve the user's request as
+completely as you can.` — so two workers differ by their name token alone. Same
+model (the config's default worker tier), same 117-token input, and with no
+temperature spread in the preset the two completions agree: both workers opened
+with the byte-identical line "Decision: Stay on Docker Compose + Caddy". The
+aggregators then merged two near-identical texts and best_of_n picked one. The
+product did exactly what its config says; the surprise is that nothing in the
+docs says that's all it does (filed DF-CHIMERA-V2-159, plus the docs-topology
+drift DF-CHIMERA-V2-158, plus the -157 recurrence on docs/CONFIG.md:266 and
+docs/OPENAI_API.md:716).
+
+**The error we hit:** none on the happy path — the run was clean end to end
+(200s, zero worker_failures, zero degraded_reasons). The one negative arm
+(unknown formation) returned the documented 422 in 17 ms. The friction was
+interpretive: without the trace you cannot tell a real debate from agreement
+merging; with it, the two identical worker `response` openings and the
+name-only prompt diff are the proof.
+
+**The right way (v0.4.0):** audit a preset run from the response trace alone —
+per-stage `prompt` fields (are the tasks actually different?), per-stage
+`model` (is there model diversity?), worker `response` openings (did they
+converge?), and `latency_ms`/`cost` (where did the wall time go: this deploy
+spent ~21 s on parallel workers, ~22 s on parallel aggregators, 14.7 s on the
+merge — three serial inference layers of qwen3.7-max; flash-tier chains on the
+same product run ~2.2 s per stage, so the minute-scale wait is the deployed
+config's model tier, not product code). Evidence:
+`.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-46-18/`.

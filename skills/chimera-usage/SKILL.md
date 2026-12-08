@@ -1550,3 +1550,43 @@ inference on a fresh scratch install of HEAD.
 `real-use.md`, `customdag-arms.jsonl` (8 arms), error bodies E/C/D,
 `serve-log-custom-warnings.txt`, `install-and-teardown.txt`. Rows: DF-CHIMERA-V2-156
 (P2), DF-CHIMERA-V2-157 (P3). Report: `docs/dogfood/2026-12-08-062436-integration.md`.
+## Run 55 — preset-formation deliverable (tick chimera-v2-dogfood-2026-12-08-06-46-18, HEAD df60f40, live deploy f708e92)
+
+The one question no earlier run graded: is the MERGED ANSWER of a shipped preset
+actually good on a real question? Asked the deployed unit a genuine platform
+decision (Kubernetes vs Docker Compose for 4 engineers / 30 services / 3 servers)
+through `debate` and `quick-panel`. The deliverable IS good: a verdict, the three
+tradeoffs that matter at this scale, and an explicit "what would change the
+decision" list, in one call, with a fully itemized honest trace. Measured: debate
+58.7 s cold / 66.3 s warm ($0.069, 11615 tokens), quick-panel 47.6 s ($0.037).
+Negative arm clean: unknown formation → 422 documented exact string in 17 ms.
+
+- **`debate` is NOT an adversarial debate (DF-CHIMERA-V2-159).** Both workers get
+  the same generic prompt ("You are worker 'worker_N'. Solve the user's request…"
+  — diff of the two prompt fields is the name token ONLY, both 117 input tokens,
+  same model), so both returned the byte-identical Decision line and the merge
+  merged agreement with itself. Reach for `debate` when you want best-of-n
+  robustness, not opposing positions; for real diversity use quick-panel/panel
+  (multi-model workers) or a custom DAG with per-stage models.
+- **Docs describe a debate that is not shipped (DF-CHIMERA-V2-158).** README's
+  Formation Types mermaid says "Debate (3 workers + merge)" with split edges and
+  docs/CONFIG.md says workers: 3 + claude-sonnet aggregator; the shipped example
+  (chimera.yaml.example:45-50) and the live product run 2 workers with a full
+  fan-out. Configure from chimera.yaml.example / GET /v1/formations, not from
+  the README/CONFIG prose.
+- **claude-sonnet-4.6 in doc examples still bites (DF-CHIMERA-V2-157-R2).** Two
+  MORE doc surfaces cite it beyond owner row -157's population:
+  docs/CONFIG.md:266 (debate preset example) and docs/OPENAI_API.md:716
+  (formations example dict). Absent from the live 45-model catalog (measured
+  this run) and every shipped catalog. Take ids from GET /v1/models.
+- **Formation waits are config-tier, not product latency.** All heavy stages on
+  this deploy ran qwen3.7-max (~20 s per serial inference layer: workers →
+  aggregators → merge); flash-tier chains on the same product measured ~2.2 s
+  per stage (run 54). Read the trace's per-stage latency_ms/cost to see where a
+  slow call spent its time before blaming the product.
+
+**Materials.** `.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-46-18/` —
+`real-use.md`, `formations.json`, `delib-debate-cold.json`, `delib-debate-warm.json`,
+`delib-quickpanel-1.json`, `neg-unknown-formation.json`, `models-catalog.json`.
+Rows: DF-CHIMERA-V2-158 (P2), DF-CHIMERA-V2-159 (P2), DF-CHIMERA-V2-157-R2 (P3).
+Report: `docs/dogfood/2026-12-08-064618-integration.md`.

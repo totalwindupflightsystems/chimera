@@ -501,3 +501,101 @@ Records: DuckBrain key /dogfood/chimera-v2/2026-12-08-06-24-36 (namespace chimer
 
 2026-12-08 (run 54, custom-DAG surface) | verdict: PROMISING-BUT-ROUGH | promise unchanged: your DAG structure is used exactly, with zero dispatcher-model spend | changed the records only: filed DF-CHIMERA-V2-156 (every custom request warns unknown_formation — telemetry false positive) and DF-CHIMERA-V2-157 (docs custom-DAG example stage model absent from every shipped catalog)
 ch:trace row=DF-CHIMERA-V2-156 spec=docs/dogfood/2026-12-08-062436-integration.md evidence=.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-24-36 verdict=promising-but-rough record=duckbrain:chimera-v2:/dogfood/chimera-v2/2026-12-08-06-24-36 memory=duckbrain:chimera-v2:/dogfood/chimera-v2/2026-12-08-06-24-36 commit=ea5f4e0
+## 2026-12-08 — preset-formation deliverable walk: the answer is good, but the debate merges agreement with itself (run 55)
+
+Fire 20 of the lane today (19 prior fires 00:22–06:24, all completed; tick
+chimera-v2-dogfood-2026-12-08-06-46-18, first delivery, scheduler row running at
+spawn). Product tree unchanged since run 54's tested tree c848e10 (records-only
+delta to HEAD df60f40) and the live deploy (f708e92, chimera.service, up 20 h)
+carries src/ byte-identical to HEAD (f708e92..c848e10: zero commits touching
+src/, pyproject.toml, README.md, tests/) — so the walk graded the deployed unit
+as a real user on HEAD-equivalent code.
+
+Promise: "One API call. A team of models. One answer." Fresh surface (none of
+today's six prior walks graded it): a REAL decision question — Kubernetes vs
+Docker Compose for a 4-engineer / 30-service / 3-server team — through the
+shipped `debate` preset, with `quick-panel` as contrast, grading the merged
+answer and auditing trace contribution honesty. debate: 58.7 s cold / 66.3 s
+warm, $0.0685, 5 stages all qwen3.7-max, zero failures/degradation; quick-panel
+47.6 s, $0.037; unknown-formation negative arm → 422 exact documented string in
+17 ms. Time-to-first-success ~59 s (one call, no setup beyond the deployed key).
+
+Deliverable verdict: the ANSWER is genuinely good — verdict, the three
+tradeoffs that matter at this scale, an explicit what-would-change list, one
+call, fully itemized honest trace. But the debate MECHANISM adds nothing: the
+two worker prompts differ only in the name token (diff proof; both 117 input
+tokens, same model), both workers returned the byte-identical Decision line
+(`jq unique` = 1), so the aggregators merged agreement with itself. Five
+same-model calls ≈ $0.07 / ~60 s for what one call answers. Verdict:
+PROMISING-BUT-ROUGH — value real, the debate preset oversells what it does.
+
+Findings filed (rows verified pending on disk):
+- DF-CHIMERA-V2-158 (P2): docs describe a debate the shipped product does not
+  run — README mermaid "3 workers + merge" with split edges and CONFIG.md:261
+  workers:3 + claude-sonnet aggregator vs shipped example + live 2-worker full
+  fan-out.
+- DF-CHIMERA-V2-159 (P2): debate workers get the identical generic prompt →
+  converged verdicts; no adversarial diversity; undocumented that presets skip
+  dispatcher-written per-worker prompts.
+- DF-CHIMERA-V2-157-R2 (P3, recurrence — owner row DF-CHIMERA-V2-157 cited in
+  the row): claude-sonnet-4.6 also at docs/CONFIG.md:266 and
+  docs/OPENAI_API.md:716; absent from the live 45-model catalog (measured) and
+  every shipped catalog.
+
+Perf (Step 2b, quiet): headline op = POST /v1/deliberate end-to-end; debate
+58.7/66.3 s, quick-panel 47.6 s. Attribution: three serial qwen3.7-max inference
+layers (~21 s workers ∥, ~22 s aggregators ∥, 14.7 s merge) — the deployed
+config's model tier, not product code (flash chains ~2.2 s/stage on the same
+product, run 54). No PERF row — a row would send a worker to fix code that is
+not slow. A user does feel ~1 minute; the docs-cost gap is covered by
+DF-CHIMERA-V2-159's documentation clause.
+
+Install leg COVERED, not silent: c848e10..HEAD records-only; run 48/50/54
+battery evidence stands per the coverage rule; no battery launched, no SKIPPED
+row needed. No scratch server spawned this tick (live deploy used read-only for
+catalog, keyed writes only for the two deliberations; nothing to tear down).
+
+Board: FF to origin/main (df60f40) before minting (minter rule). The shared
+checkout carried the docs lane's stranded uncommitted rows DOC-44..47 + events
+3196-3199 (actor=foreman, 06:50-06:54Z); origin's df60f40 had independently
+landed its own event 3196 (ops audit, 06:57:22Z). Stashed → ff → popped →
+renumbered the stranded docs events 3196-3199 → 3197-3200 (unique ascending;
+tail 3195..3200; chronology drift disclosed in the commit message); origin's
+audit line kept. Pre-existing duplicate numeric event ids 3053/3187 are on
+origin already — legacy, untouched. Board census at filing: 544 rows / 544
+distinct (461 complete, 81 pending, 2 blocked; 537 + sibling DOC-44..47 + my
+three); boardctl validate RESULT: OK
+(406 warnings = pre-existing baseline, 0 errors, none naming the new rows).
+Sibling dirt from concurrent non-dogfood writers (pyproject.toml, uv.lock,
+tests/test_dev_extra_deps.py, reports/model_sync_weekly.md, .gitreins/tasks.yaml,
+waves/rescue/.vfs/roster residue) left untouched.
+
+Carrier disclosure: the rows and events did NOT land in my own commit — while
+this entry was being written, the docs lane committed its own closeout 818c990
+(DOC-44..47 + its events, adopting the working-tree renumbered event ids
+3197-3200) in this shared checkout, and the fleet harvester then committed
+419b914 (chore(board): harvest stranded board rows, SCHED-GAP-17041, fleet
+identity) carrying MY three rows (DF-CHIMERA-V2-158/-159/-157-R2) plus their
+task_created events byte-for-byte from the working tree; both are ancestors of
+origin/main (origin/main == 419b914 at last fetch). Verified post-landing:
+working tree board files byte-identical to HEAD (diff empty), numeric event ids
+unique except the pre-existing origin baseline 3053/3187, and the 544/544
+census above unchanged. My own commit below therefore carries only the
+knowledge artifacts (log, report, diagnostics, usage skill, evidence dir).
+
+Records: DuckBrain key /dogfood/chimera-v2/2026-12-08-06-46-18 (namespace
+chimera-v2, record 863d7424-eebe-4136-adc8-025740abe798), written and
+disk-read-back verified before this entry (CLI stale-build banner disclosed).
+Evidence: .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-46-18/
+(real-use.md, formations.json, delib-debate-cold.json, delib-debate-warm.json,
+delib-quickpanel-1.json, neg-unknown-formation.json, models-catalog.json).
+Report: docs/dogfood/2026-12-08-064618-integration.md. Usage skill:
+skills/chimera-usage/SKILL.md run-55 section. Diagnostics: run-55 section in
+docs/dogfood/diagnostics.md. Unverified clauses: warm-server "cold" label
+(live process up 20 h; provider chain not fresh), multi-provider debate behavior
+(deployed config pins qwen3.7-max everywhere), run-48/50 bunker teardown legs.
+
+2026-12-08 (run 55, preset-formation deliverable) | verdict: PROMISING-BUT-ROUGH | promise: one call, a team of models, one answer — the answer part is real, the team part is one model five times | filed DF-CHIMERA-V2-158 (docs debate topology vs shipped product), DF-CHIMERA-V2-159 (debate merges agreement with itself), DF-CHIMERA-V2-157-R2 (claude-sonnet-4.6 recurrence in CONFIG.md/OPENAI_API.md examples)
+ch:trace row=DF-CHIMERA-V2-158 spec=docs/dogfood/2026-12-08-064618-integration.md evidence=.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-46-18 verdict=promising-but-rough record=duckbrain:chimera-v2:/dogfood/chimera-v2/2026-12-08-06-46-18 commit=pending
+ch:trace row=DF-CHIMERA-V2-159 spec=docs/dogfood/2026-12-08-064618-integration.md evidence=.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-46-18 verdict=promising-but-rough record=duckbrain:chimera-v2:/dogfood/chimera-v2/2026-12-08-06-46-18 commit=pending
+ch:trace row=DF-CHIMERA-V2-157-R2 spec=docs/dogfood/2026-12-08-064618-integration.md evidence=.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-46-18 verdict=promising-but-rough record=duckbrain:chimera-v2:/dogfood/chimera-v2/2026-12-08-06-46-18 commit=pending owner=DF-CHIMERA-V2-157
