@@ -1,0 +1,350 @@
+chimera-v2 docs audit probe transcript — tick chimera-v2-docs-2026-12-08-05-28-17
+
+========================================================================
+### tip + delta since prior docs tip
+$ cd /home/kara/chimera-v2 && git rev-parse origin/main && git diff --stat 7bfc1b8..origin/main -- docs/ src/ tests/ CONTRIBUTING.md chimera.yaml.example pyproject.toml .github/
+0e8d5c330fb76dc0e90d6ffaa71411446165a0c1
+ docs/README.md                                |  2 +
+ docs/dogfood/2026-12-08-045624-integration.md | 99 +++++++++++++++++++++++++++
+ 2 files changed, 101 insertions(+)
+[exit 0]
+
+========================================================================
+### probe 1: board census, owner search, corpus absence, src emission sites
+$ python3 /home/kara/.hermes/stand-in/docs/chimera-v2/probe-05-28-17.py /home/kara/chimera-v2
+=== tip ===
+origin/main 0e8d5c330fb76dc0e90d6ffaa71411446165a0c1 rc 0
+
+=== open DOC/CH-TRACE rows ===
+('DOC-30', 'P4', 'pending', 'P4 — docs promise a /v1/health status value (unhealthy) the server never emits; config fai')
+('DOC-31', 'P5', 'pending', 'P5 — .github/PULL_REQUEST_TEMPLATE.md:26 relative link to CONTRIBUTING.md 404s in both ren')
+('DOC-32', 'P4', 'pending', 'P4 — three dead in-page anchors: docs/CONFIG.md:143 (lock heading slug) and docs/OPENAI_AP')
+('DOC-33', 'P4', 'pending', 'P4 — docs/INTEGRATION.md:118-119 claims GET /web/sessions returns 405; live probe at tip s')
+('DOC-34', 'P4', 'pending', 'P4 — CONTRIBUTING.md:19 claims ~2000 unit tests; the documented command collects 2439 at t')
+('DOC-35', 'P4', 'pending', 'P4 — docs/CONFIG.md server field table omits the shipped health_endpoint_budget_s key')
+('DOC-36', 'P4', 'pending', 'P4 — X-Chimera-Timeout request header has no home on the integrator REST reference')
+('DOC-37', 'P4', 'pending', "P4 — docs/REPO_LAYOUT.md 'Tracked root entries' table omits the tracked reports/ directory")
+('DOC-38', 'P4', 'pending', 'P4 — docs/CONFIG.md formations reference omits the shipped speed and quick-panel presets (')
+('CH-TRACE-001-R2', 'P4', 'pending', 'P4 - recurrence of CH-TRACE-001: 4 board markers carry prompt= under prunable /tmp (3 dead')
+('DOC-39', 'P4', 'pending', 'P4 — chimera.yaml.fleet (declared internal-topology config) is served by the public GitHub')
+('DOC-40', 'P4', 'pending', 'P4 — private values in public teaching surfaces: absolute home paths in 3 docs, internal h')
+open DOC-family count: 12
+
+=== owner search: OPENAI_API response-key mechanism (whole board) ===
+-- moderation: 0 rows
+-- service_tier: 0 rows
+-- system_fingerprint: 1 rows
+    ('DF-CHIMERA-V2-63', 'complete', 'P3 9router ds/ upstream appends a literal data: [DONE] line after non-')
+-- chimera_discarded_overrides: 0 rows
+-- aggregator_model: 7 rows
+    ('dogfood-lock-aggregator-silent-override', 'complete', 'P1 lock-aggregator-silent-override: request-level aggregator_model/dis')
+    ('DOC-19', 'complete', 'P4 — rot: the tracked .memory-bank/ context set is frozen at 2026-06-1')
+    ('DOC-22', 'complete', 'P4 — rot: specs/architecture.md teaches model ids and category keys th')
+    ('DF-CHIMERA-V2-120', 'complete', '[dogfood] one dead provider destroys the whole deliberation: 3 of 4 re')
+    ('DF-CHIMERA-V2-130', 'complete', '[P1] The live deployment cannot answer a single deliberation: deepseek')
+    ('DF-CHIMERA-V2-131', 'complete', "[P2] lock_aggregator=true makes a request's aggregator_model override ")
+-- OPENAI_API: 39 rows
+    ('CH-GAP-014', 'complete', 'P2 — README.md has zero links to 11 maintained docs/*.md files (CONFIG')
+    ('CH-GAP-030', 'complete', 'P1 — OpenAI-compat breach: `stream: true` is silently ignored — ChatCo')
+    ('CH-GAP-031', 'complete', 'P1 — Standard OpenAI params silently dropped: max_tokens / max_complet')
+    ('CH-GAP-038', 'complete', 'P1 — Code default server port is 8000 (src/chimera/config.py:128 `port')
+    ('DF-CHIMERA-V2-14', 'complete', '[dogfood:P2] CLI/UX rough edges: no --version, truncated tables, log i')
+    ('DF-CHIMERA-0911-3', 'complete', '[dogfood:P2] OpenAI drop-in semantics: chat/completions 404s on direct')
+
+=== reader-corpus absence probe: 4 response keys + aggregator_model ===
+moderation rc 0
+skills/chimera-usage/SKILL.md:1446:**Extra response keys not in `docs/OPENAI_API.md`:** `moderation`, `service_tier`,
+
+service_tier rc 0
+skills/chimera-usage/SKILL.md:1446:**Extra response keys not in `docs/OPENAI_API.md`:** `moderation`, `service_tier`,
+
+system_fingerprint rc 0
+skills/chimera-usage/SKILL.md:1447:`system_fingerprint`, `chimera_discarded_overrides` (0 doc hits each). The SDK tolerates them;
+
+chimera_discarded_overrides rc 0
+README.md:832:  body / `chimera_discarded_overrides` on the `POST /v1/chat/completions` body, plus
+docs/CONFIG.md:182:| `POST /v1/chat/completions` success | `chimera_discarded_overrides` (absent when nothing was discarded); the chat surface serves no `trace` body |
+skills/chimera-usage/SKILL.md:1441:`chimera_worker_failures` (per-stage provider errors) and `chimera_discarded_overrides` (named
+skills/chimera-usage/SKILL.md:1447:`system_fingerprint`, `chimera_discarded_overrides` (0 doc hits each). The SDK tolerates them;
+
+aggregator_model rc 0
+.memory-bank/active-context.md:61:`allowed_models`, `disallowed_models`, `dispatcher_model`, `aggregator_model`,
+.memory-bank/active-context.md:65:The merge role is the **aggregator** (`aggregator_model`, plus
+.memory-bank/active-context.md:67:merge model sets `aggregator_model`; there is no separate merge-role key
+.memory-bank/system-patterns.md:38:  `aggregator_model` overrides layer on top of a preset.
+CHANGELOG.md:43:- **Ordered merge fallback chain** (DF-CHIMERA-V2-120). `defaults.aggregator_fallbacks` and a per-formation `aggregator_fallbacks` list give the merge stage an ordered set of catalog models, and the engine walks it instead of retrying a single substitute: each entry is served, failed with its upstream error and class, or skipped for a recorded reason at zero provider latency. Real calls are bounded (4 per run), a quota-class failure demotes that account's entries rather than dropping its siblings, and omitting the key inherits the defaults while an explicit empty list disables the chain. This removes the retry tail that ended 3 of 4 measured runs at rc=2 after 83-187s with no answer while all three workers had already been billed; `trace.aggregator_model` names the model that actually served the merge (`null` when the stage degraded).
+CHANGELOG.md:48:- **A locked model no longer silently swallows a request's override** (DF-CHIMERA-V2-131). `lock_aggregator` / `lock_dispatcher` used to absorb `aggregator_model` / `dispatcher_model` with a 200 and no signal, so a caller whose configured aggregator was dead could not escape it through the API and a 502 named only the locked model. A first-class `discarded_overrides` field now carries a structured record (field, locked value, requested value) on both the success and the refusal surfaces — `NoHealthyCandidateError` / `LaneUnreachableError` included — through one shared clause builder, while the prose dispatch note and CLI output stay byte-identical.
+README.md:633:    "aggregator_model": "deepseek/deepseek-v4-flash",
+README.md:650:that actually served the merge in `trace.aggregator_model` (which can differ
+README.md:770:  `stage_models` / `worker_model` / `aggregator_model` override naming a model
+README.md:816:  "aggregator_model": "zai-coding-plan/glm-5.2",
+README.md:824:* `aggregator_model` — forces every aggregator/merge/audit stage.
+README.md:830:  (e.g. `override discarded: aggregator_model='X' ignored (lock_aggregator=true)`)
+docs/CONFIG.md:144:| `lock_aggregator` | `bool` | `false` | If `true`, aggregator/merge/audit stages keep their configured model: a request's `aggregator_model` is discarded (and reported — see below) |
+docs/CONFIG.md:158:| `lock_aggregator: true` | `aggregator_model` | every `aggregator` / `merge` / `audit` stage |
+docs/CONFIG.md:214:  and `trace.aggregator_model` names the model that actually answered, while
+docs/CONFIG.md:225:  per-request `aggregator_model` overrides, not resilience.
+docs/CONFIG.md:442:  `aggregator_model` behave exactly as documented and can force any catalog
+docs/CONFIG.md:923:override (`worker_model`, `stage_models`, `aggregator_model`) validate against
+docs/INTEGRATION.md:280:`allowed_models`, `dispatcher_model`, `aggregator_model`.
+docs/OPENAI_API.md:287:| `aggregator_model` | `string` | config | Override the aggregator model |
+docs/OPENAI_API.md:353:(`aggregator_model` / `stage_models`, or `worker_model` for every worker) or
+docs/OPENAI_API.md:484:**model name** inside `stage_models` (or `worker_model` / `aggregator_model`)
+docs/OPENAI_API.md:827:| 400 | FastAPI `detail` **string** | Unknown catalog model in `worker_model` / `aggregator_model` / `stage_models` |
+docs/OPENAI_API.md:898:`worker_model`, `aggregator_model`, `stage_models`, and `allowed_models` values
+docs/USAGE.md:285:`aggregator_model` naming the model that answered, but no `isError` (see
+docs/USAGE.md:685:- `aggregator_model` — the model that ACTUALLY served the merge (`null` when no
+docs/USAGE.md:704:  `trace.aggregator_model` naming the model that answered; the CLI prints a
+docs/releases/v0.3.0-notes.md:27:  defaults, an explicit empty list disables. `trace.aggregator_model` now names
+skills/chimera-usage/SKILL.md:180:   `aggregator_model` in the request and it will be ignored if config locks
+skills/chimera-usage/SKILL.md:720:schema-capable aggregator (`aggregator_model`).
+skills/chimera-usage/SKILL.md:1379:use `trace.request_id`. `trace.aggregator_model` names the model that actually served the
+skills/chimera-usage/SKILL.md:1440:**Who actually answered.** `trace.aggregator_model` does not exist on this surface; read
+specs/architecture.md:143:      "aggregator_model": "deepseek/deepseek-v4-flash",
+specs/web-ui.md:37:| `POST` | `/web/sessions/{id}/chat` | `{"answer", "trace", "turn_number", "mermaid"}` | Body: `prompt` (required), `formation` (default `auto`), optional `allowed_models`, `dispatcher_model`, `aggregator_model`. Past turns are injected as history; runs through the same rate limiter and request queue as `/v1/deliberate`. |
+specs/web-ui.md:123:  `dispatcher_model` and `aggregator_model`; the UI exposes only the
+
+CONTROL chimera_degraded_reasons in OPENAI_API.md rc 0 docs/OPENAI_API.md:11
+
+=== src emission sites for the 4 keys ===
+-- moderation rc 0
+(no hits)
+-- service_tier rc 0
+(no hits)
+-- system_fingerprint rc 0
+(no hits)
+-- chimera_discarded_overrides rc 0
+(no hits)
+
+=== docs/README.md new link target exists ===
+cat-file rc 0 
+
+=== does OPENAI_API.md claim trace.aggregator_model? ===
+aggregator_model all rc 0
+docs/CONFIG.md:144:| `lock_aggregator` | `bool` | `false` | If `true`, aggregator/merge/audit stages keep their configured model: a request's `aggregator_model` is discarded (and reported — see below) |
+docs/CONFIG.md:158:| `lock_aggregator: true` | `aggregator_model` | every `aggregator` / `merge` / `audit` stage |
+docs/CONFIG.md:214:  and `trace.aggregator_model` names the model that actually answered, while
+docs/CONFIG.md:225:  per-request `aggregator_model` overrides, not resilience.
+docs/CONFIG.md:442:  `aggregator_model` behave exactly as documented and can force any catalog
+docs/CONFIG.md:923:override (`worker_model`, `stage_models`, `aggregator_model`) validate against
+docs/INTEGRATION.md:280:`allowed_models`, `dispatcher_model`, `aggregator_model`.
+docs/OPENAI_API.md:287:| `aggregator_model` | `string` | config | Override the aggregator model |
+docs/OPENAI_API.md:353:(`aggregator_model` / `stage_models`, or `worker_model` for every worker) or
+docs/OPENAI_API.md:484:**model name** inside `stage_models` (or `worker_model` / `aggregator_model`)
+docs/OPENAI_API.md:827:| 400 | FastAPI `detail` **string** | Unknown catalog model in `worker_model` / `aggregator_model` / `stage_models` |
+docs/OPENAI_API.md:898:`worker_model`, `aggregator_model`, `stage_models`, and `allowed_models` values
+docs/USAGE.md:285:`aggregator_model` naming the model that answered, but no `isError` (see
+docs/USAGE.md:685:- `aggregator_model` — the model that ACTUALLY served the merge (`null` when no
+docs/USAGE.md:704:  `trace.aggregator_model` naming the model that answered; the CLI prints a
+docs/dogfood/2026-08-03-integration.md:15:| REST `POST /v1/deliberate` | 🔴 Broken | Same 200+error-string; `aggregator_model` override silently ignored |
+docs/dogfood/2026-08-03-integration.md:76:  `aggregator_model` overrides. Read the config before overriding.
+docs/dogfood/2026-11-20-run34-abandon-resume-integration.md:60:- `DF-CHIMERA-V2-131` **P2** — `lock_aggregator: true` silently swallows an `aggregator_model`
+docs/dogfood/2026-12-08-041650-integration.md:72:`--json` returned exactly one object with keys `aggregator_model, answer, answer_degraded,
+docs/dogfood/2026-12-08-045624-integration.md:87:DF-CHIMERA-V2-131 (lock swallows `aggregator_model`, now *surfaced* via `chimera_discarded_overrides`
+docs/dogfood/diagnostics.md:31:  over request `aggregator_model`), `default_aggregator:
+docs/dogfood/diagnostics.md:1285:Override arms (`dispatcher_model`/`aggregator_model` = `z-ai/glm-5`) → still 502 in 2.29s / 2.34s
+docs/dogfood/diagnostics.md:1453:`{stage, original, remapped, provider, reason}` on stderr, and `trace.aggregator_model`
+docs/releases/v0.3.0-notes.md:27:  defaults, an explicit empty list disables. `trace.aggregator_model` now names
+src/chimera/api/server.py:541:    aggregator_model: str | None = None  # Override aggregator
+src/chimera/api/server.py:574:    returned 200, and nothing in the body said the ``aggregator_model`` the
+src/chimera/api/server.py:696:    aggregator_model: str | None = None
+src/chimera/api/server.py:1059:        aggregator_model=body.aggregator_model,
+src/chimera/api/server.py:1107:        # aggregator_model it sent was ignored by lock_aggregator.
+src/chimera/api/server.py:1370:        aggregator_model=body.aggregator_model,
+src/chimera/api/server.py:1472:        # learns its aggregator_model was ignored instead of silently getting
+src/chimera/cli/main.py:428:            f"the merge was served by fallback '{getattr(result.trace, 'aggregator_model', None)}' "
+src/chimera/cli/main.py:500:        "aggregator_model": getattr(getattr(result, "trace", None), "aggregator_model", None),
+src/chimera/config.py:144:    (``trace.aggregator_model``) plus why every earlier entry was skipped
+src/chimera/config.py:154:    per-request ``aggregator_model`` overrides, not resilience.  An empty list
+src/chimera/config.py:394:    aggregator_model: str | None = None  # Force aggregator model
+src/chimera/config.py:440:    ``dispatcher_model`` / ``aggregator_model``) remain authoritative.
+src/chimera/dispatcher.py:211:    """The request field that was ignored: ``aggregator_model`` or
+src/chimera/dispatcher.py:221:    fragment, e.g. ``override discarded: aggregator_model='X' ignored
+src/chimera/dispatcher.py:340:    aggregator_models = _resolve_aggregator_models(preset, config)
+src/chimera/dispatcher.py:342:    for i, jm in enumerate(aggregator_models):
+src/chimera/dispatcher.py:412:def _resolve_aggregator_models(preset: FormationPreset, config: ChimeraConfig) -> list[str]:
+src/chimera/engine.py:194:    stage, which is why ``trace.aggregator_model`` stays ``null`` for one
+src/chimera/engine.py:341:    aggregator_model: str | None = None
+src/chimera/engine.py:383:    answer is usable and :attr:`trace.aggregator_model` names the model that
+src/chimera/engine.py:1210:    * ``aggregator_model`` forces every aggregator/merge/audit stage — unless
+src/chimera/engine.py:1228:    if overrides.aggregator_model:
+src/chimera/engine.py:1232:                    field="aggregator_model",
+src/chimera/engine.py:1233:                    requested=overrides.aggregator_model,
+src/chimera/engine.py:1238:            apply_aggregator = overrides.aggregator_model
+src/chimera/engine.py:1251:        ("aggregator_model", apply_aggregator),
+src/chimera/engine.py:1532:        # aggregator_model override also applies to an injected stage.
+src/chimera/engine.py:1701:        #     ``trace.aggregator_model``; the run exits 0.
+src/chimera/engine.py:2555:            # ``trace.aggregator_model`` set) from a placeholder one.
+src/chimera/engine.py:2995:        # placeholder — no model served it — so ``aggregator_model`` stays None
+src/chimera/engine.py:2998:        aggregator_model = (
+src/chimera/engine.py:3034:            aggregator_model=aggregator_model,
+src/chimera/mcp/server.py:237:            payload["aggregator_model"] = getattr(getattr(result, "trace", None), "aggregator_model", None)
+src/chimera/web/routes.py:110:    aggregator_model: str | None = None
+src/chimera/web/routes.py:382:            aggregator_model=body.aggregator_model,
+src/chimera/web/routes.py:454:        aggregator_model = ""
+src/chimera/web/routes.py:457:                aggregator_model = s.get("model", "")
+src/chimera/web/routes.py:474:            aggregator_model=aggregator_model,
+src/chimera/web/routes.py:567:                "aggregator_model": t.aggregator_model,
+src/chimera/web/session.py:27:    aggregator_model: str = ""
+src/chimera/web/session.py:38:            f"workers=[{workers}], aggregator={self.aggregator_model}\n"
+src/chimera/web/static/index.html:1100:  if (aggModel) body.aggregator_model = aggModel;
+
+[exit 0]
+
+========================================================================
+### probe 2: live re-verification of open rows
+$ python3 /home/kara/.hermes/stand-in/docs/chimera-v2/probe2-05-28-17.py
+=== DOC-33: live GET /web/sessions on running service ===
+http_status 404 b'{"detail":"Not found"}'
+
+=== DOC-33 doc claim still present ===
+rc 0
+111:| `POST` | `/web/sessions` | Create a session (multi-turn, session-scoped deliberation) |
+112:| `GET` | `/web/sessions/{id}` | Session history: `turn_count` + per-turn prompt, answer, models, tokens, cost |
+113:| `POST` | `/web/sessions/{id}/chat` | Run a deliberation inside the session (body field: **`prompt`**); past turns are injected as history |
+114:| `DELETE` | `/web/sessions/{id}` | Delete a session (204 on deleted, 404 on unknown id) |
+118:`/web/sessions` is **POST-only** — a `GET /web/sessions` listing does not
+
+=== CH-TRACE-001-R2: /tmp brief paths ===
+/tmp/brief-DOC-25.txt EXISTS
+/tmp/brief-DOC-26.txt EXISTS
+/tmp/brief-DOC-27.txt MISSING
+/tmp/brief-DOC-28.txt MISSING
+
+=== DOC-39: public mirror chimera.yaml.fleet ===
+http_status 200 bytes 84532
+  1: api_keys:
+  2:   deepseek: ${DEEPSEEK_API_KEY}
+  3:   openrouter: ${OPENROUTER_API_KEY}
+  4:   openai: ${OPENAI_API_KEY}
+  5:   xai: ${XAI_API_KEY}
+  6:   zai: ${ZAI_API_KEY}
+  7:   anthropic: ${ANTHROPIC_API_KEY}
+  8:   google: ${GEMINI_API_KEY}
+  9: defaults:
+  10:   dispatcher: deepseek/deepseek-v4-flash
+
+=== DOC-40: /home/ and internal-port tokens in changed SKILL.md + corpus ===
+SKILL /home/ rc 0 count: 0
+corpus /home/ rc 0
+AGENTS.md:2
+docs/LITELLM_PIN.md:1
+docs/traceability-doctrine.md:1
+SKILL internal-topo rc 0
+745:9router (:20128) through all four entry points — everything below was
+759:  router9: {base_url: http://myhost:20128/v1, api_key_env: ROUTER9_API_KEY}
+1039:  still writes an 83,677-byte operator config (master001:20128, 42 models) because the
+new-section private-value scan rc 1
+(clean)
+
+=== DOC-32: CONFIG.md lock anchor ===
+CONFIG.md:143 -> | `lock_dispatcher` | `bool` | `false` | If `true`, the dispatcher role keeps its configured model: a request's `dispatcher_model` is discarded (and reported — see [`lock_dispatcher` / `lock_aggregator`](#lock_dispatcher--lock_aggregator-what-a-locked-config-absorbs)) |
+lock headings: 6:151:### `lock_dispatcher` / `lock_aggregator` — what a locked config absorbs
+18:491:### Blocked-models state file
+
+=== residue sweep (foreman closeout tokens in reader corpus) ===
+residue rc 1
+(zero hits)
+
+=== marker-form census reader md ===
+files with marker-ish row= rc 0
+docs/dogfood/2026-10-26-run27-integration.md
+docs/dogfood/2026-11-20-run34-abandon-resume-integration.md
+docs/traceability-doctrine.md
+
+=== re-triage scan: open P1-P3 rows ===
+DOC-CANDIDATE: QA-CHIMERA-V2-DOCS-1 P3 [P3] chimera-v2-docs battery evidence missing — the filed run is permanently unc
+DOC-CANDIDATE: DF-CHIMERA-V2-112 P3 [observability] SSE stream connection lifetime lands in the shared request-durat
+DOC-CANDIDATE: QA-CHIMERA-V2-47 P2 [qa] three install-leg cell verdicts contradict their own logs: chaos-shutdown s
+DOC-CANDIDATE: QA-CHIMERA-V2-48 P3 [qa] docker-deploy is ungradable on a shared bunker host: the compose stack publ
+DOC-CANDIDATE: DF-CHIMERA-V2-125 P2 [P2] The documented deployment (docker compose up -d -> prod Dockerfile -> PyPI)
+DOC-CANDIDATE: DF-CHIMERA-V2-134 P3 [P3] A stale deployment is invisible: /v1/health prints details.commit but nothi
+DOC-CANDIDATE: DF-CHIMERA-V2-137 P2 P2 — README quickstart's first command takes 79 s (default auto formation); the 
+DOC-CANDIDATE: CHIMERA-V2-REVIEW-011 P2 Documented strict pytest command aborts before collection on pytest-asyncio warn
+DOC-CANDIDATE: DF-CHIMERA-V2-148 P2 [dogfood] the embedded-library failure contract is undocumented — `deliberate()`
+DOC-CANDIDATE: DF-CHIMERA-V2-149 P3 [dogfood] the library per-call controls (`DeliberationOverrides`: max_tokens, ti
+open P1-P3 total: 49
+[exit 0]
+
+========================================================================
+### chat route response_model binding
+$ grep -n -A7 '"/v1/chat/completions",' /home/kara/chimera-v2/src/chimera/api/server.py | head -12
+1957:        "/v1/chat/completions",
+1958-        response_model=ChatCompletionResponse,
+1959-        # DF-CHIMERA-V2-53: `chimera_format_negotiation` must be ABSENT (not
+1960-        # explicit null) when the format was honored, so existing drop-in
+1961-        # clients see a byte-identical response shape.
+1962-        response_model_exclude_none=True,
+1963-    )
+1964-    async def chat_completions(
+[exit 0]
+
+========================================================================
+### response model field set
+$ grep -nE '^    (id|object|created|model|choices|usage|chimera_[a-z_]+):' /home/kara/chimera-v2/src/chimera/api/server.py | sed -n '1,20p'
+683:    model: str = Field("auto", min_length=1)
+730:    id: str
+731:    object: str = "chat.completion"
+732:    created: int
+733:    model: str
+734:    choices: list[ChatChoice]
+735:    usage: ChatUsage
+736:    chimera_format_negotiation: dict[str, Any] | None = None
+745:    chimera_degraded_reasons: list[str] = Field(default_factory=list)
+769:    chimera_worker_failures: list[WorkerFailure] | None = None
+782:    chimera_discarded_overrides: list[DiscardedOverride] | None = None
+[exit 0]
+
+========================================================================
+### chimera_discarded_overrides emission
+$ grep -n 'chimera_discarded_overrides' /home/kara/chimera-v2/src/chimera/api/server.py
+782:    chimera_discarded_overrides: list[DiscardedOverride] | None = None
+1474:        chimera_discarded_overrides=list(trace.discarded_overrides) or None,
+[exit 0]
+
+========================================================================
+### SKILL.md claim lines
+$ sed -n '1444,1449p' /home/kara/chimera-v2/skills/chimera-usage/SKILL.md
+so a server started at the default `log_level: warning` has no audit trail of either.
+
+**Extra response keys not in `docs/OPENAI_API.md`:** `moderation`, `service_tier`,
+`system_fingerprint`, `chimera_discarded_overrides` (0 doc hits each). The SDK tolerates them;
+a strict allow-list client will not.
+
+[exit 0]
+
+========================================================================
+### dogfood probe measured keys via SDK model_dump
+$ sed -n '37,47p' /home/kara/chimera-v2/.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/probe_format_removed.py
+b = resp.model_dump()
+content = b["choices"][0]["message"]["content"] or ""
+try:
+    parsed = json.loads(content)
+except Exception:
+    parsed = "<<NOT JSON>>"
+emit(arm="C1-format-removed", ms=ms, top_keys=sorted(b.keys()),
+     format_negotiation=b.get("chimera_format_negotiation", "<<ABSENT>>"),
+     canary_present=(isinstance(parsed, dict) and parsed.get("canary") == CANARY),
+     finish_reason=b["choices"][0].get("finish_reason"),
+     content_len=len(content), content_head=content[:200])
+[exit 0]
+
+========================================================================
+### live witness: top_keys captured from the running service
+$ head -c 400 /home/kara/chimera-v2/.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-56-24/c1.jsonl
+{"arm": "C1-format-removed", "ms": 10629.0, "top_keys": ["chimera_degraded_reasons", "chimera_discarded_overrides", "chimera_worker_failures", "choices", "created", "id", "model", "moderation", "object", "service_tier", "system_fingerprint", "usage"], "format_negotiation": "<<ABSENT>>", "canary_present": false, "finish_reason": "stop", "content_len": 1406, "content_head": "## Incident Classificati[exit 0]
+
+========================================================================
+### OPENAI_API.md control + absence
+$ cd /home/kara/chimera-v2 && grep -c 'chimera_discarded_overrides' docs/OPENAI_API.md; echo rc=$?; grep -c 'chimera_degraded_reasons' docs/OPENAI_API.md
+0
+rc=1
+11
+[exit 0]
+
+========================================================================
+### id mint
+$ python3 /home/kara/.hermes/scripts/board_next_id.py /home/kara/chimera-v2/.coding-hermes/board/tasks.jsonl DOC --count 2
+DOC-41
+DOC-42
+[exit 0]
