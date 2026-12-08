@@ -1,0 +1,6 @@
+capture_time_utc: 2026-12-08T02:50:10Z
+GET :8765/health -> {"status":"alive","uptime_models":45,"commit":"f708e92","version":"0.4.0"}
+git merge-base --is-ancestor f708e92 HEAD -> exit 0 (f708e92 IS an ancestor)
+git diff --stat 9a679a5..HEAD -- src/ scripts/ tests/ pyproject.toml Dockerfile Makefile Dockerfile.cas -> EMPTY
+=> CODE-CURRENT by material-path rule; no reload owed.
+DF-CHIMERA-V2-134 stale-deploy premise satisfied again; row untouched, receipt = evidence.

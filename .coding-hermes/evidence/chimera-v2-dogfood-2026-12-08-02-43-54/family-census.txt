@@ -1,0 +1,12 @@
+Projects: GET /api/v1/projects?limit=1000 -> echoed limit 500, total 743 (page1 500 rows); page2 offset=500 -> 243 rows; 500+243=743 = total, coverage complete.
+chimera family lanes (page 1): all 8 ENABLED, disabled_at empty, disabled_by empty:
+chimera-v2-docs (604800, cooldown) / chimera-v2-dogfood (259200, cooldown) / chimera-v2-foreman (3600, tasks) / chimera-v2-ops (86400) / chimera-v2-perf (604800) / chimera-v2-pm (86400, cooldown) / chimera-v2-qa (43200, cooldown) / chimera-v2-readme (604800, cooldown)
+=> no park; governing foreman lane alive on tasks admission.
+
+Tick rows (GET /api/v1/ticks?limit=1000 -> count 1000):
+chimera-v2-dogfood ticks in window: 12 rows.
+- chimera-v2-dogfood-2026-12-08-02-43-54 status=running spawned 2026-12-07T21:43:54-05:00 completed=""  <- THIS FIRE
+- 02-03-30 completed outcome=committed (spawned 21:03:30, finished 21:43:32)
+- 01-44-27 completed committed; 01-30-31 completed committed; 01-13-45 completed committed; 00-50-02 completed committed; 00-22-22 completed committed; 00-09-25 completed committed; 23-59-21/23-37-39/23-29-13 completed dry_run error=recovery_available; 22-57-39 completed committed.
+Dispatch census for THIS tick: 1 turn_context, 0 inbound (re-fire-census.py + manual grep agree). Fire ordinal 1.
+Cadence (scheduler-plane fact, not a product finding): 12th delivery tonight vs cooldown_s 259200; previous tick completed 22 s before this one spawned.

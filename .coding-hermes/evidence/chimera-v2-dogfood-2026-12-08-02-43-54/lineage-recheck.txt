@@ -1,0 +1,42 @@
+Lineage rows re-derived from COMMITTED blob `git show HEAD:.coding-hermes/board/tasks.jsonl` (never the working copy; HEAD=origin/main 0/0):
+
+Board census: 515 rows; statuses: 461 complete / 52 pending / 2 blocked; duplicate task ids: NONE.
+events.jsonl at committed tip: 1403 events; pre-existing duplicate event ids: 3053 and null (legacy, untouched; none minted this fire).
+
+Lineage rows (id, status, worktree, branch):
+DF-CHIMERA-V2-134 pending null null
+DF-CHIMERA-V2-136 pending null null
+DF-CHIMERA-V2-137 pending null null
+DF-CHIMERA-V2-138 pending null null
+DF-CHIMERA-V2-139 pending null null
+DF-CHIMERA-V2-140 pending null null
+DF-CHIMERA-V2-141 pending null null
+DF-CHIMERA-V2-142 pending null null
+DF-CHIMERA-V2-143 pending null null
+SKIPPED-INSTALL-CHIMERA-V2-22 pending null null
+QA-CHIMERA-V2-53 pending null null
+CHIMERA-V2-REVIEW-011 pending null null
+DF-CHIMERA-V2-135 complete /home/kara/worktrees/chimera-v2-DF-CHIMERA-V2-135 wt/DF-CHIMERA-V2-135
+
+New sibling-lane pending rows since run 41's tip (not this lane's): DOC-35, DOC-36 (created 2026-12-08T02:30Z), CHIMERA-V2-REVIEW-012 (02:05:36Z).
+
+Evidence pointer resolution (git cat-file -e HEAD:<path>) across all cites extracted from the lineage rows:
+OK .coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/run34-results.txt  (DF-CHIMERA-V2-134)
+OK .coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/usage-section.md  (DF-CHIMERA-V2-135)
+OK .coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/cli-cold.out  (DF-CHIMERA-V2-136, -137)
+OK .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/cold.json  (DF-CHIMERA-V2-138)
+OK .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/warm_live.json  (DF-CHIMERA-V2-139, -140)
+OK .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/server_curls.txt  (DF-CHIMERA-V2-141, -142, -143)
+OK .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-03-30/battery-tally.txt  (QA-CHIMERA-V2-53)
+OK tests/test_health_identity.py / tests/test_docs_index.py / tests/test_board_jsonl_integrity.py  (AC anchors)
+OK docs/CONFIG.md / docs/README.md / src/chimera/config.py / scripts/check_docs_index.sh  (AC anchors)
+OK docs/dogfood/2026-12-07-232913-mcp-consumer.md / docs/dogfood/2026-12-08-integration.md
+=> 16/16 RESOLVE at HEAD, 0 dead.
+
+AC-pin decay check: product-path diff `git diff --stat 9a679a5..HEAD -- src/ scripts/ tests/ pyproject.toml Dockerfile Makefile Dockerfile.cas` is EMPTY, so every code anchor holds by tree identity; anchor files all exist in the committed tree.
+
+Perf re-derivation from committed bundle (NOT inherited from prose):
+git show HEAD:.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/warm_live.json | jq '{dur: .trace.total_duration_ms, cost: .trace.total_cost, dispatch_ms: .trace.dispatch.latency_ms, stages: [.trace.stages[] | {id, latency_ms}]}'
+=> dur 147631, cost 0.012823 USD, dispatch 3851 ms, stages 77478 + 66298 ms (worker_1 + aggregator). /usr/bin/time wall 2:28.94 (warm_live.stderr.log) matches.
+git show .../cold.json => dispatch_ms 5674 (+1.8 s vs warm 3851); trace answer_error = openrouter key limit 403 ($50.19 of $50.00) -> cold wall = DF-CHIMERA-V2-138 failure path, not comparable to warm wall.
+Product overhead ~1.3 s; run-34 stub floor <=0.55 s. NO PERF row (all felt latency = provider inference; product code unchanged by tree identity).
