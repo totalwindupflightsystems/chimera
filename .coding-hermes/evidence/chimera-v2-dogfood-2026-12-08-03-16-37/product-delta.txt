@@ -1,0 +1,21 @@
+# product delta — tick chimera-v2-dogfood-2026-12-08-03-16-37
+$ cd /home/kara/chimera-v2 && git fetch origin
+$ git rev-list --left-right --count HEAD...origin/main
+0	0
+$ git rev-parse origin/main
+64c2b8fcd36e75b845adab3d2d638a4c97e4d625
+
+$ git diff --stat 9a679a5..HEAD -- src/ scripts/ tests/ pyproject.toml Dockerfile Dockerfile.cas Makefile
+(empty output — byte-stable vs run 37 graded tree)
+
+$ git diff --stat ad919a58..HEAD -- src/ scripts/ tests/ pyproject.toml Dockerfile Dockerfile.cas Makefile
+(empty output — byte-stable vs run 41 battery tested_sha, install coverage holds)
+
+$ git merge-base --is-ancestor f708e921182e54e712a9b6f9720488e33e3dc74f HEAD; echo rc=$?
+rc=0
+
+$ git status --short | wc -l
+12   (5 modified: .gitreins/tasks.yaml, pyproject.toml, reports/model_sync_weekly.md,
+       tests/test_dev_extra_deps.py, uv.lock; 7 untracked: waves json, .gitreins
+       rescued-/review-state/verdicts residue, roster/ — non-dogfood concurrent-writer
+       dirt, untouched by this lane)

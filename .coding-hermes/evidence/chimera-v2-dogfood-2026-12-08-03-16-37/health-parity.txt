@@ -1,0 +1,7 @@
+# live deploy parity — tick chimera-v2-dogfood-2026-12-08-03-16-37
+$ curl -s -m 5 http://127.0.0.1:8765/health
+{"status":"alive","uptime_models":45,"commit":"f708e92","version":"0.4.0"}
+$ git merge-base --is-ancestor f708e921182e54e712a9b6f9720488e33e3dc74f HEAD; echo rc=$?
+rc=0
+material diff f708e92..HEAD over src/ scripts/ tests/ pyproject.toml Dockerfile Dockerfile.cas Makefile: EMPTY
+=> deploy CODE-CURRENT by the material-path rule; DF-CHIMERA-V2-134 stale-deploy premise satisfied again

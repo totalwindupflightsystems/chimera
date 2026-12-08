@@ -1,0 +1,28 @@
+# lineage recheck — tick chimera-v2-dogfood-2026-12-08-03-16-37
+Board read from the COMMITTED blob: git show origin/main:.coding-hermes/board/tasks.jsonl
+
+census: rows=516 status_counts={blocked:3, complete:461, pending:52} dup_ids=[]
+legacy events.jsonl duplicate id 3053 (x2): pre-existing, never minted by this lane
+row movement since run 44's census (515): DOC-37 (docs lane) landed between reads
+
+lineage rows (jq select(.id==...) per row):
+DF-CHIMERA-V2-134 status=pending worktree=null branch=null
+DF-CHIMERA-V2-135 status=complete worktree=/home/kara/worktrees/chimera-v2-DF-CHIMERA-V2-135 branch=wt/DF-CHIMERA-V2-135
+DF-CHIMERA-V2-136 status=pending worktree=null branch=null
+DF-CHIMERA-V2-137 status=pending worktree=null branch=null
+DF-CHIMERA-V2-138 status=pending worktree=null branch=null
+DF-CHIMERA-V2-139 status=pending worktree=null branch=null
+DF-CHIMERA-V2-140 status=pending worktree=null branch=null
+DF-CHIMERA-V2-141 status=pending worktree=null branch=null
+DF-CHIMERA-V2-142 status=pending worktree=null branch=null
+DF-CHIMERA-V2-143 status=pending worktree=null branch=null
+SKIPPED-INSTALL-CHIMERA-V2-22 status=pending worktree=null branch=null
+QA-CHIMERA-V2-53 status=pending worktree=null branch=null
+CHIMERA-V2-REVIEW-011 status=pending worktree=null branch=null
+CHIMERA-V2-REVIEW-012 status=pending worktree=null branch=null
+
+evidence pointer spot-check (git cat-file -e origin/main:<path>): ok=4 dead=0
+docs/dogfood/2026-12-08-integration.md
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-03-30/battery-tally.txt
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/warm_live.json
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/cold.json

@@ -1,0 +1,10 @@
+# delivery census — tick chimera-v2-dogfood-2026-12-08-03-16-37
+Source: GET http://127.0.0.1:9090/api/v1/ticks?limit=1000 (jq select(.project_name=="chimera-v2-dogfood"))
+15 lane rows in the fetched window; exactly 1 row for this tick label:
+  {"id":"chimera-v2-dogfood-2026-12-08-03-16-37","status":"completed","spawned_at":"2026-12-07T22:16:37-05:00"}
+=> fire ordinal 1 of this label; no duplicate delivery stand-down needed beyond its own precedents.
+agent.log turn_context lines matching the label: 1 (2026-12-07 22:16:44,517).
+
+Tonight's cadence (13 labels): 22:57:39, 00:22:22, 00:50:02, 01:13:45, 01:30:31, 01:44:27,
+02:03:30, 02:43:54, 02:54:32, 03:03:36, 03:16:37 (this fire) — against configured cooldown_s 259200.
+Prior fires' runs 38-44 completed records-only provenance closes; runs 36/37/41 completed fresh arms.
