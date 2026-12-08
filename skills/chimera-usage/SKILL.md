@@ -1485,3 +1485,31 @@ settled), `webchat-cold/warm.json`, `session-final.json`, `formations.json`,
 `metrics.txt`, `ui-defect-raw-mermaid.png`. Rows: `DF-CHIMERA-V2-152` (P1),
 `DF-CHIMERA-V2-153` (P3), `DF-CHIMERA-V2-154` (P3, README health semantics vs
 operations.md).
+
+## Run 53 (2026-12-08) — the native REST multi-endpoint workflow, and the session store that dies on restart
+
+- **Native `/v1/deliberate` is the best-behaved surface in the product.** Unknown
+  formation → 422 naming the formation; unknown model in `allowed_models` → **400 in
+  1.4 ms with the repair in the message** ("must be declared in the `models:` catalog
+  section of chimera.yaml… see docs/CONFIG.md") — unlike the CLI preset path (DF-146)
+  the REST surface never enters provider work with a bad id. Missing prompt → 422 FastAPI
+  detail array exactly as documented.
+- **The circuit breaker is real and self-heals the template config.** Cold run: both
+  `simple` workers failed on quota-dead deepseek (honest `worker_failures` + placeholder
+  stage responses, zai aggregator answered alone); warm run: all three stages went zai and
+  succeeded. If your first run degrades, the second one usually does not — do not judge
+  selection from one sample.
+- **Sessions do not survive a restart (DF-CHIMERA-V2-155).** `POST /web/sessions` → chat
+  turns (history injection verified: turn 2 accurately summarized turn 1) → everything
+  lost after a server restart with a bare 404 indistinguishable from a typo. The code
+  knows (`src/chimera/web/session.py:100-111`, "sessions live for the lifetime of the
+  server process") but no user doc says it — INTEGRATION.md's State model section
+  documents in-memory state only for rate-limit buckets and circuit breakers. Plan for
+  restarts to drop all `/web/sessions` state in v0.4.0.
+- Wall − trace ≤ 40 ms on two deliberations (12.12 s / 15.44 s wall): product overhead ≈ 0,
+  provider inference is the felt wait, as in every run since 47.
+
+**Materials.** `.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-01-13/` —
+`real-use.md` narrative, arm-a (catalogs), arm-b/b2 (cold/warm deliberate), arm-c1..c3
+(error contracts), arm-d1..d5 (session lifecycle incl. post-restart 404), arm-e metrics,
+arm-f settled health. Row: `DF-CHIMERA-V2-155` (P2).

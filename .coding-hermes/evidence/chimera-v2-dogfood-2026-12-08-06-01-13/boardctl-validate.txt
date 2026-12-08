@@ -1,0 +1,414 @@
+board: /home/kara/chimera-v2/.coding-hermes/board (topology A)
+rows: 535 tasks, 1431 events, 3 fixtures, header parsed
+key uniformity: 423/535 rows carry only canon keys; drift 112 row(s): _pass_criteria(11), acceptance(52), acceptance_gate(1), added(1), annotated_at(1), capability(1), close_evidence(1), created(4), criteria(12), criterion(2), decision(1), events(2), files_in_scope(2), foreman_verification(1), measurements(1), notes(11), pass_criteria(3), pm_evidence(9), previous_blocked_reason(2), previous_status(4), reader(3), renumbered_from(2), resolution(7), summary(1), superseded_ids(1), surface(3), verdict(1), witness(2) — 34 fixable by 'boardctl update <id> --normalize'; 18 more by 'boardctl update <id> --normalize --drop-conflicting-alias' (drops the legacy alias key; the canonical key's value survives)
+[warn] tasks.jsonl line 2 (task BOARD-V2): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 5 (task CH-GAP-003): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 6 (task CH-GAP-005): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 7 (task JSONL-NORM-001): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 8 (task NEVER-DONE): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 9 (task dogfood-custom-dag-code-fence): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 10 (task dogfood-dispatcher-malformed-dag-fallback): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 11 (task dogfood-error-200-as-success): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 12 (task dogfood-health-lies): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 13 (task dogfood-http-server-no-creds): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 14 (task dogfood-lock-aggregator-silent-override): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 15 (task dogfood-model-guardrail-404): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 16 (task dogfood-version-drift): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 17 (task CH-GAP-006): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 19 (task CH-GAP-008): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 20 (task CH-GAP-009): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 21 (task CH-GAP-010): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 22 (task CH-GAP-011): title carries "P1" but priority is "P2" — the priority field wins; rewrite the title with 'boardctl update CH-GAP-011 --title', or fix the field with 'boardctl update CH-GAP-011 --priority <Pn>', or re-file the row with 'boardctl create --id CH-GAP-011 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 22 (task CH-GAP-011): title carries "P1" but priority is "P2" — the priority field wins; rewrite the title with 'boardctl update CH-GAP-011 --title', or fix the field with 'boardctl update CH-GAP-011 --priority <Pn>', or re-file the row with 'boardctl create --id CH-GAP-011 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 22 (task CH-GAP-011): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 23 (task CH-GAP-012): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 36 (task CH-GAP-025): title carries "P0" but priority is "P1" — the priority field wins; rewrite the title with 'boardctl update CH-GAP-025 --title', or fix the field with 'boardctl update CH-GAP-025 --priority <Pn>', or re-file the row with 'boardctl create --id CH-GAP-025 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 36 (task CH-GAP-025): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 37 (task CH-GAP-026): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 38 (task CH-GAP-027): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 39 (task CH-GAP-028): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 40 (task CH-GAP-029): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 43 (task CH-GAP-032): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 44 (task CH-GAP-033): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 47 (task CH-GAP-034): key(s) {_pass_criteria} outside the declared canon — fixable with 'boardctl update CH-GAP-034 --normalize'
+[warn] tasks.jsonl line 48 (task CH-GAP-035): key(s) {_pass_criteria} outside the declared canon — fixable with 'boardctl update CH-GAP-035 --normalize'
+[warn] tasks.jsonl line 49 (task CH-GAP-036): key(s) {_pass_criteria} outside the declared canon — fixable with 'boardctl update CH-GAP-036 --normalize'
+[warn] tasks.jsonl line 50 (task CH-GAP-037): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 51 (task CH-GAP-038): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 53 (task CH-GAP-039): key(s) {_pass_criteria} outside the declared canon — fixable with 'boardctl update CH-GAP-039 --normalize'
+[warn] tasks.jsonl line 54 (task CH-GAP-040): key(s) {_pass_criteria} outside the declared canon — fixable with 'boardctl update CH-GAP-040 --normalize'
+[warn] tasks.jsonl line 55 (task CH-GAP-041): key(s) {_pass_criteria} outside the declared canon — fixable with 'boardctl update CH-GAP-041 --normalize'
+[warn] tasks.jsonl line 56 (task CH-GAP-042): key(s) {_pass_criteria} outside the declared canon — fixable with 'boardctl update CH-GAP-042 --normalize'
+[warn] tasks.jsonl line 57 (task CH-GAP-043): key(s) {_pass_criteria} outside the declared canon — fixable with 'boardctl update CH-GAP-043 --normalize'
+[warn] tasks.jsonl line 58 (task CH-GAP-044): key(s) {_pass_criteria} outside the declared canon — fixable with 'boardctl update CH-GAP-044 --normalize'
+[warn] tasks.jsonl line 59 (task CH-GAP-045): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 59 (task CH-GAP-045): key(s) {_pass_criteria} outside the declared canon — fixable with 'boardctl update CH-GAP-045 --normalize'
+[warn] tasks.jsonl line 60 (task CH-GAP-046): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 60 (task CH-GAP-046): key(s) {_pass_criteria} outside the declared canon — fixable with 'boardctl update CH-GAP-046 --normalize'
+[warn] tasks.jsonl line 61 (task CH-GAP-047): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 62 (task CH-GAP-048): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 65 (task CH-GAP-049): title carries "P1" but priority is "P0" — the priority field wins; rewrite the title with 'boardctl update CH-GAP-049 --title', or fix the field with 'boardctl update CH-GAP-049 --priority <Pn>', or re-file the row with 'boardctl create --id CH-GAP-049 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 65 (task CH-GAP-049): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 66 (task CH-GAP-050): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 66 (task CH-GAP-050): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update CH-GAP-050 --normalize'
+[warn] tasks.jsonl line 67 (task CH-GAP-051): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 67 (task CH-GAP-051): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update CH-GAP-051 --normalize'
+[warn] tasks.jsonl line 68 (task CH-GAP-052): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 68 (task CH-GAP-052): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update CH-GAP-052 --normalize'
+[warn] tasks.jsonl line 69 (task DEPS-002): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 70 (task QA-CHIMERA-001): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 71 (task DOC-1): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 72 (task DF-CHIMERA-V2-14): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 73 (task DF-CHIMERA-0906-1): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 74 (task DF-CHIMERA-0906-2): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 75 (task DF-CHIMERA-0906-3): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 76 (task DF-CHIMERA-0906-4): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 77 (task DF-CHIMERA-0906-5): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 78 (task DF-CHIMERA-0906-6): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 79 (task CLN-1): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 80 (task DF-CHIMERA-V2-1): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 81 (task DF-CHIMERA-V2-2): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 82 (task DF-CHIMERA-V2-3): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 83 (task DF-CHIMERA-V2-4): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 84 (task DF-CHIMERA-V2-5): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 85 (task QA-CHIMERA-V2-4): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 86 (task QA-CHIMERA-V2-5): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 87 (task QA-CHIMERA-V2-2): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 88 (task QA-CHIMERA-V2-3): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 89 (task QA-CHIMERA-V2-6): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 90 (task QA-CHIMERA-V2-1): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 91 (task DF-CHIMERA-0911-1): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 92 (task DF-CHIMERA-0911-2): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 93 (task DF-CHIMERA-0911-3): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 94 (task DF-CHIMERA-0911-4): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 95 (task INT-CI-004): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 96 (task DB-TOKEN-CHIMERA-V2-1): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 97 (task QA-CHIMERA-V2-7): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 98 (task QA-CHIMERA-V2-8): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 99 (task QA-CHIMERA-V2-9): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 100 (task QA-CHIMERA-V2-10): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 101 (task DEPS-003): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 102 (task INT-CI-005): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 102 (task INT-CI-005): key(s) {decision, resolution} outside the declared canon
+[warn] tasks.jsonl line 103 (task QA-CHIMERA-V2-11): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 104 (task QA-CHIMERA-V2-13): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 105 (task QA-CHIMERA-V2-12): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 106 (task QA-CHIMERA-V2-14): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 107 (task INT-CI-006): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 107 (task INT-CI-006): key(s) {acceptance, capability} outside the declared canon
+[warn] tasks.jsonl line 108 (task INT-PROV-HERMES-001): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 109 (task INT-PROV-ROUTER9-001): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 110 (task DF-CHIMERA-V2-6): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 111 (task DF-CHIMERA-V2-7): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 112 (task DF-CHIMERA-V2-8): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 113 (task DF-CHIMERA-V2-9): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 114 (task DF-CHIMERA-V2-10): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 115 (task DF-CHIMERA-0916B-1): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 116 (task DF-CHIMERA-0916B-2): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 117 (task DF-CHIMERA-0916B-3): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 118 (task DF-CHIMERA-0916B-4): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 119 (task DF-CHIMERA-0916B-5): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 121 (task INT-PUB-001): key(s) {pm_evidence} outside the declared canon
+[warn] tasks.jsonl line 128 (task INT-SEC-001): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 128 (task INT-SEC-001): blocked_since unparseable "2026-11-21" — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable blocked_since
+[warn] tasks.jsonl line 133 (task QA-CHIMERA-V2-17): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 136 (task INT-CI-008): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 137 (task INT-MIRROR-001): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 138 (task QA-CHIMERA-V2-QA-1): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 141 (task INT-GATE-001): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 147 (task INT-API-002): key(s) {foreman_verification, verdict} outside the declared canon
+[warn] tasks.jsonl line 156 (task QA-CHIMERA-V2-18): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 157 (task CH-GAP-053): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 157 (task CH-GAP-053): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update CH-GAP-053 --normalize'
+[warn] tasks.jsonl line 158 (task CH-GAP-054): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 158 (task CH-GAP-054): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update CH-GAP-054 --normalize'
+[warn] tasks.jsonl line 159 (task CH-GAP-055): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 159 (task CH-GAP-055): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update CH-GAP-055 --normalize'
+[warn] tasks.jsonl line 160 (task CH-GAP-056): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 160 (task CH-GAP-056): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update CH-GAP-056 --normalize'
+[warn] tasks.jsonl line 161 (task CH-GAP-057): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 161 (task CH-GAP-057): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update CH-GAP-057 --normalize'
+[warn] tasks.jsonl line 162 (task CH-GAP-058): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 162 (task CH-GAP-058): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update CH-GAP-058 --normalize'
+[warn] tasks.jsonl line 170 (task DF-CHIMERA-V2-24): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 170 (task DF-CHIMERA-V2-24): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 170 (task DF-CHIMERA-V2-24): key(s) {acceptance, files_in_scope} outside the declared canon
+[warn] tasks.jsonl line 171 (task DF-CHIMERA-V2-25): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 171 (task DF-CHIMERA-V2-25): key(s) {files_in_scope} outside the declared canon
+[warn] tasks.jsonl line 172 (task DF-CHIMERA-V2-26): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update DF-CHIMERA-V2-26 --normalize'
+[warn] tasks.jsonl line 173 (task DF-CHIMERA-V2-27): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update DF-CHIMERA-V2-27 --normalize'
+[warn] tasks.jsonl line 174 (task DF-CHIMERA-V2-28): guard_result "PASS (secrets/privacy at commit; lint/tests/static_analysis skips = documented .md-only-diff artifact; ruff check + format check + compileall + tests/test_config_not_tracked.py 4 passed locally)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 174 (task DF-CHIMERA-V2-28): key(s) {pm_evidence} outside the declared canon
+[warn] tasks.jsonl line 175 (task DF-CHIMERA-V2-29): depends_on is not an array (null) — treated as no dependencies
+[warn] tasks.jsonl line 175 (task DF-CHIMERA-V2-29): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 182 (task RELEASE-BLOCKER-003): title carries "P1" but priority is "P2" — the priority field wins; rewrite the title with 'boardctl update RELEASE-BLOCKER-003 --title', or fix the field with 'boardctl update RELEASE-BLOCKER-003 --priority <Pn>', or re-file the row with 'boardctl create --id RELEASE-BLOCKER-003 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 184 (task QA-CHIMERA-V2-32): key(s) {annotated_at} outside the declared canon
+[warn] tasks.jsonl line 189 (task DF-CHIMERA-V2-32): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 190 (task DF-CHIMERA-V2-33): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 191 (task DF-CHIMERA-V2-34): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 192 (task DF-CHIMERA-V2-35): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 193 (task DF-CHIMERA-V2-36): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 194 (task RELEASE-READINESS-2026-09-22): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 195 (task DF-CHIMERA-V2-37): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 196 (task REVIEW-CHIMERA-001): title carries "P2" but priority is "P4" — the priority field wins; rewrite the title with 'boardctl update REVIEW-CHIMERA-001 --title', or fix the field with 'boardctl update REVIEW-CHIMERA-001 --priority <Pn>', or re-file the row with 'boardctl create --id REVIEW-CHIMERA-001 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 198 (task REVIEW-CHIMERA-003): blocked_since unparseable "2026-11-21" — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable blocked_since
+[warn] tasks.jsonl line 199 (task REVIEW-CHIMERA-004): key(s) {resolution} outside the declared canon
+[warn] tasks.jsonl line 204 (task INT-GW-RESTART-001): key(s) {acceptance, events} outside the declared canon
+[warn] tasks.jsonl line 230 (task DF-CHIMERA-V2-62): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update DF-CHIMERA-V2-62 --normalize'
+[warn] tasks.jsonl line 231 (task DF-CHIMERA-V2-63): guard_result "DEGRADED PASS" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 231 (task DF-CHIMERA-V2-63): key(s) {acceptance, events} outside the declared canon
+[warn] tasks.jsonl line 234 (task DOC-3): title carries "P2" but priority is "P4" — the priority field wins; rewrite the title with 'boardctl update DOC-3 --title', or fix the field with 'boardctl update DOC-3 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-3 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 235 (task DOC-4): title carries "P2" but priority is "P4" — the priority field wins; rewrite the title with 'boardctl update DOC-4 --title', or fix the field with 'boardctl update DOC-4 --priority <Pn>', or re-file the row with 'boardctl create --id DOC-4 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 238 (task PYTYP-CHIMERA-V2): key(s) {witness} outside the declared canon
+[warn] tasks.jsonl line 240 (task GAP-001): key(s) {pm_evidence} outside the declared canon
+[warn] tasks.jsonl line 241 (task GAP-002): key(s) {pm_evidence} outside the declared canon
+[warn] tasks.jsonl line 242 (task GAP-003): key(s) {pm_evidence} outside the declared canon
+[warn] tasks.jsonl line 257 (task DOC-GAP-012): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 257 (task DOC-GAP-012): key(s) {created} outside the declared canon
+[warn] tasks.jsonl line 258 (task CH-MAINT-008): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 258 (task CH-MAINT-008): key(s) {created} outside the declared canon
+[warn] tasks.jsonl line 259 (task CH-MAINT-009): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 259 (task CH-MAINT-009): key(s) {created} outside the declared canon
+[warn] tasks.jsonl line 261 (task DOC-GAP-011): key(s) {pm_evidence} outside the declared canon
+[warn] tasks.jsonl line 262 (task RELEASE-CUT-2026-09-28): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update RELEASE-CUT-2026-09-28 --normalize --drop-conflicting-alias' (drops the legacy alias key; the canonical key's value survives)
+[warn] tasks.jsonl line 268 (task GAP-009): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 268 (task GAP-009): key(s) {added, pass_criteria} outside the declared canon
+[warn] tasks.jsonl line 269 (task RELEASE-READINESS-2026-09-29): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 270 (task DF-CHIMERA-V2-66): key(s) {pass_criteria} outside the declared canon — fixable with 'boardctl update DF-CHIMERA-V2-66 --normalize'
+[warn] tasks.jsonl line 271 (task RELEASE-READINESS-2026-09-29-20-34): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 273 (task QA-CHIMERA-V2-35): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 275 (task DF-CHIMERA-V2-67): key(s) {pass_criteria} outside the declared canon — fixable with 'boardctl update DF-CHIMERA-V2-67 --normalize'
+[warn] tasks.jsonl line 276 (task PM-2026-09-30-README-1): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 276 (task PM-2026-09-30-README-1): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 277 (task RELEASE-READINESS-2026-09-30): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 282 (task CH-MAINT-007): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 282 (task CH-MAINT-007): key(s) {superseded_ids} outside the declared canon
+[warn] tasks.jsonl line 283 (task DF-CHIMERA-V2-69): key(s) {criteria, measurements} outside the declared canon
+[warn] tasks.jsonl line 284 (task SKIPPED-INSTALL-CHIMERA-V2-18): key(s) {acceptance, criteria} outside the declared canon
+[warn] tasks.jsonl line 286 (task RELEASE-READINESS-2026-10-02): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 286 (task RELEASE-READINESS-2026-10-02): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 287 (task DOC-5): key(s) {notes, reader, surface} outside the declared canon
+[warn] tasks.jsonl line 288 (task DOC-6): key(s) {notes, reader, surface} outside the declared canon
+[warn] tasks.jsonl line 289 (task DOC-7): key(s) {notes, reader, surface} outside the declared canon
+[warn] tasks.jsonl line 290 (task QA-CHIMERA-V2-37): key(s) {criteria} outside the declared canon
+[warn] tasks.jsonl line 291 (task QA-CHIMERA-V2-38): title carries "P3" but priority is "P4" — the priority field wins; rewrite the title with 'boardctl update QA-CHIMERA-V2-38 --title', or fix the field with 'boardctl update QA-CHIMERA-V2-38 --priority <Pn>', or re-file the row with 'boardctl create --id QA-CHIMERA-V2-38 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 291 (task QA-CHIMERA-V2-38): key(s) {criteria} outside the declared canon
+[warn] tasks.jsonl line 292 (task QA-CHIMERA-V2-39): key(s) {criteria} outside the declared canon
+[warn] tasks.jsonl line 293 (task QA-CHIMERA-V2-40): key(s) {criteria} outside the declared canon
+[warn] tasks.jsonl line 294 (task QA-CHIMERA-V2-41): key(s) {criteria} outside the declared canon
+[warn] tasks.jsonl line 295 (task RELEASE-READINESS-2026-10-04): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 296 (task README-2): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update README-2 --title', or fix the field with 'boardctl update README-2 --priority <Pn>', or re-file the row with 'boardctl create --id README-2 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 297 (task README-3): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update README-3 --title', or fix the field with 'boardctl update README-3 --priority <Pn>', or re-file the row with 'boardctl create --id README-3 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 298 (task README-4): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update README-4 --title', or fix the field with 'boardctl update README-4 --priority <Pn>', or re-file the row with 'boardctl create --id README-4 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 299 (task README-5): title carries "P4" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update README-5 --title', or fix the field with 'boardctl update README-5 --priority <Pn>', or re-file the row with 'boardctl create --id README-5 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 300 (task README-6): title carries "P5" but priority is "P3" — the priority field wins; rewrite the title with 'boardctl update README-6 --title', or fix the field with 'boardctl update README-6 --priority <Pn>', or re-file the row with 'boardctl create --id README-6 --force --priority <Pn>' if it should be re-filed
+[warn] tasks.jsonl line 302 (task DF-CHIMERA-V2-70): key(s) {witness} outside the declared canon
+[warn] tasks.jsonl line 304 (task RELEASE-READINESS-2026-10-05): key(s) {notes} outside the declared canon
+[warn] tasks.jsonl line 309 (task INT-CI-1): key(s) {criteria, resolution} outside the declared canon
+[warn] tasks.jsonl line 310 (task CH-MAINT-010): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 310 (task CH-MAINT-010): key(s) {criterion} outside the declared canon
+[warn] tasks.jsonl line 311 (task CH-MAINT-011): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 311 (task CH-MAINT-011): key(s) {criterion} outside the declared canon
+[warn] tasks.jsonl line 313 (task RELEASE-READINESS-2026-10-07): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update RELEASE-READINESS-2026-10-07 --normalize'
+[warn] tasks.jsonl line 321 (task QA-CHIMERA-V2-42): key(s) {criteria} outside the declared canon
+[warn] tasks.jsonl line 322 (task DOC-8): guard_result "SECRETS-CLEAN (docs-only; DEGRADED skip artifact)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 323 (task DOC-9): guard_result "SECRETS-CLEAN (docs-only; DEGRADED skip artifact)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 324 (task DOC-10): guard_result "SECRETS-CLEAN (docs-only; DEGRADED skip artifact)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 325 (task DOC-11): guard_result "SECRETS-CLEAN (docs-only; DEGRADED skip artifact)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 326 (task DOC-12): guard_result "SECRETS-CLEAN (docs-only; DEGRADED skip artifact)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 329 (task SUP-DEPS-20261012-CHIMERA): guard_result fails the result-value schema: object "status" "degraded-fail" not in vocabulary {pass,fail,skip,pending} — valid forms: a plain {PASS,FAIL,SKIP}/{GREEN,RED,SKIP} string or {"status":"pass|fail|skip|pending","details":"<prose>"}
+[warn] tasks.jsonl line 330 (task DF-CHIMERA-V2-78): guard_result "FAIL (full working-tree: unrelated pre-existing docs-index failure; focused staged guard degraded by harness no-stage behavior)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 330 (task DF-CHIMERA-V2-78): ci_result "RED (latest historical run 38312552156 predates this commit; exact-head CI not yet present)" is free-form — not in the ci_result vocabulary {GREEN,RED,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 336 (task TICK-2026-10-13-08-52-40): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 337 (task TICK-2026-10-13-08-57-53): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 339 (task TICK-2026-10-13-09-10-23): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 344 (task SUP-DEPS-20261014-CHV2-FOLLOWUP): key(s) {resolution} outside the declared canon
+[warn] tasks.jsonl line 346 (task SUP-DEPS-20261015-CHV2): key(s) {resolution} outside the declared canon
+[warn] tasks.jsonl line 351 (task DF-CHIMERA-V2-89): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 352 (task DF-CHIMERA-V2-90): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 352 (task DF-CHIMERA-V2-90): key(s) {resolution} outside the declared canon
+[warn] tasks.jsonl line 353 (task DF-CHIMERA-V2-91): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 354 (task INT-CI-DF89-REGRESSION): priority "high" is not in vocabulary {P0,P1,P2,P3,P4,P5} (writes reject this value; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 354 (task INT-CI-DF89-REGRESSION): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 354 (task INT-CI-DF89-REGRESSION): key(s) {created, criteria, resolution} outside the declared canon
+[warn] tasks.jsonl line 370 (task DF-CHIMERA-V2-92): guard_result "DEGRADED PASS (Tier 1: secrets/LSP pass; lint/tests/static_analysis skipped on merged no-staged diff; direct gates recorded separately)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 372 (task DF-CHIMERA-V2-94): guard_result "DEGRADED PASS" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 373 (task DF-CHIMERA-V2-95): guard_result "N/A - live-probe/ops row, no code diff to grade (null reason: ops class)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 373 (task DF-CHIMERA-V2-95): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update DF-CHIMERA-V2-95 --normalize'
+[warn] tasks.jsonl line 376 (task INT-CI-016): guard_result "PASS on the staged diff (secrets/lint/tests/lsp). The post-commit async judge Tier 1 reads FAIL because it graded a CLEAN index (no staged files) — kept separate from Tier 2." is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 376 (task INT-CI-016): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update INT-CI-016 --normalize'
+[warn] tasks.jsonl line 377 (task SUP-DEPS-20261021-CV): guard_result "PASS (commit gate: Tier 1 secrets/lint/tests-full all PASS on the real staged diff; static_analysis skipped — empty static_analysis_tools, known repo state). The committed tree then graded NOTHING (degraded) in both async judge runs, so Tier 1 in the verdict reads FAIL/DEGRADED on a clean index; that layer is not a code failure and is kept separate from the Tier 2 result." is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 378 (task RELEASE-READINESS-2026-10-22): ci_result "UNPROVEN on canonical HEAD dae8fa0; green run 39684052969 is only on GitHub mirror cbaef6c; tag-gated publish/release-verify skipped" is free-form — not in the ci_result vocabulary {GREEN,RED,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 378 (task RELEASE-READINESS-2026-10-22): key(s) {acceptance, notes} outside the declared canon
+[warn] tasks.jsonl line 379 (task INT-CI-017): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update INT-CI-017 --normalize'
+[warn] tasks.jsonl line 380 (task DF-CHIMERA-V2-97): ci_result "GREEN (gh run for af8bfd6: completed/success, 2026-10-24T16:49:47Z, branch main)" is free-form — not in the ci_result vocabulary {GREEN,RED,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 380 (task DF-CHIMERA-V2-97): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update DF-CHIMERA-V2-97 --normalize'
+[warn] tasks.jsonl line 381 (task DF-CHIMERA-V2-98): guard_result "PASS (verification row: smoke_live + health evidence)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 381 (task DF-CHIMERA-V2-98): ci_result "GREEN (gh run for a288176: completed/success, 2026-10-24T16:56:02Z, branch main)" is free-form — not in the ci_result vocabulary {GREEN,RED,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 381 (task DF-CHIMERA-V2-98): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update DF-CHIMERA-V2-98 --normalize'
+[warn] tasks.jsonl line 382 (task DF-CHIMERA-V2-99): ci_result "GREEN (gh run for a288176: completed/success, 2026-10-24T16:56:02Z, branch main)" is free-form — not in the ci_result vocabulary {GREEN,RED,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 382 (task DF-CHIMERA-V2-99): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update DF-CHIMERA-V2-99 --normalize'
+[warn] tasks.jsonl line 383 (task INT-CI-014-R2): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 383 (task INT-CI-014-R2): key(s) {acceptance, criteria} outside the declared canon
+[warn] tasks.jsonl line 384 (task QA-CHIMERA-V2-43): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 384 (task QA-CHIMERA-V2-43): key(s) {acceptance, criteria} outside the declared canon
+[warn] tasks.jsonl line 388 (task INT-CI-018): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update INT-CI-018 --normalize --drop-conflicting-alias' (drops the legacy alias key; the canonical key's value survives)
+[warn] tasks.jsonl line 389 (task RELEASE-READINESS-2026-10-25): key(s) {acceptance, previous_blocked_reason, previous_status} outside the declared canon
+[warn] tasks.jsonl line 390 (task QA-CHIMERA-V2-44): guard_result "N/A: no code changes" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 390 (task QA-CHIMERA-V2-44): ci_result "N/A: no code changes" is free-form — not in the ci_result vocabulary {GREEN,RED,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 390 (task QA-CHIMERA-V2-44): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update QA-CHIMERA-V2-44 --normalize --drop-conflicting-alias' (drops the legacy alias key; the canonical key's value survives)
+[warn] tasks.jsonl line 391 (task QA-CHIMERA-V2-45): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update QA-CHIMERA-V2-45 --normalize --drop-conflicting-alias' (drops the legacy alias key; the canonical key's value survives)
+[warn] tasks.jsonl line 392 (task DF-CHIMERA-V2-100): key(s) {acceptance_gate} outside the declared canon
+[warn] tasks.jsonl line 393 (task README-7): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update README-7 --normalize --drop-conflicting-alias' (drops the legacy alias key; the canonical key's value survives)
+[warn] tasks.jsonl line 394 (task README-8): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update README-8 --normalize --drop-conflicting-alias' (drops the legacy alias key; the canonical key's value survives)
+[warn] tasks.jsonl line 395 (task README-9): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update README-9 --normalize --drop-conflicting-alias' (drops the legacy alias key; the canonical key's value survives)
+[warn] tasks.jsonl line 396 (task README-10): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update README-10 --normalize --drop-conflicting-alias' (drops the legacy alias key; the canonical key's value survives)
+[warn] tasks.jsonl line 397 (task QA-CHIMERA-V2-RELENG-1): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 397 (task QA-CHIMERA-V2-RELENG-1): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update QA-CHIMERA-V2-RELENG-1 --normalize'
+[warn] tasks.jsonl line 398 (task QA-CHIMERA-V2-RELENG-2): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 398 (task QA-CHIMERA-V2-RELENG-2): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update QA-CHIMERA-V2-RELENG-2 --normalize'
+[warn] tasks.jsonl line 401 (task RELEASE-READINESS-2026-10-29): key(s) {acceptance, previous_blocked_reason, previous_status} outside the declared canon
+[warn] tasks.jsonl line 402 (task RELEASE-BLOCKER-004): guard_result "commit-time Tier1 DEGRADED PASS (bookkeeping-only staged diff) + merged-tree gates green: pytest 2176 passed/62 skipped/0 failed, uv lock --check PASS, pip check PASS, ruff clean; gitreins verdict dir .gitreins/history/2026-10-30/38be2ccd tier2 PASS 4/4, tier1 clean-index DEGRADED artifact (no staged files) — layers separated per tick-267" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 402 (task RELEASE-BLOCKER-004): ci_result "prep SHA run 41138260519 success on 1cb6fe8 (lint, test 3.11/3.12/3.13, packaging-smoke, integration); tag run 41140962324 success (publish + release-verify green on the pinned PyPI 0.2.9 wheel)" is free-form — not in the ci_result vocabulary {GREEN,RED,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 402 (task RELEASE-BLOCKER-004): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update RELEASE-BLOCKER-004 --normalize --drop-conflicting-alias' (drops the legacy alias key; the canonical key's value survives)
+[warn] tasks.jsonl line 404 (task QA-CHIMERA-V2-DOCS-1): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 405 (task QA-CHIMERA-V2-DOCS-2): created_at absent — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable created_at
+[warn] tasks.jsonl line 409 (task INT-CI-020): guard_result "N/A - no code change in this row (provider billing, proven outside the repo)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 409 (task INT-CI-020): ci_result "GREEN (github main run 43811474294 @ ff5a762: integration=success, lint=success, test 3.11/3.12/3.13=success, packaging-smoke=success)" is free-form — not in the ci_result vocabulary {GREEN,RED,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 411 (task CHIMERA-V2-REVIEW-07): guard_result "unit gate fresh this tick: 2237 passed / 1 skipped (the single failure was test_health_exposes_running_commit broken by the foreman's own mid-run soft reset changing HEAD under the test; re-run green on stable HEAD, 1 passed in 0.30s) + zero 'was never awaited' RuntimeWarning lines; ruff clean" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 412 (task CHIMERA-V2-REVIEW-08): guard_result "same fresh unit gate: 2237 passed / 1 skipped (env-artifact failure re-run green on stable HEAD); ruff clean; work commit's own credential-source suite was 25 passed at landing" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 413 (task CHIMERA-V2-REVIEW-09): guard_result "judge tier1 guard PASS (step budget raised to 600s, 0e4c6d7); judge's own full unit gate 2238 passed / 1 skipped, ruff clean, LSP 0 findings; foreman unit gate 2237 passed / 1 skipped with the single env-artifact failure re-run green" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 421 (task DF-CHIMERA-V2-108): key(s) {pm_evidence} outside the declared canon
+[warn] tasks.jsonl line 434 (task RELEASE-PARITY-2026-11-16): blocked_since unparseable "2026-11-21" — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable blocked_since
+[warn] tasks.jsonl line 439 (task SKIPPED-INSTALL-CHIMERA-V2-19): updated_at unparseable "2026-11-17T04:50Z" — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable updated_at
+[warn] tasks.jsonl line 443 (task SKIPPED-INSTALL-CHIMERA-V2-20): updated_at unparseable "2026-11-17T04:50Z" — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable updated_at
+[warn] tasks.jsonl line 448 (task INT-CI-021): ci_result "local gates green; hosted integration leg red on provider billing (INT-CI-022)" is free-form — not in the ci_result vocabulary {GREEN,RED,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 451 (task DF-CHIMERA-V2-122): updated_at unparseable "2026-11-21T01:12Z" — the report parser excludes this row from time-based metrics; hand-edit the row to add a parseable updated_at
+[warn] tasks.jsonl line 454 (task SKIPPED-INSTALL-CHIMERA-V2-21): key(s) {pm_evidence} outside the declared canon
+[warn] tasks.jsonl line 466 (task DF-CHIMERA-V2-135): guard_result "PASS - commit-time gitreins guard 5/5 in the worker worktree (secrets/lint/tests/static_analysis/lsp; static_analysis mypy graded with the project venv toolchain: stale /home/kara/.local/bin/mypy 2.1.0 false-fails unmodified src, venv mypy 2.4.1 passes, reproducible at base HEAD); foreman merge gates on the merged tree a47cc71: ruff check clean, ruff format clean (3 .py touched files), full suite 2302 passed / 62 skipped / 0 failed (162.91s)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 467 (task CH-MAINT-014): key(s) {pm_evidence} outside the declared canon
+[warn] tasks.jsonl line 469 (task RELEASE-CUT-2026-11-21): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update RELEASE-CUT-2026-11-21 --normalize --drop-conflicting-alias' (drops the legacy alias key; the canonical key's value survives)
+[warn] tasks.jsonl line 470 (task RELEASE-FINDING-2026-11-21-001): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update RELEASE-FINDING-2026-11-21-001 --normalize --drop-conflicting-alias' (drops the legacy alias key; the canonical key's value survives)
+[warn] tasks.jsonl line 471 (task RELEASE-FINDING-2026-11-21-002): guard_result "gitreins judge tier1 PASS (staged diff, suite 2412 exit 0) + tier2 PASS — verdict dir .gitreins/history/2026-11-24/1e35ad95; CI success on fix content (github run 2026-11-24T01:00Z)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 471 (task RELEASE-FINDING-2026-11-21-002): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update RELEASE-FINDING-2026-11-21-002 --normalize --drop-conflicting-alias' (drops the legacy alias key; the canonical key's value survives)
+[warn] tasks.jsonl line 472 (task RELEASE-FINDING-2026-11-21-004): guard_result "SKIP (no code diff; smoke/probes only)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 472 (task RELEASE-FINDING-2026-11-21-004): ci_result "GREEN (recent scheduled runs; see audit event)" is free-form — not in the ci_result vocabulary {GREEN,RED,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 472 (task RELEASE-FINDING-2026-11-21-004): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update RELEASE-FINDING-2026-11-21-004 --normalize --drop-conflicting-alias' (drops the legacy alias key; the canonical key's value survives)
+[warn] tasks.jsonl line 473 (task RELEASE-FINDING-2026-11-21-005): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update RELEASE-FINDING-2026-11-21-005 --normalize --drop-conflicting-alias' (drops the legacy alias key; the canonical key's value survives)
+[warn] tasks.jsonl line 474 (task RELEASE-FINDING-2026-11-21-003): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update RELEASE-FINDING-2026-11-21-003 --normalize --drop-conflicting-alias' (drops the legacy alias key; the canonical key's value survives)
+[warn] tasks.jsonl line 475 (task RELEASE-READINESS-2026-11-21): key(s) {acceptance, previous_status, renumbered_from} outside the declared canon
+[warn] tasks.jsonl line 476 (task RELEASE-PARITY-2026-11-21): key(s) {acceptance, previous_status, renumbered_from} outside the declared canon
+[warn] tasks.jsonl line 477 (task RELEASE-POSTCUT-2026-11-21): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update RELEASE-POSTCUT-2026-11-21 --normalize --drop-conflicting-alias' (drops the legacy alias key; the canonical key's value survives)
+[warn] tasks.jsonl line 478 (task RELEASE-FINDING-2026-11-21-006): guard_result "merged-main full suite 2437 passed / 62 skipped / 0 failed (224.95s, PYTHONPATH=src, exit 0); 25/25 gate tests green; ruff format+check clean on both py files; deletions-vs-origin-main 0; judge tier2 PASS verdict .gitreins/history/2026-11-24/370337d0 (re-judge at low load; first task-complete run 39ab5f34 was INCOMPLETE by the 20m evaluator time cap under box load 30-40, superseded — its evidence already showed the live incident replay exit 2 with both SHAs)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 478 (task RELEASE-FINDING-2026-11-21-006): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update RELEASE-FINDING-2026-11-21-006 --normalize --drop-conflicting-alias' (drops the legacy alias key; the canonical key's value survives)
+[warn] tasks.jsonl line 479 (task RELEASE-FINDING-2026-11-21-007): key(s) {acceptance, close_evidence} outside the declared canon
+[warn] tasks.jsonl line 480 (task RELEASE-FINDING-2026-11-21-008): guard_result "SKIP (no code diff; live probes only)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 480 (task RELEASE-FINDING-2026-11-21-008): ci_result "GREEN (github totalwindupflightsystems/chimera recent runs green; see audit event)" is free-form — not in the ci_result vocabulary {GREEN,RED,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 480 (task RELEASE-FINDING-2026-11-21-008): key(s) {acceptance} outside the declared canon — fixable with 'boardctl update RELEASE-FINDING-2026-11-21-008 --normalize --drop-conflicting-alias' (drops the legacy alias key; the canonical key's value survives)
+[warn] tasks.jsonl line 481 (task CH-MAINT-015): ci_result "in_progress at close (run for adcb657 pending; local gates PASS: ruff clean, pytest 2397 passed/62 skipped 202s, boardctl validate OK)" is free-form — not in the ci_result vocabulary {GREEN,RED,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 482 (task CH-MAINT-016): ci_result "pending at close (local gates PASS: ruff clean, pytest 2397/62 194s, boardctl validate OK)" is free-form — not in the ci_result vocabulary {GREEN,RED,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 484 (task CH-TRACE-001): guard_result "FINAL TREE: secrets clean + lsp clean (every run); lint/tests skip on no staged source (board-only). static_analysis reproducibly FAILS post-00:23 with a guard-tool artifact: mypy diagnostics rendered with ~40x 'src/src/...' path+type mangling on src/chimera/config.py:1441 (code from caca56b 2026-06-20, untouched by this tick); manual mypy on the flagged file is CLEAN; same lane passed at 00:01/00:09/00:23 on identical src/. Judge tool defect, not product code — filed follow-up on gitreins board. Compensating local gate: pytest tests/ -q = 2397 passed/62 skipped/0 failed in 212.40s. Judge tier2 (the task criterion): PASS COMPLETE in verdict 7ee73dbe." is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 484 (task CH-TRACE-001): key(s) {summary} outside the declared canon
+[warn] tasks.jsonl line 485 (task GUARD-MYPY-001): guard_result "PASS rc=0 non-degraded (secrets/lint/tests/static_analysis/lsp), cold-cache static_analysis via fresh MYPY_CACHE_DIR 61M cache" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 486 (task README-15): guard_result "local gate PASS: pytest tests/ -q -> 2437 passed / 62 skipped / 0 failed, 243.92s exit 0 on merged tree; diff README.md-only 5+/0-; commit-time guard re-runs on the re-commit (docs-only)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] tasks.jsonl line 492 (task RELEASE-READINESS-2026-11-27): guard_result "merged-tree gates on a0df2c9: pytest 2438/62/0 RC=0; uv lock --check PASS; pip check clean; ruff clean; commit-hook secrets+private-host scans PASS (lock-sync commit tier-1 DEGRADED PASS: no source files in diff, expected class)" is free-form — not in the guard_result vocabulary {PASS,FAIL,SKIP} (valid: that vocabulary or the structured form {"status":"pass|fail|skip|pending","details":"<prose>"}; writes now enforce this; hand-edit the row or rewrite via boardctl update)
+[warn] events.jsonl line 152: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 260: event id "QA-CHIMERA-V2-12" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 636: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 638: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 655: event id "EVT-PYTYP-2605-CLOSE" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 656: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 657: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 678: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 679: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 690: event id "" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 704: event id "EVT-REV-1-FAIL-10-06" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 707: event id "EVT-QA37-CLOSE-10-07" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 708: event id "EVT-INTCI1-RERUN-10-07" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 712: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 722: event id "EVT-RC001-CLOSE-10-07" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 739: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 740: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 742: event id "AUDIT-338" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 744: event id "AUDIT-340" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 747: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 748: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 749: event id "AUDIT-344" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 757: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 760: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 761: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 762: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 764: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 768: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 769: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 771: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 772: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 773: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 774: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 804: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 805: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 820: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 821: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 825: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 829: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 834: event id "SCHED-GAP-1707-ev-1791625071" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 836: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 842: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 866: event id "tick-chimera-v2-foreman-2026-10-12-00-52-33" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 867: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 868: event id "EVT-20261012-011002" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 869: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 870: event id "EVT-IDLE-2026-10-12-02-19-40" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 871: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 872: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 873: event id "EVT-IDLE-2026-10-12-03-02-04" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 874: event id "" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 875: event id "" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 877: event id "EVT-IDLE-2026-10-12-04-14-16" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 878: event id "EVT-IDLE-2026-10-12-04-22-41" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 881: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 902: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 903: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 906: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 909: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 910: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 911: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 919: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 922: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 929: event id "INT-CI-015-close" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 936: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 937: event id "DF-CHIMERA-V2-89" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 938: event id "DF-CHIMERA-V2-90" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 958: event id "evt-1792335863" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 960: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 961: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 962: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 963: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 964: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 965: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 966: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 967: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 968: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 969: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 970: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 971: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 972: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 976: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 984: event id "" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 985: event id "" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 986: event id "" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 1001: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 1002: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 1067: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 1097: event has no id field (legacy shape tolerated)
+[warn] events.jsonl line 1228: event id "evt-2026-11-20T09:24:41Z-INT-CI-022-filed" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 1233: event id "evt-2026-11-20T09:38:49Z-INT-CI-021-complete" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 1234: event id "evt-2026-11-20T09:38:49Z-tick-491" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 1236: event id "evt-2026-11-20T10:07:49Z-INT-CI-021-verdict-note-tick-491" is not a JSON number (legacy shape tolerated)
+[warn] events.jsonl line 1290: duplicate event id 3053 (also line 1289) — benign legacy duplicates exist on live boards
+[warn] events.jsonl line 1425: duplicate event id 3187 (also line 1424) — benign legacy duplicates exist on live boards
+RESULT: OK (406 warning(s))
+
+__HERMES_PIPE_521d2152b047__0__HERMES_PIPE_521d2152b047__
+
+__HERMES_CWD_521d2152b047__/home/kara__HERMES_CWD_521d2152b047__

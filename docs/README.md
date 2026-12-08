@@ -33,6 +33,7 @@ Early, dated artifacts kept for history. They are **not** current documentation
 
 ## Dogfood run logs
 
+- [dogfood/2026-12-08-060113-integration.md](dogfood/2026-12-08-060113-integration.md) — run 53, native REST multi-endpoint workflow: deliberate cold/warm with wall−trace ≤ 40 ms, actionable 400/422 contracts, web-sessions history injection verified, metrics counters exact; one gap — the /web/sessions store dies on restart undocumented (DF-CHIMERA-V2-155), post-restart 404 indistinguishable from an unknown id (2026-12-08)
 - [dogfood/2026-12-08-053200-integration.md](dogfood/2026-12-08-053200-integration.md) — web UI walked by a real instrumented browser: the Live DAG panel silently never renders after its first paint (stale mermaid `data-processed`; raw markup shown, Fit/zoom inert, zero console errors), the formation select under-labels `simple`'s two workers, and README's `/v1/health` semantics contradict the shipped in-flight behavior; deliberations, stats and metrics all honest; 93 ms page load, 14.4 s cold / 12.9 s warm chat (2026-12-08)
 
 - [dogfood/2026-12-08-045624-integration.md](dogfood/2026-12-08-045624-integration.md) — OpenAI drop-in walked by the official `openai` SDK: stream/model/token/422/idempotency-replay contracts all held, but `/v1/chat/completions` idempotency is body-blind — a reused key with a different prompt returns the earlier answer (200, `X-Idempotent-Replay: true`) while `/v1/deliberate` 409s; measured 4.4 s warm deliberation, 1.8 ms wrong-answer replay (2026-12-08)

@@ -1460,3 +1460,27 @@ remapped run for the configured one. Do not silence these.
 cells (`tmpdir-preflight before chaos`), with no `~/qa-run.finished` marker at last read.
 Battery completion and teardown are unverified; the three concurrent `pytest` processes on
 that agent during the read are the battery's own cells, not stray residue.
+
+## Run 53 (2026-12-08, tick 06-01-13) — where sessions actually live
+
+**How it works:** the `/web/sessions` surface is a plain in-process dict —
+`SessionManager.__init__` builds `self._sessions: dict[str, Session]` with no disk, no
+Redis, nothing persisted (`src/chimera/web/session.py:100-130`, docstring: "Sessions live
+for the lifetime of the server process", "in-memory is correct for the single-node use
+case"). Everything the endpoint returns — turns, injected history, honest per-turn
+tokens/cost — evaporates on SIGTERM. The code's intent is deliberate and reasonable; the
+gap is documentation: INTEGRATION.md's "State model — important for scaling" section
+documents per-process state for rate-limit buckets and circuit breakers only, so an
+integrator has every reason to believe the documented chat history survives a restart
+(it does not; the bare 404 also can't be told apart from a typo'd id). Filed as
+DF-CHIMERA-V2-155 (P2).
+
+**The right way (v0.4.0):** treat any restart/redeploy as a full /web/sessions wipe;
+build multi-turn state client-side if you need durability, or run sticky single-instance
+and accept the loss. Separately, the run's best surprises were positive: the REST error
+contracts name remedies (unknown catalog model → 400 in 1.4 ms pointing at the
+`models:` section), the settled health endpoint discloses the deepseek quota error with
+its probe request id, and the circuit breaker demonstrably self-heals selection — a cold
+run that lost both template workers to the quota-dead lane was followed by a warm run
+that dispatched all three stages to zai with zero failures. Judge provider selection from
+two runs, never one.
