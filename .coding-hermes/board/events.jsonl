@@ -1407,3 +1407,5 @@
 {"id":3170,"timestamp":"2026-12-08T03:02:41Z","event_type":"task_updated","task_id":"RELEASE-PARITY-2026-12-07","actor":"foreman","tick_number":null,"detail":"{\"status\":\"blocked\"}"}
 {"id":3171,"timestamp":"2026-12-08T03:02:44Z","event_type":"task_updated","task_id":"RELEASE-READINESS-2026-12-07","actor":"foreman","tick_number":null,"detail":"{\"title\":\"[releng] Readiness sweep: NO CUT — v0.4.0 READY (parity, exact-SHA CI, installability all green pass-02); awaiting owner cut authorization\"}"}
 {"id":3172,"timestamp":"2026-12-08T03:22:19Z","event_type":"task_created","task_id":"DOC-38","actor":"foreman","tick_number":null,"detail":"{\"id\":\"DOC-38\",\"status\":\"pending\"}"}
+{"id":3173,"timestamp":"2026-12-08T03:40:50Z","event_type":"task_updated","task_id":"RELEASE-READINESS-2026-12-07","actor":"foreman","tick_number":null,"detail":"{\"title\":\"[releng] v0.4.0 NO CUT: authority and mirror tips differ; exact-tip CI unverified\"}"}
+{"id":3174,"timestamp":"2026-12-08T03:41:50Z","event_type":"task_updated","task_id":"RELEASE-PARITY-2026-12-07","actor":"foreman","tick_number":null,"detail":"{\"status\":\"pending\"}"}
