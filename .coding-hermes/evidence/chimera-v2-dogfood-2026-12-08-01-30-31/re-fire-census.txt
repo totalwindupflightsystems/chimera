@@ -1,0 +1,9 @@
+# Re-fire census — tick chimera-v2-dogfood-2026-12-08-01-30-31
+  inbound:
+  turn_context:
+  delivery count (larger family; mirrored families do not sum) = 1
+
+scheduler tick rows (GET /api/v1/ticks):
+  chimera-v2-dogfood-2026-12-08-00-50-02 status=completed outcome=committed spawned=2026-12-07T19:50:02-05:00 completed=2026-12-07T20:10:49-05:00
+  chimera-v2-dogfood-2026-12-08-01-13-45 status=completed outcome=committed spawned=2026-12-07T20:13:46-05:00 completed=2026-12-07T20:26:42-05:00
+  chimera-v2-dogfood-2026-12-08-01-30-31 status=running outcome= spawned=2026-12-07T20:30:31-05:00 completed=

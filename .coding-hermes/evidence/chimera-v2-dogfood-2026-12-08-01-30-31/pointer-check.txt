@@ -1,0 +1,17 @@
+# Evidence-pointer + pin decay check — tick chimera-v2-dogfood-2026-12-08-01-30-31
+board blob: origin/main:.coding-hermes/board/tasks.jsonl at da14023
+
+pointers checked: 9, resolve at origin/main: 9, dead: 0
+
+row states (committed blob):
+  DF-CHIMERA-V2-134 status=pending worktree=null branch=null
+  DF-CHIMERA-V2-135 status=complete worktree=/home/kara/worktrees/chimera-v2-DF-CHIMERA-V2-135 branch=wt/DF-CHIMERA-V2-135
+  DF-CHIMERA-V2-136 status=pending worktree=null branch=null
+  DF-CHIMERA-V2-137 status=pending worktree=null branch=null
+  SKIPPED-INSTALL-CHIMERA-V2-22 status=pending worktree=null branch=null
+  DF-CHIMERA-V2-138 status=pending worktree=null branch=null
+  DF-CHIMERA-V2-139 status=pending worktree=null branch=null
+  DF-CHIMERA-V2-140 status=pending worktree=null branch=null
+  DF-CHIMERA-V2-141 status=pending worktree=null branch=null
+  DF-CHIMERA-V2-142 status=pending worktree=null branch=null
+  DF-CHIMERA-V2-143 status=pending worktree=null branch=null

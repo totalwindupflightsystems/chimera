@@ -1,0 +1,18 @@
+# Live-deploy parity — chimera-v2-dogfood-2026-12-08-01-30-31
+measured_utc: 2026-12-08T01:36:12Z
+
+## GET http://127.0.0.1:8765/health
+{"status":"alive","uptime_models":45,"commit":"f708e92","version":"0.4.0"}
+
+## deploy commit f708e92 vs HEAD ancestry
+f708e92 IS an ancestor of HEAD da14023
+
+## material product diff f708e92..HEAD (src/ scripts/ tests/ pyproject.toml Dockerfile* Makefile)
+product-path diff lines: 0 (0 = EMPTY = CODE-CURRENT by material-path rule)
+
+## full diff f708e92..HEAD summary line
+ 37 files changed, 2774 insertions(+), 7 deletions(-)
+
+## committed product delta since run-38 landing 988212b
+ .coding-hermes/dogfood-log.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
