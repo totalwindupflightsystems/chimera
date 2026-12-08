@@ -33,6 +33,8 @@ Early, dated artifacts kept for history. They are **not** current documentation
 
 ## Dogfood run logs
 
+- [dogfood/2026-12-08-040154-integration.md](dogfood/2026-12-08-040154-integration.md) — fresh-user walk of the shipped template: unusable speed/quick-panel presets and info-level discovery logs; fresh bunker install at HEAD (2026-12-08)
+
 - [dogfood/2026-12-08-034727-integration.md](dogfood/2026-12-08-034727-integration.md) — configured CLI fallback and timing evidence (2026-12-08)
 
 - [dogfood/2026-11-26-150341-install-harvest.md](dogfood/2026-11-26-150341-install-harvest.md) — bunker installation harvest and evidence limits (2026-11-26)

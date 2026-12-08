@@ -1,0 +1,4 @@
+delivery census tick=chimera-v2-dogfood-2026-12-08-04-01-54 ts=2026-12-08T04:12:36Z
+ticks window count 1000 returned 1000
+rows for this label: 1
+  {"id": "chimera-v2-dogfood-2026-12-08-04-01-54", "project_name": "chimera-v2-dogfood", "session_id": "chimera-v2-dogfood-2026-12-08-04-01-54", "status": "running", "outcome": "", "spawned_at": "2026-12-07T23:01:54-05:00", "completed_at": "", "exit_code": 0, "commits": 0, "files_changed": 0, "tokens_in": 0, "tokens_out": 0, "cost_usd": 0, "cost_source": "", "error": "", "created_at": "2026-12-07T23

@@ -1,0 +1,27 @@
+/home/kara/chimera-v2/src/chimera/blocked_models.py:640: UserWarning: blocked-models state outside any repo checkout: falling back to the machine-scoped ~/.chimera/blocked-models.json. Runs from a repo checkout keep per-install state instead (set CHIMERA_BLOCKED_MODELS_PATH to pin a location).
+  shared_registry = ModelBlockRegistry()
+{"provider": "deepseek", "env_var": "DEEPSEEK_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T04:07:25.650283Z"}
+{"provider": "openrouter", "env_var": "OPENROUTER_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T04:07:25.650364Z"}
+{"provider": "zai", "env_var": "ZAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T04:07:25.650395Z"}
+{"source": "task-router", "path": "/home/kara/task-router/data/tables/models.jsonl", "providers": 21, "event": "registry_source_selected", "level": "info", "timestamp": "2026-12-08T04:07:25.684947Z"}
+{"age_s": 909, "providers": 329, "stale": false, "event": "provider_cache_hit", "level": "info", "timestamp": "2026-12-08T04:07:25.751575Z"}
+{"providers": 6, "models": 9491, "unattributed": 5675, "event": "provider_discovery_done", "level": "info", "timestamp": "2026-12-08T04:07:25.773777Z"}
+[92m23:07:26 - LiteLLM:INFO[0m: utils.py:4007 - 
+LiteLLM completion() model= deepseek-v4-flash; provider = openai
+
+LiteLLM completion() model= deepseek-v4-flash; provider = openai
+{"model": "deepseek/deepseek-v4-flash", "provider": "deepseek", "error": "litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: 678a5129-8bb2-4061-8716-a9dd7eea408a)", "event": "budget_exhausted", "formation": "auto", "request_id": "64267f560d71413c", "level": "critical", "timestamp": "2026-12-08T04:07:27.875354Z"}
+{"model": "deepseek/deepseek-v4-flash", "reason": "quota", "cooldown_s": 900.0, "error": "Budget exhausted for model 'deepseek/deepseek-v4-flash' (provider: deepseek): litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: 678a5129-8bb2-4061-8716-a9dd7eea408a)", "event": "model_blocked_quota", "formation": "auto", "request_id": "64267f560d71413c", "level": "warning", "timestamp": "2026-12-08T04:07:27.875470Z"}
+{"error": "Budget exhausted for model 'deepseek/deepseek-v4-flash' (provider: deepseek): litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: 678a5129-8bb2-4061-8716-a9dd7eea408a)", "using": "fallback", "reason": "quota", "event": "dispatcher_call_failed", "formation": "auto", "request_id": "64267f560d71413c", "level": "warning", "timestamp": "2026-12-08T04:07:27.875755Z"}
+{"error": "dispatch produced no stages", "event": "dispatcher_parse_failed", "formation": "auto", "request_id": "64267f560d71413c", "level": "warning", "timestamp": "2026-12-08T04:07:27.875852Z"}
+{"stage": "worker_1", "kind": "worker", "original": "deepseek/deepseek-v4-pro", "remapped": "zai-coding-plan/glm-5.2", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "formation": "auto", "request_id": "64267f560d71413c", "level": "warning", "timestamp": "2026-12-08T04:07:27.876018Z"}
+{"stage": "aggregator", "kind": "aggregator", "original": "deepseek/deepseek-v4-flash", "remapped": "zai-coding-plan/glm-5.2", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "formation": "auto", "request_id": "64267f560d71413c", "level": "warning", "timestamp": "2026-12-08T04:07:27.876085Z"}
+[92m23:07:27 - LiteLLM:INFO[0m: utils.py:4007 - 
+LiteLLM completion() model= glm-5.2; provider = openai
+
+LiteLLM completion() model= glm-5.2; provider = openai
+[92m23:07:29 - LiteLLM:INFO[0m: utils.py:4007 - 
+LiteLLM completion() model= glm-5.2; provider = openai
+
+LiteLLM completion() model= glm-5.2; provider = openai
+warning: dispatch degraded — source=fallback (invalid_dag: dispatch produced no stages); the deliberation collapsed to a generic single-worker formation
