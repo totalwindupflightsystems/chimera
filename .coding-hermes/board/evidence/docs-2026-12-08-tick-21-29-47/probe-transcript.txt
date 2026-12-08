@@ -1,0 +1,105 @@
+AUDIT TICK: chimera-v2-docs-2026-12-08-21-29-47
+AUDITED TIP: 18b0654baabf77dc4ca7084f479e8db0ab2afc1c
+PROBE ROOT: /home/kara/.hermes/cache/scratch/chimera-docs-20261208-212947
+IMPORT BOUNDARY: /home/kara/chimera-v2/.venv/bin/python with PYTHONPATH=<probe-root>/src; surface script asserted imported chimera.__file__ under the probe root.
+
+COMMAND: git grep -nE ^## Close-out tiers|^\| \*\*T4\*\*|^3\. \*\*T4|^4\. "Endpoint|judge tier is produced -- docs/traceability-doctrine.md
+RC: 0
+STDOUT:
+docs/traceability-doctrine.md:59:## Close-out tiers
+docs/traceability-doctrine.md:69:| **T4** | judged | T3 plus an independent judge (LLM panel or human) graded the evidence |
+docs/traceability-doctrine.md:81:3. **T4 grades a T3 body.** A judge verdict stacked on T0–T2 evidence grades
+docs/traceability-doctrine.md:83:4. "Endpoint reachable" is not "feature works": a 200 on a health route is
+STDERR:
+
+
+COMMAND: git grep -nE ^\| \*\*T5\*\*|live boundary|end.to.end -- docs/traceability-doctrine.md
+RC: 1
+STDOUT:
+STDERR:
+
+
+COMMAND: read installed fleet traceability contract line 149
+RC: 0
+STDOUT:
+SKILL.md:149:- [ ] No `witness=live:<endpoint>` points at a daemon this tick started: a loopback probe killed at tick end is `witness=none:ephemeral-<what>-captured-in-evidence-artifact`, with the transcript as `evidence=`. Exercising that boundary still earns the row its T4 in the tier table — the tier is honest, the pointer is not durable, and the two are separate fields.
+STDERR:
+
+
+COMMAND: python3 /home/kara/.hermes/stand-in/docs/chimera-v2/tick-212947-surface.py
+RC: 0
+STDOUT:
+IMPORT: /home/kara/.hermes/cache/scratch/chimera-docs-20261208-212947/src/chimera/__init__.py
+HELP root rc= 0
+HELP config-group rc= 0
+CLI_COMMANDS: 6
+HELP config init rc= 0 flags= ['--force']
+HELP formations rc= 0 flags= []
+HELP mcp rc= 0 flags= []
+HELP models rc= 0 flags= []
+HELP run rc= 0 flags= ['--formation', '--json', '--quiet', '--verbose']
+HELP serve rc= 0 flags= ['--host', '--port']
+DOC_FLAG config init --force hits= ['README.md:219', 'docs/CONFIG.md:101', 'skills/chimera-usage/SKILL.md:433', 'skills/chimera-usage/SKILL.md:1387'] count= 4
+DOC_FLAG run --formation hits= ['README.md:37', 'README.md:505', 'README.md:515', 'AGENTS.md:172', 'docs/LITELLM_PIN.md:198', 'docs/README.md:36', 'docs/README_RELEASE_REVIEW_2026-10-27.md:11', 'docs/USAGE.md:10', 'docs/USAGE.md:92', 'docs/USAGE.md:149', 'docs/USAGE.md:550', 'docs/operations.md:76'] count= 21
+DOC_FLAG run --json hits= ['README.md:36', 'README.md:46', 'README.md:56', 'README.md:57', 'README.md:60', 'README.md:107', 'README.md:108', 'README.md:656', 'README.md:761', 'README.md:875', 'docs/CLI_PROXY.md:197', 'docs/CLI_PROXY.md:242'] count= 42
+DOC_FLAG run --quiet hits= ['README.md:35', 'README.md:46', 'README.md:52', 'README.md:53', 'README.md:54', 'README.md:94', 'README.md:95', 'README.md:107', 'README.md:761', 'README.md:875', 'docs/USAGE.md:31', 'docs/USAGE.md:52'] count= 32
+DOC_FLAG run --verbose hits= ['README.md:109', 'docs/USAGE.md:28', 'docs/USAGE.md:138', 'docs/USAGE.md:144'] count= 4
+DOC_FLAG serve --host hits= ['README.md:569', 'README.md:580', 'docs/CONFIG.md:833', 'skills/chimera-usage/SKILL.md:454'] count= 4
+DOC_FLAG serve --port hits= ['README.md:514', 'README.md:570', 'README.md:730', 'docs/CONFIG.md:833', 'docs/USAGE.md:44', 'docs/USAGE.md:554', 'skills/chimera-usage/SKILL.md:225', 'skills/chimera-usage/SKILL.md:454', 'skills/chimera-usage/SKILL.md:1072', 'skills/chimera-usage/SKILL.md:1457'] count= 10
+ROUTES: 18
+DOC_ROUTE DELETE /web/sessions/{session_id} src/chimera/web/routes.py:577 hits= [] count= 0
+DOC_ROUTE GET /.well-known/agent-card.json src/chimera/api/server.py:1816 hits= ['README.md:396', 'README.md:598', 'docs/INTEGRATION.md:104', 'docs/INTEGRATION.md:185', 'docs/SECURITY.md:62', 'docs/operations.md:103'] count= 6
+DOC_ROUTE GET /health src/chimera/api/server.py:1795 hits= ['README.md:358', 'README.md:359', 'README.md:360', 'README.md:361', 'README.md:401', 'README.md:452', 'README.md:466', 'README.md:499', 'README.md:518', 'README.md:547', 'README.md:737', 'README.md:747'] count= 124
+DOC_ROUTE GET /metrics src/chimera/api/server.py:1483 hits= ['README.md:251', 'README.md:363', 'README.md:367', 'README.md:374', 'README.md:380', 'README.md:382', 'README.md:598', 'AGENTS.md:25', 'docs/README.md:16', 'docs/README.md:87', 'docs/RESILIENCE.md:80', 'docs/SECURITY.md:66'] count= 19
+DOC_ROUTE GET /v1/formations src/chimera/api/server.py:1811 hits= ['README.md:111', 'README.md:597', 'README.md:611', 'README.md:874', 'docs/INTEGRATION.md:103', 'docs/INTEGRATION.md:183', 'docs/OPENAI_API.md:568', 'docs/OPENAI_API.md:710', 'docs/OPENAI_API.md:883', 'docs/SECURITY.md:61', 'docs/USAGE.md:143', 'docs/USAGE.md:164'] count= 20
+DOC_ROUTE GET /v1/health src/chimera/api/server.py:1501 hits= ['README.md:359', 'README.md:360', 'README.md:361', 'README.md:401', 'README.md:452', 'README.md:466', 'README.md:499', 'README.md:518', 'README.md:547', 'README.md:737', 'README.md:748', 'README.md:766'] count= 102
+DOC_ROUTE GET /v1/health/live src/chimera/api/server.py:1776 hits= ['README.md:361', 'README.md:737', 'AGENTS.md:93', 'docs/INTEGRATION.md:107', 'docs/INTEGRATION.md:182', 'docs/INTEGRATION.md:183', 'docs/INTEGRATION.md:519', 'docs/INTEGRATION.md:538', 'docs/INTEGRATION.md:702', 'docs/OPENAI_API.md:724', 'docs/RESILIENCE.md:155', 'docs/SECURITY.md:53'] count= 17
+DOC_ROUTE GET /v1/health/ready src/chimera/api/server.py:1681 hits= ['README.md:360', 'README.md:452', 'README.md:466', 'docs/CONFIG.md:974', 'docs/CONFIG.md:1109', 'docs/INTEGRATION.md:106', 'docs/INTEGRATION.md:183', 'docs/INTEGRATION.md:520', 'docs/INTEGRATION.md:539', 'docs/INTEGRATION.md:702', 'docs/OPENAI_API.md:725', 'docs/OPENAI_API.md:801'] count= 31
+DOC_ROUTE GET /v1/models src/chimera/api/server.py:1852 hits= ['README.md:111', 'README.md:597', 'README.md:806', 'README.md:873', 'docs/CLI_PROXY.md:39', 'docs/CLI_PROXY.md:170', 'docs/CLI_PROXY.md:171', 'docs/CLI_PROXY.md:184', 'docs/CLI_PROXY.md:256', 'docs/CONFIG.md:577', 'docs/CONFIG.md:661', 'docs/CONFIG.md:929'] count= 41
+DOC_ROUTE GET /web/ src/chimera/web/routes.py:776 hits= ['README.md:114', 'README.md:354', 'README.md:782', 'docs/INTEGRATION.md:110', 'docs/INTEGRATION.md:111', 'docs/INTEGRATION.md:112', 'docs/INTEGRATION.md:113', 'docs/INTEGRATION.md:114', 'docs/INTEGRATION.md:115', 'docs/INTEGRATION.md:116', 'docs/INTEGRATION.md:118', 'docs/INTEGRATION.md:119'] count= 72
+DOC_ROUTE GET /web/sessions/{session_id} src/chimera/web/routes.py:550 hits= [] count= 0
+DOC_ROUTE GET /web/sse/{session_id} src/chimera/web/routes.py:612 hits= ['docs/INTEGRATION.md:308'] count= 1
+DOC_ROUTE GET /web/{asset_path:path} src/chimera/web/routes.py:802 hits= [] count= 0
+DOC_ROUTE POST /v1/chat/completions src/chimera/api/server.py:1956 hits= ['README.md:143', 'README.md:323', 'README.md:352', 'README.md:585', 'README.md:602', 'README.md:832', 'README.md:844', 'README.md:871', 'README.md:889', 'docs/CLI_PROXY.md:38', 'docs/CLI_PROXY.md:131', 'docs/CLI_PROXY.md:173'] count= 60
+DOC_ROUTE POST /v1/deliberate src/chimera/api/server.py:1886 hits= ['README.md:519', 'README.md:585', 'README.md:589', 'README.md:601', 'README.md:622', 'README.md:663', 'README.md:831', 'README.md:846', 'README.md:872', 'README.md:886', 'AGENTS.md:178', 'docs/CONFIG.md:181'] count= 76
+DOC_ROUTE POST /web/debug/reset src/chimera/web/routes.py:590 hits= ['docs/INTEGRATION.md:115', 'docs/INTEGRATION.md:122', 'docs/SECURITY.md:126', 'skills/chimera-usage/SKILL.md:499', 'skills/chimera-usage/SKILL.md:828'] count= 5
+DOC_ROUTE POST /web/sessions src/chimera/web/routes.py:233 hits= ['docs/INTEGRATION.md:111', 'docs/INTEGRATION.md:112', 'docs/INTEGRATION.md:113', 'docs/INTEGRATION.md:114', 'docs/INTEGRATION.md:118', 'docs/INTEGRATION.md:119', 'docs/INTEGRATION.md:120', 'docs/INTEGRATION.md:274', 'docs/INTEGRATION.md:294', 'docs/INTEGRATION.md:297', 'docs/README.md:41', 'docs/SECURITY.md:71'] count= 31
+DOC_ROUTE POST /web/sessions/{session_id}/chat src/chimera/web/routes.py:240 hits= [] count= 0
+MCP_TOOLS: [('chimera_deliberate', 129), ('chimera_formations', 275), ('chimera_models', 284)]
+DOC_MCP chimera_deliberate hits= ['README.md:398', 'README.md:876', 'docs/INTEGRATION.md:454', 'docs/LITELLM_PIN.md:207', 'docs/LITELLM_PIN.md:308', 'docs/USAGE.md:155', 'docs/USAGE.md:243', 'docs/USAGE.md:288', 'docs/USAGE.md:290', 'skills/chimera-usage/SKILL.md:104', 'skills/chimera-usage/SKILL.md:115', 'skills/chimera-usage/SKILL.md:121'] count= 15
+DOC_MCP chimera_formations hits= ['README.md:398', 'README.md:877', 'docs/USAGE.md:164', 'docs/USAGE.md:244', 'skills/chimera-usage/SKILL.md:677'] count= 5
+DOC_MCP chimera_models hits= ['README.md:398', 'README.md:878', 'docs/USAGE.md:245', 'skills/chimera-usage/SKILL.md:678', 'skills/chimera-usage/SKILL.md:1655'] count= 5
+EXPORTS: 24 ['Aggregator', 'BudgetExhaustedError', 'ChimeraConfig', 'Defaults', 'DeliberationResult', 'DeliberationTrace', 'DispatchOutcome', 'DispatchRepair', 'DispatchResult', 'Dispatcher', 'Engine', 'FormationDAG', 'FormationPreset', 'Gateway', 'GatewayResponse', 'LiteLLMGateway', 'ModelEntry', 'Provider', 'Stage', 'StageSpan', 'WorkerPrompt', 'load_config', 'trace_to_mermaid', '__version__']
+DOC_EXPORT Aggregator hits= ['README.md:275', 'README.md:293', 'README.md:321', 'README.md:336', 'README.md:337', 'docs/EDGE_CASES.md:27', 'docs/EDGE_CASES.md:62', 'docs/EDGE_CASES.md:67'] count= 12
+DOC_EXPORT BudgetExhaustedError hits= ['docs/EDGE_CASES.md:60', 'docs/EDGE_CASES.md:92', 'docs/FAILURE_RESILIENCE.md:64', 'docs/FAILURE_RESILIENCE.md:68'] count= 4
+DOC_EXPORT ChimeraConfig hits= ['docs/CONFIG.md:717', 'docs/CONFIG.md:1034', 'docs/CONFIG.md:1365'] count= 3
+DOC_EXPORT Defaults hits= ['skills/chimera-usage/SKILL.md:848'] count= 1
+DOC_EXPORT DeliberationResult hits= ['docs/EDGE_CASES.md:68'] count= 1
+DOC_EXPORT DeliberationTrace hits= ['README.md:61', 'docs/USAGE.md:75', 'skills/chimera-usage/SKILL.md:243', 'skills/chimera-usage/SKILL.md:305'] count= 4
+DOC_EXPORT DispatchOutcome hits= [] count= 0
+DOC_EXPORT DispatchRepair hits= [] count= 0
+DOC_EXPORT DispatchResult hits= ['docs/EDGE_CASES.md:63'] count= 1
+DOC_EXPORT Dispatcher hits= ['README.md:264', 'README.md:319', 'README.md:324', 'README.md:325', 'README.md:326', 'README.md:327', 'docs/EDGE_CASES.md:63', 'docs/EDGE_CASES.md:82'] count= 10
+DOC_EXPORT Engine hits= ['README.md:128', 'README.md:136', 'README.md:318', 'README.md:323', 'README.md:324', 'README.md:327', 'README.md:330', 'README.md:331'] count= 33
+DOC_EXPORT FormationDAG hits= ['docs/EDGE_CASES.md:79'] count= 1
+DOC_EXPORT FormationPreset hits= [] count= 0
+DOC_EXPORT Gateway hits= ['README.md:1', 'AGENTS.md:5', 'docs/EDGE_CASES.md:93', 'docs/FAILURE_RESILIENCE.md:44'] count= 4
+DOC_EXPORT GatewayResponse hits= ['docs/EDGE_CASES.md:36', 'docs/EDGE_CASES.md:38', 'docs/EDGE_CASES.md:46', 'docs/FAILURE_RESILIENCE.md:27', 'docs/FAILURE_RESILIENCE.md:57', 'docs/SECURITY.md:220'] count= 6
+DOC_EXPORT LiteLLMGateway hits= ['README.md:128', 'README.md:136', 'docs/CONFIG.md:862', 'docs/README.md:88', 'skills/chimera-usage/SKILL.md:1120', 'skills/chimera-usage/SKILL.md:1127', 'skills/chimera-usage/SKILL.md:1131'] count= 7
+DOC_EXPORT ModelEntry hits= ['docs/CONFIG.md:667', 'docs/OPENAI_API.md:676'] count= 2
+DOC_EXPORT Provider hits= ['README.md:456', 'README.md:763', 'README.md:917', 'CONTRIBUTING.md:35', 'docs/CLI_PROXY.md:189', 'docs/CLI_PROXY.md:251', 'docs/CONFIG.md:728', 'docs/CONFIG.md:746'] count= 26
+DOC_EXPORT Stage hits= ['docs/CONFIG.md:294', 'docs/EDGE_CASES.md:12', 'docs/FAILURE_RESILIENCE.md:7', 'docs/GITREINS.md:107', 'docs/OPENAI_API.md:468', 'skills/chimera-usage/SKILL.md:1360'] count= 6
+DOC_EXPORT StageSpan hits= [] count= 0
+DOC_EXPORT WorkerPrompt hits= [] count= 0
+DOC_EXPORT load_config hits= ['README.md:118', 'README.md:123', 'README.md:128', 'README.md:135', 'README.md:188', 'docs/CONFIG.md:716', 'docs/CONFIG.md:861', 'skills/chimera-usage/SKILL.md:336'] count= 13
+DOC_EXPORT trace_to_mermaid hits= [] count= 0
+DOC_EXPORT __version__ hits= [] count= 0
+TRANSCRIPT: /home/kara/.hermes/stand-in/docs/chimera-v2/tick-212947-surface-transcript.txt
+STDERR:
+
+
+AUDIENCE COVERAGE: developer=CONTRIBUTING/docs index; operator=README server/docs/operations/CONFIG; integrator=INTEGRATION/OPENAI_API/USAGE/MCP; end-user=README web UI quickstart. CLI flags: every registered run/serve/config-init flag has reader-corpus hits. MCP tools: all three named in reader docs. Route zero-hit results were manually classified: docs use {id} normalization for {session_id}; asset catch-all is implementation detail. Python export zero hits are already owned by pending DOC-53. Config zero hits: worker_models owned by DOC-63; health_endpoint_budget_s owned by DOC-35; configured_provider_names is a computed property, not a YAML key.
+
+LIMITS: exact-tip deployed service, browser UI, provider-backed E2E, Docker and wheel-install paths were not run in this tick. No product docs were edited.
+
+ch:trace row=DOC-81 spec=docs/traceability-doctrine.md#close-out-tiers wave=none:serial-docs-audit test=none:doc-audit-no-arm doc=docs/traceability-doctrine.md prompt=/home/kara/.hermes/skills/coding-hermes-traceability/SKILL.md evidence=.coding-hermes/board/evidence/docs-2026-12-08-tick-21-29-47/probe-transcript.txt witness=none:repo-doc-and-fleet-contract-readback verdict=none:open-finding commit=none:open memory=none:not-yet-written
