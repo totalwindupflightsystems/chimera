@@ -1,0 +1,69 @@
+CHIMERA V2 DOCS AUDIT — RELEASE-STALE SKILL PROBE
+
+$ audited tip: git rev-parse HEAD
+rc=0
+61097a016420341d50a6a07f9c6e107dd1b0a03c
+
+$ tree version: grep -n -m1 ^version pyproject.toml
+rc=0
+7:version = "0.4.0"
+
+$ released tags: git tag --list v0.* --sort=-v:refname
+rc=0
+v0.3.0
+v0.2.9
+v0.2.8
+v0.2.7
+v0.2.6
+v0.2.0
+
+$ live PyPI JSON: https://pypi.org/pypi/chimera-deliberation/json
+rc=0
+info.version=0.3.0
+recent releases=0.2.6,0.2.7,0.2.8,0.2.9,0.3.0
+
+$ live wheel: https://files.pythonhosted.org/packages/4f/e5/e1d521db02a1cccaf4d64e0c6943e98016c8d20ffe9729fc3638cb450ed4/chimera_deliberation-0.3.0-py3-none-any.whl
+rc=0
+filename=chimera_deliberation-0.3.0-py3-none-any.whl
+wheel chimera/chimera.yaml.example bytes=4564 sha256=8c74e02f1976f56ac52a4c105714572bb5c506c34ad006866c9d5659607a1f8a
+repo  chimera.yaml.example          bytes=4564 sha256=8c74e02f1976f56ac52a4c105714572bb5c506c34ad006866c9d5659607a1f8a
+byte_identical=True
+
+$ git show HEAD:skills/chimera-usage/SKILL.md | sed -n '346,349p'
+rc=0
+346|20. **PyPI lags HEAD by weeks — the fixes you read about may not be
+347|    published.** PyPI latest 0.2.1 (Aug 23) still dead-ends the README
+348|    quickstart; the repair (wheel ships example + `config init`) exists in
+349|    HEAD 0.2.3 but is unreleased. Build/install from a HEAD wheel:
+
+$ git show HEAD:skills/chimera-usage/SKILL.md | sed -n '1021,1042p'
+rc=0
+1021|- **Build matters more than version string (run 26).** Three builds can all report
+1022|  `version: 0.2.7` and behave differently: PyPI 0.2.7 (2026-09-21), a deployed service
+1023|  whose `/health.commit` is old, and a checkout at HEAD. Before trusting any behavior
+1024|  below, run `curl -s localhost:8765/health | jq -r .commit` and compare it with
+1025|  `git rev-parse --short origin/main`; `python scripts/smoke_live.py` prints
+1026|  STALE / CODE-CURRENT / CURRENT / UNVERIFIABLE and exits non-zero on STALE.
+1027|- **DF-CHIMERA-V2-93 (P2) — FIXED at HEAD (19a86df), still live on the deployed build.**
+1028|  The price behind a trace cost used to be provider-agnostic and last-writer-wins
+1029|  (deepseek/deepseek-v4-flash billed at clinepass 0.44/1.32 per M while the call went to
+1030|  api.deepseek.com at 0.15/0.60). At HEAD `config.cost_provenance[model_id]` records
+1031|  `{"tier": "provider"|"unattributed"|"catalog", "source_provider", "source_model"}` and
+1032|  the per-(provider, model) lookup wins. On an older build, recompute the cost yourself.
+1033|- **DF-CHIMERA-V2-94 (P3) — FIXED at HEAD (e1b4bb8).** A `TASK_ROUTER_HOME` without
+1034|  `data/tables/models.jsonl` now logs `task_router_home_registry_missing` at WARNING with
+1035|  both the `missing` and `fallback` paths instead of silently serving another checkout.
+1036|- **DF-CHIMERA-V2-92 (P1) — open on the PUBLISHED artifact (run 26, row 97).** The fix
+1037|  (4f9b514 + a boundary test) is merged and green at HEAD, but no release has been cut
+1038|  since 0.2.7: `pip install chimera-deliberation[full]==0.2.7` + `chimera config init`
+1039|  still writes an 83,677-byte operator config (master001:20128, 42 models) because the
+1040|  wheel's `chimera.yaml.example` is byte-identical to `chimera.yaml.fleet`. If you are on
+1041|  a PyPI wheel, do NOT treat the generated `chimera.yaml` as a starter — take the repo's
+1042|  ~120-line `chimera.yaml.example` instead.
+
+$ git show HEAD:skills/chimera-usage/SKILL.md | sed -n '1052,1055p'
+rc=0
+1052|## Which build am I on (run 26, 2026-10-23) — the delivery chain is the surface
+1053|
+1054|Before reporting or debugging any behavior above, identify the build. Three of them
+1055|exist at once and all say `version: 0.2.7`:
