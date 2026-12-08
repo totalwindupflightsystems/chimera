@@ -1,0 +1,241 @@
+
+══════════ Bunker Server Status (18 servers registered, 6 declared in the fleet inventory) ══════════
+
+── bunker-drs-01 ──
+  Hostname: bunker-drs-01
+  URL:      https://<redacted-ip>:10001
+  Version:  0.4.0
+  Status:   ONLINE
+  Uptime:   20d 21h 38m
+  Agents:   0/20
+  /tmp:     HOST-SHARED — agent sessions see the host /tmp
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  ⚠  WARNING: Private /tmp is NOT active on this host.           ║
+  ║  Agent exec sessions share the host /tmp; the README's        ║
+  ║  'Private /tmp per agent' promise does not hold here.         ║
+  ╚══════════════════════════════════════════════════════════╝
+  Reason:   the pam_namespace drop-in configuration is missing
+  Net mode: shared — host network namespace (no network isolation: shared loopback, global port space) — NOT tenant isolation
+  Egress:   open, allowlist, none
+  Residue:  0 orphan users, 0 orphan homes, 0 orphan keys, 0 stale linger entries (0 registered agents)
+  CPU:      88.5%
+  Memory:   1.4 GB / 31.2 GB
+  Disk:     1% (24.1 GB/1.7 TB)
+
+── bunker-las-01 ──
+  URL:      http://<redacted-ip>:19090
+  Status:   OFFLINE
+  Error:    server info: deadline_exceeded: Post "http://<redacted-ip>:19090/bunker.v1.Bunkerd/ServerInfo": dial tcp <redacted-ip>:19090: i/o timeout
+  Fleet:    FAILED — registry URL http://<redacted-ip>:19090 uses port 19090, which is not a declared port for this host (declared: 10001, 10002) — and it did not answer there either — PORT DISCREPANCY (GAP-083, measured live 2026-09-18 and re-probed 2026-09-19): this host's daemon serves a SINGLE listener on :18080 (the demo-layout REST port) — it never listened on the fleet's :10001/:10002. The client registry entry for this host points at :19090, a port this host has never listened on, so a client that selects it by name cannot connect even while the daemon is up. Either normalize the daemon to :10001/:10002 or amend this declaration with a deliberate, documented exception — until then the mismatch is reported loudly.
+            declared in the committed fleet inventory (internal/fleet/inventory.yaml); the local registry does not satisfy that declaration
+
+── bunker-las-02 ──
+  Hostname: bunker-las-02
+  URL:      http://<redacted-ip>:10001
+  Version:  0.4.0
+  Status:   ONLINE
+  Uptime:   1d 0h 13m
+  Agents:   0/8
+  /tmp:     HOST-SHARED — agent sessions see the host /tmp
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  ⚠  WARNING: Private /tmp is NOT active on this host.           ║
+  ║  Agent exec sessions share the host /tmp; the README's        ║
+  ║  'Private /tmp per agent' promise does not hold here.         ║
+  ╚══════════════════════════════════════════════════════════╝
+  Reason:   the pam_namespace drop-in configuration is missing
+  Net mode: shared — host network namespace (no network isolation: shared loopback, global port space) — NOT tenant isolation
+  Egress:   open, allowlist, none
+  Residue:  0 orphan users, 0 orphan homes, 0 orphan keys, 11 stale linger entries (0 registered agents)
+            residue present: this host holds agent users/homes/keys/linger entries with no registered agent behind them
+  CPU:      22.7%
+  Memory:   4.0 GB / 31.1 GB
+  Disk:     68% (150.9 GB/220.6 GB)
+  Docker:   1 containers
+  Fleet:    OK — registered at http://<redacted-ip>:10001, reachable, port 10001 declared, version 0.4.0 at or above the 0.1.4 floor
+
+── bunker-las-03 ──
+  Hostname: bunker-las-03
+  URL:      https://<redacted-ip>:10001
+  Version:  0.4.0
+  Status:   ONLINE
+  Uptime:   1d 0h 31m
+  Agents:   0/8
+  /tmp:     HOST-SHARED — agent sessions see the host /tmp
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  ⚠  WARNING: Private /tmp is NOT active on this host.           ║
+  ║  Agent exec sessions share the host /tmp; the README's        ║
+  ║  'Private /tmp per agent' promise does not hold here.         ║
+  ╚══════════════════════════════════════════════════════════╝
+  Reason:   the pam_namespace drop-in configuration is missing
+  Net mode: shared — host network namespace (no network isolation: shared loopback, global port space) — NOT tenant isolation
+  Egress:   open, allowlist, none
+  Residue:  0 orphan users, 0 orphan homes, 0 orphan keys, 0 stale linger entries (0 registered agents)
+  CPU:      6.2%
+  Memory:   9.8 GB / 31.1 GB
+  Disk:     52% (115.4 GB/220.6 GB)
+  Docker:   1 containers
+  Fleet:    OK — registered at https://<redacted-ip>:10001, reachable, port 10001 declared, version 0.4.0 at or above the 0.1.4 floor
+
+── bunker-las-04 ──
+  URL:      http://<redacted-ip>:10001
+  Status:   OFFLINE
+  Error:    server info: deadline_exceeded: Post "http://<redacted-ip>:10001/bunker.v1.Bunkerd/ServerInfo": dial tcp <redacted-ip>:10001: i/o timeout
+  Fleet:    FAILED — registered at http://<redacted-ip>:10001 on a declared port but its daemon did not answer
+            declared in the committed fleet inventory (internal/fleet/inventory.yaml); the local registry does not satisfy that declaration
+
+── bunker-mvp ──
+  Hostname: bunker-mvp
+  URL:      http://<redacted-ip>:19090
+  Version:  0.4.0
+  Status:   ONLINE
+  Uptime:   5d 19h 17m
+  Agents:   1/50
+  /tmp:     private (per-session pam_namespace instance)
+  Net mode: shared — host network namespace (no network isolation: shared loopback, global port space) — NOT tenant isolation
+  Egress:   open, allowlist, none
+  Residue:  0 orphan users, 0 orphan homes, 20 orphan keys, 0 stale linger entries (13 registered agents)
+            residue present: this host holds agent users/homes/keys/linger entries with no registered agent behind them
+  CPU:      7.7%
+  Memory:   2.4 GB / 15.2 GB
+  Disk:     47% (70.6 GB/149.9 GB)
+  Docker:   13 containers
+  Fleet:    OK — registered at http://<redacted-ip>:19090, reachable, port 19090 declared, version 0.4.0 at or above the 0.1.4 floor
+
+── coding-hermes-remote-bunker-01 ──
+  URL:      https://<redacted-ip>:10001
+  Status:   OFFLINE
+  Error:    server info: deadline_exceeded: Post "https://<redacted-ip>:10001/bunker.v1.Bunkerd/ServerInfo": dial tcp <redacted-ip>:10001: i/o timeout
+
+── cube-las-00 ──
+  URL:      http://<redacted-ip>:18080
+  Status:   OFFLINE
+  Error:    server info: deadline_exceeded: Post "http://<redacted-ip>:18080/bunker.v1.Bunkerd/ServerInfo": dial tcp <redacted-ip>:18080: i/o timeout
+  Fleet:    FAILED — registered at http://<redacted-ip>:18080 on a declared port but its daemon did not answer
+            declared in the committed fleet inventory (internal/fleet/inventory.yaml); the local registry does not satisfy that declaration
+
+── dedi-2 ──
+  Hostname: dev
+  URL:      http://<redacted-ip>:18080
+  Version:  0.2.1
+  Status:   ONLINE
+  Uptime:   24d 20h 0m
+  Agents:   0/50
+  /tmp:     HOST-SHARED — agent sessions see the host /tmp
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  ⚠  WARNING: Private /tmp is NOT active on this host.           ║
+  ║  Agent exec sessions share the host /tmp; the README's        ║
+  ║  'Private /tmp per agent' promise does not hold here.         ║
+  ╚══════════════════════════════════════════════════════════╝
+  Reason:   the pam_namespace drop-in configuration is missing
+  Net mode: shared — host network namespace (no network isolation: shared loopback, global port space) — NOT tenant isolation
+  Egress:   open, allowlist, none
+  Residue:  0 orphan users, 0 orphan homes, 0 orphan keys, 0 stale linger entries (31 registered agents)
+  CPU:      3262.5%
+  Memory:   28.3 GB / 503.6 GB
+  Disk:     13% (256.7 GB/1.9 TB)
+  Docker:   31 containers
+
+── dfhead ──
+  URL:      http://<redacted-ip>:28080
+  Status:   OFFLINE
+  Error:    server info: unavailable: dial tcp <redacted-ip>:28080: connect: connection refused
+
+── hermes-fleet-01 ──
+  URL:      https://<redacted-ip>:10001
+  Status:   OFFLINE
+  Error:    server info: unavailable: refusing to dial https://<redacted-ip>:10001: tls-config-contradictory: server "hermes-fleet-01" has an unusable cert_pin: want 64 hex characters (sha256), got 62 — re-pin with: bunker connect --tls self-signed --accept-cert https://<redacted-ip>:10001
+
+── hermes-fleet-02 ──
+  URL:      https://<redacted-ip>:10001
+  Status:   OFFLINE
+  Error:    server info: deadline_exceeded: Post "https://<redacted-ip>:10001/bunker.v1.Bunkerd/ServerInfo": dial tcp <redacted-ip>:10001: i/o timeout
+
+── hermes-fleet-03 ──
+  URL:      https://<redacted-ip>:10001
+  Status:   OFFLINE
+  Error:    server info: deadline_exceeded: Post "https://<redacted-ip>:10001/bunker.v1.Bunkerd/ServerInfo": dial tcp <redacted-ip>:10001: i/o timeout
+
+── hermes-fleet-04 ──
+  URL:      https://<redacted-ip>:10001
+  Status:   OFFLINE
+  Error:    server info: deadline_exceeded: Post "https://<redacted-ip>:10001/bunker.v1.Bunkerd/ServerInfo": dial tcp <redacted-ip>:10001: i/o timeout
+
+── hermes-fleet-05 ──
+  URL:      https://<redacted-ip>:10001
+  Status:   OFFLINE
+  Error:    server info: deadline_exceeded: Post "https://<redacted-ip>:10001/bunker.v1.Bunkerd/ServerInfo": dial tcp <redacted-ip>:10001: i/o timeout
+
+── hermes4friends ──
+  Hostname: hermes-demo
+  URL:      http://<redacted-ip>:19090
+  Version:  0.1.4
+  Status:   ONLINE
+  Uptime:   71d 23h 33m
+  Agents:   4/12
+  /tmp:     private (per-session pam_namespace instance)
+  Net mode: not reported by this daemon — it predates network-isolation reporting
+  Egress:   not reported by this daemon — it predates egress reporting; --egress-mode allowlist/none spawns are REFUSED by this CLI
+  Residue:  0 orphan users, 0 orphan homes, 0 orphan keys, 0 stale linger entries (4 registered agents)
+  CPU:      11.4%
+  Memory:   5.3 GB / 15.2 GB
+  Disk:     51% (77.2 GB/149.9 GB)
+  Docker:   4 containers
+
+── judgebox ──
+  Hostname: karaHermes-mde-7840hs
+  URL:      http://localhost:10001
+  Version:  0.2.1
+  Status:   ONLINE
+  Uptime:   14d 12h 41m
+  Agents:   0/20
+  /tmp:     HOST-SHARED — agent sessions see the host /tmp
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  ⚠  WARNING: Private /tmp is NOT active on this host.           ║
+  ║  Agent exec sessions share the host /tmp; the README's        ║
+  ║  'Private /tmp per agent' promise does not hold here.         ║
+  ╚══════════════════════════════════════════════════════════╝
+  Reason:   the pam_namespace drop-in configuration is missing
+  Net mode: shared — host network namespace (no network isolation: shared loopback, global port space) — NOT tenant isolation
+  Egress:   open, allowlist, none
+  Residue:  0 orphan users, 0 orphan homes, 13 orphan keys, 0 stale linger entries (0 registered agents)
+            residue present: this host holds agent users/homes/keys/linger entries with no registered agent behind them
+  CPU:      0.0%
+  Memory:   13.4 GB / 59.6 GB
+  Disk:     ! 83% (1.5 TB/1.8 TB)
+
+── karaHermes-mde-7840hs ──
+  Hostname: karaHermes-mde-7840hs
+  URL:      http://localhost:10001
+  Version:  0.2.1
+  Status:   ONLINE
+  Uptime:   14d 12h 41m
+  Agents:   0/20
+  /tmp:     HOST-SHARED — agent sessions see the host /tmp
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  ⚠  WARNING: Private /tmp is NOT active on this host.           ║
+  ║  Agent exec sessions share the host /tmp; the README's        ║
+  ║  'Private /tmp per agent' promise does not hold here.         ║
+  ╚══════════════════════════════════════════════════════════╝
+  Reason:   the pam_namespace drop-in configuration is missing
+  Net mode: shared — host network namespace (no network isolation: shared loopback, global port space) — NOT tenant isolation
+  Egress:   open, allowlist, none
+  Residue:  0 orphan users, 0 orphan homes, 13 orphan keys, 0 stale linger entries (0 registered agents)
+            residue present: this host holds agent users/homes/keys/linger entries with no registered agent behind them
+  CPU:      823.4%
+  Memory:   13.4 GB / 59.6 GB
+  Disk:     ! 83% (1.5 TB/1.8 TB)
+
+══════════ Fleet inventory coverage (6 declared, 3 failing) ══════════
+  FAIL bunker-las-01    PORT_MISMATCH      registry URL http://<redacted-ip>:19090 uses port 19090, which is not a declared port for this host (declared: 10001, 10002) — and it did not answer there either — PORT DISCREPANCY (GAP-083, measured live 2026-09-18 and re-probed 2026-09-19): this host's daemon serves a SINGLE listener on :18080 (the demo-layout REST port) — it never listened on the fleet's :10001/:10002. The client registry entry for this host points at :19090, a port this host has never listened on, so a client that selects it by name cannot connect even while the daemon is up. Either normalize the daemon to :10001/:10002 or amend this declaration with a deliberate, documented exception — until then the mismatch is reported loudly.
+  OK   bunker-las-02    OK                 registered at http://<redacted-ip>:10001, reachable, port 10001 declared, version 0.4.0 at or above the 0.1.4 floor
+  OK   bunker-las-03    OK                 registered at https://<redacted-ip>:10001, reachable, port 10001 declared, version 0.4.0 at or above the 0.1.4 floor
+  FAIL bunker-las-04    UNREACHABLE        registered at http://<redacted-ip>:10001 on a declared port but its daemon did not answer
+  OK   bunker-mvp       OK                 registered at http://<redacted-ip>:19090, reachable, port 19090 declared, version 0.4.0 at or above the 0.1.4 floor
+  FAIL cube-las-00      UNREACHABLE        registered at http://<redacted-ip>:18080 on a declared port but its daemon did not answer
+bunker: tls-config-contradictory: server "hermes-fleet-01": server info: unavailable: refusing to dial https://<redacted-ip>:10001: tls-config-contradictory: server "hermes-fleet-01" has an unusable cert_pin: want 64 hex characters (sha256), got 62 — re-pin with: bunker connect --tls self-signed --accept-cert https://<redacted-ip>:10001
