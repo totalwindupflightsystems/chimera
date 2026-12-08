@@ -685,3 +685,62 @@ Perf (Step 2b, quiet): headline op = CLI deliberation round trip; cold 50.89s wa
 Install leg: fresh battery launched THIS tick at bunker-mvp agent 5771d3a0 (identity chimera, frozen HEAD 67120b9 sync), evidence collector /tmp/bunker-qa-evidence-20261208T105140Z-4137602.jsonl; battery FINISHED and COLLECTED (evidence dir /home/kara/.hermes/qa/evidence/chimera/qa-20261208T110648Z, sha256 ed6716fc...d99e98, 30 rows): fresh-install OK, lint OK, tests OK (pytest -x -q 2446/2446), ci-pass OK (act 5/5 jobs green), docker_build OK, compose_config OK, upgrade OK, target-binding/launch/collect OK; docker-deploy SKIPPED by safety gate (controller is the live Hermes host), ui-probe N/A, WARN evidence-outside-repo, 5 chaos cells + one collect sub-cell UNVERIFIED, teardown unverified (agent holds ttl 4h). No SKIPPED-install-bunker row owed: the host, credential and spawn were available and the install leg ran and passed its runnable cells.
 
 Records: DuckBrain key /dogfood/chimera-v2/chimera-v2-dogfood-2026-12-08-10-44-14 (namespace chimera-v2, record f2e7b950-09bd-4ad1-9a70-7d6d49aa2f02), written and disk-read-back verified before this entry (stale-build banner disclosed). Evidence: .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-10-44-14/ (summary.md, 3 full trace JSONs + cold-run transcription, 4 time captures, root-cause stderr). Report: docs/dogfood/2026-12-08-104414-integration.md. Diagnostics: 10:44:14 UTC section in docs/dogfood/diagnostics.md. Usage skill: CLI section in skills/chimera-usage/SKILL.md (append carries sibling fires' uncommitted MCP sections — disclosed). Operator capture errors disclosed: cold-run JSON not captured to disk (transcribed fields), warm wall number lost to a -f format without %e.
+## 2026-12-08 — MCP stdio conformance walk; big-frame + discovery-startup findings (11:24 fire)
+
+Tick chimera-v2-dogfood-2026-12-08-11-24-46 | verdict: PROMISING-BUT-ROUGH | promise: one
+call gives a team of models over MCP — reality the official-SDK integration is solid
+(mcp 2.x client against the 1.28.1-built server, initialize 630-654ms warm, tools complete,
+serverInfo honestly 0.4.0) and quota-remap serves a real 3-stage panel, but two wire-level
+defects are filed this fire.
+
+Findings (filed rows, minter ids): DF-CHIMERA-V2-162 (P3, tool replies arrive as single
+newline-delimited JSON frames measured 155,282B for chimera_models and 100,810B for a
+deliberation reply; a raw-stdlib asyncio-default-64KB client raises LimitOverrunError 0.76s
+in — official SDK 2.2.0 survives at 32ms; no compact form or cap exists) and
+DF-CHIMERA-V2-163 (P3, config-load provider discovery synchronously re-fetches models.dev
+when the ~1h cache is stale BEFORE initialize answers: measured init 1912ms stale vs 654/630ms
+warm, fetch window 1.23s; offline bound code-read only at a 30s urlopen timeout in
+src/chimera/provider_discovery.py:331, disclosed not experienced). Corroborations, no rows:
+DF-CHIMERA-V2-9 fix live; engine quota-remap honest (engine_quota_blocked_remap stderr events,
+degraded flags on the raw-path shape); DF-CHIMERA-V2-161 stderr chatter confirmed on the MCP
+surface; stdout purity holds (every stdout line JSON-RPC). Attributed UPSTREAM, disclosed
+unfiled: unknown-method answers -32602 (not -32601) and a legacy batch array is dropped with
+NO reply — both byte-identical on a bare FastMCP running the same bundled mcp 1.28.1
+(attribution-results.txt).
+
+Real use numbers: deliberation wall 48.8s cold, 114.0s identical-prompt repeat (noisy pair,
+cold-faster — provider inference-bound, stages differ, no PERF row); SDK-path wall 67.05s vs
+trace total_duration_ms 67047 → client+product overhead ~6ms; costs $0.016/$0.060/$0.031 on
+three real tasks (answers structured and usable); ping 50.2-50.3ms; prompts/resources lists
+valid-empty. mcp 2.x client compat verified (attr-shape crashes on server_info/is_error were
+RIG bugs, not product failures).
+
+Install leg: NOT a fresh run — withheld to avoid a sibling duplicate; sibling battery
+qa-20261208T110648Z (tick chimera-v2-dogfood-2026-12-08-10-44-14, agent 5771d3a0 @
+bunker-mvp, frozen HEAD 67120b9, manifest digest ed6716fc...d99e98, target
+/home/kara/chimera-v2) re-verified this fire from the committed evidence dir: 20 OK cells
+(fresh-install, lint, tests 2446/2446, ci-pass, docker_build, compose_config, upgrade,
+target-binding, launch, collect), 5 UNVERIFIED chaos cells, 1 SKIPPED docker-deploy (safety
+gate), 1 N/A ui-probe, 1 WARN evidence-outside-repo; product delta 67120b9→HEAD empty
+(git diff --stat over src/bin/pyproject/compose/tests). Teardown verified NOW: agent 5771d3a0
+absent from `bunker list --server bunker-mvp --status all` (ttl expiry completed). Five
+earlier agents from tonight's fires hold 5.9-9.7GB each until ttl (~12:04-14:37Z) — observed,
+not cleaned, not this tick's state. No SKIPPED-install-bunker row owed: host/credential/spawn
+were available and a product-identical fresh install passed 40 minutes before this fire.
+
+Records: DuckBrain key /dogfood/chimera-v2/chimera-v2-dogfood-2026-12-08-11-24-46
+(namespace chimera-v2, record 371f589e-f118-44fc-9489-f9ce2bca5d54, event/2026-12 partition
+readback verified on disk: record id and key fragment each exactly once; CLI stale-build
+banner disclosed; first --attr attempt rejected as invalid JSON — my missing brace, fixed via
+attr file). Evidence committed:
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-11-24-46/ (summary.md, crash-evidence.md,
+conformance-results/transcript, timing-results, sdk-results, sdk-deliberation-payload,
+attribution-results, server+timing stderr, no credentials found). Report:
+docs/dogfood/2026-12-08-112446-integration.md. Diagnostics: 11:24:46Z section in
+docs/dogfood/diagnostics.md. Usage skill: MCP wire section appended to
+skills/chimera-usage/SKILL.md. Foreman chimera-v2-foreman cooldown_s=3600 admission_mode=tasks
+— active, not woken. Rig errors disclosed: probe reader died on the oversized frame in two
+runs (recovered by transcript audit + limit=512MB rerun), results field stdout_purity unset
+(killed before EOF; purity verified from transcript instead), mcp 2.x attr-name bugs.
+Preexisting sibling dirt (pyproject.toml, uv.lock, tests/test_dev_extra_deps.py) untouched;
+staging path-limited.

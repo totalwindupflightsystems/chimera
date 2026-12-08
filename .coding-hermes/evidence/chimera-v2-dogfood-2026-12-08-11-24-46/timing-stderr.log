@@ -1,0 +1,54 @@
+{"provider": "hermes", "env_var": "API_SERVER_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T11:39:19.636655Z"}
+{"provider": "router9", "env_var": "ROUTER9_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T11:39:19.636775Z"}
+{"provider": "deepseek", "env_var": "DEEPSEEK_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T11:39:19.637294Z"}
+{"provider": "openai", "env_var": "OPENAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T11:39:19.637326Z"}
+{"provider": "xai", "env_var": "XAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T11:39:19.637344Z"}
+{"provider": "zai", "env_var": "ZAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T11:39:19.637358Z"}
+{"provider": "google", "env_var": "GEMINI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T11:39:19.637371Z"}
+{"source": "task-router", "path": "/home/kara/task-router/data/tables/models.jsonl", "providers": 22, "event": "registry_source_selected", "level": "info", "timestamp": "2026-12-08T11:39:19.675221Z"}
+{"age_s": 334, "providers": 329, "stale": false, "event": "provider_cache_hit", "level": "info", "timestamp": "2026-12-08T11:39:19.755371Z"}
+{"providers": 9, "models": 9161, "unattributed": 5329, "event": "provider_discovery_done", "level": "info", "timestamp": "2026-12-08T11:39:19.813241Z"}
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+[92m06:39:21 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= deepseek-v4-pro; provider = openai
+
+LiteLLM completion() model= deepseek-v4-pro; provider = openai
+[92m06:39:21 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= deepseek-v4-pro; provider = openai
+
+LiteLLM completion() model= deepseek-v4-pro; provider = openai
+{"model": "deepseek/deepseek-v4-pro", "provider": "deepseek", "error": "litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: 3383282f-17ea-403a-b20a-da265d3f1524)", "event": "budget_exhausted", "formation": "simple", "request_id": "0f7f26f26acc4972", "level": "critical", "timestamp": "2026-12-08T11:39:22.854559Z"}
+{"stage": "worker_2", "model": "deepseek/deepseek-v4-pro", "error": "Budget exhausted for model 'deepseek/deepseek-v4-pro' (provider: deepseek): litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: 3383282f-17ea-403a-b20a-da265d3f1524)", "event": "engine_stage_failed", "formation": "simple", "request_id": "0f7f26f26acc4972", "level": "warning", "timestamp": "2026-12-08T11:39:22.854689Z"}
+{"model": "deepseek/deepseek-v4-pro", "provider": "deepseek", "error": "litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: b4613984-8264-4a03-8036-2bd3b666947a)", "event": "budget_exhausted", "formation": "simple", "request_id": "0f7f26f26acc4972", "level": "critical", "timestamp": "2026-12-08T11:39:22.874877Z"}
+{"stage": "worker_1", "model": "deepseek/deepseek-v4-pro", "error": "Budget exhausted for model 'deepseek/deepseek-v4-pro' (provider: deepseek): litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: b4613984-8264-4a03-8036-2bd3b666947a)", "event": "engine_stage_failed", "formation": "simple", "request_id": "0f7f26f26acc4972", "level": "warning", "timestamp": "2026-12-08T11:39:22.874971Z"}
+{"stage": "aggregator", "total_deps": 2, "degraded": 2, "healthy": 0, "event": "aggregator_partial_inputs", "formation": "simple", "request_id": "0f7f26f26acc4972", "level": "warning", "timestamp": "2026-12-08T11:39:22.875221Z"}
+[92m06:39:22 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= deepseek-v4-flash; provider = openai
+
+LiteLLM completion() model= deepseek-v4-flash; provider = openai
+{"model": "deepseek/deepseek-v4-flash", "provider": "deepseek", "error": "litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: 09e56085-93cd-4a63-928b-0706e3a3e0b7)", "event": "budget_exhausted", "formation": "simple", "request_id": "0f7f26f26acc4972", "level": "critical", "timestamp": "2026-12-08T11:39:23.575187Z"}
+{"stage": "aggregator", "model": "deepseek/deepseek-v4-flash", "error": "Budget exhausted for model 'deepseek/deepseek-v4-flash' (provider: deepseek): litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: 09e56085-93cd-4a63-928b-0706e3a3e0b7)", "event": "engine_stage_failed", "formation": "simple", "request_id": "0f7f26f26acc4972", "level": "warning", "timestamp": "2026-12-08T11:39:23.575267Z"}
+{"stage": "aggregator", "total_deps": 2, "degraded": 2, "healthy": 0, "event": "aggregator_partial_inputs", "formation": "simple", "request_id": "0f7f26f26acc4972", "level": "warning", "timestamp": "2026-12-08T11:39:23.575424Z"}
+[92m06:39:23 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= qwen/qwen3.7-max; provider = openrouter
+
+LiteLLM completion() model= qwen/qwen3.7-max; provider = openrouter
+{"model": "deepseek/deepseek-v4-pro", "reason": "quota", "cooldown_s": 900.0, "error": "Budget exhausted for model 'deepseek/deepseek-v4-pro' (provider: deepseek): litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: b4613984-8264-4a03-8036-2bd3b666947a)", "event": "model_blocked_quota", "formation": "simple", "request_id": "0f7f26f26acc4972", "level": "warning", "timestamp": "2026-12-08T11:40:07.995751Z"}
+{"model": "deepseek/deepseek-v4-pro", "reason": "quota", "cooldown_s": 900.0, "error": "Budget exhausted for model 'deepseek/deepseek-v4-pro' (provider: deepseek): litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: 3383282f-17ea-403a-b20a-da265d3f1524)", "event": "model_blocked_quota", "formation": "simple", "request_id": "0f7f26f26acc4972", "level": "warning", "timestamp": "2026-12-08T11:40:07.996297Z"}
+Processing request of type CallToolRequest
+{"stage": "worker_1", "kind": "worker", "original": "deepseek/deepseek-v4-pro", "remapped": "openrouter/qwen/qwen3.7-max", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "formation": "simple", "request_id": "bf24e9e2e1db4450", "level": "warning", "timestamp": "2026-12-08T11:40:08.002162Z"}
+{"stage": "worker_2", "kind": "worker", "original": "deepseek/deepseek-v4-pro", "remapped": "openrouter/qwen/qwen3.7-max", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "formation": "simple", "request_id": "bf24e9e2e1db4450", "level": "warning", "timestamp": "2026-12-08T11:40:08.002299Z"}
+{"stage": "aggregator", "kind": "aggregator", "original": "deepseek/deepseek-v4-flash", "remapped": "openrouter/qwen/qwen3.7-max", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "formation": "simple", "request_id": "bf24e9e2e1db4450", "level": "warning", "timestamp": "2026-12-08T11:40:08.002357Z"}
+[92m06:40:08 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= qwen/qwen3.7-max; provider = openrouter
+
+LiteLLM completion() model= qwen/qwen3.7-max; provider = openrouter
+[92m06:40:08 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= qwen/qwen3.7-max; provider = openrouter
+
+LiteLLM completion() model= qwen/qwen3.7-max; provider = openrouter
+[92m06:40:56 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= qwen/qwen3.7-max; provider = openrouter
+
+LiteLLM completion() model= qwen/qwen3.7-max; provider = openrouter

@@ -1,0 +1,154 @@
+{"provider": "hermes", "env_var": "API_SERVER_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T11:33:44.528427Z"}
+{"provider": "router9", "env_var": "ROUTER9_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T11:33:44.528523Z"}
+{"provider": "deepseek", "env_var": "DEEPSEEK_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T11:33:44.528972Z"}
+{"provider": "openai", "env_var": "OPENAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T11:33:44.529003Z"}
+{"provider": "xai", "env_var": "XAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T11:33:44.529020Z"}
+{"provider": "zai", "env_var": "ZAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T11:33:44.529034Z"}
+{"provider": "google", "env_var": "GEMINI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T11:33:44.529047Z"}
+{"source": "task-router", "path": "/home/kara/task-router/data/tables/models.jsonl", "providers": 21, "event": "registry_source_selected", "level": "info", "timestamp": "2026-12-08T11:33:44.569296Z"}
+{"fetched_at": 1796725861.7186406, "event": "provider_cache_marker_fallback", "level": "info", "timestamp": "2026-12-08T11:33:44.646665Z"}
+{"age_s": 3762, "event": "provider_cache_stale", "level": "info", "timestamp": "2026-12-08T11:33:44.646737Z"}
+{"providers": 330, "event": "provider_fetch_ok", "level": "info", "timestamp": "2026-12-08T11:33:45.800925Z"}
+{"providers": 9, "models": 9524, "unattributed": 5680, "event": "provider_discovery_done", "level": "info", "timestamp": "2026-12-08T11:33:45.871842Z"}
+Processing request of type ListToolsRequest
+Processing request of type ListPromptsRequest
+Processing request of type ListResourcesRequest
+Processing request of type PingRequest
+Processing request of type PingRequest
+Processing request of type PingRequest
+Failed to validate request: 31 validation errors for ClientRequest
+PingRequest.method
+  Input should be 'ping' [type=literal_error, input_value='no/such/method', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+InitializeRequest.method
+  Input should be 'initialize' [type=literal_error, input_value='no/such/method', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+InitializeRequest.params.protocolVersion
+  Field required [type=missing, input_value={}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+InitializeRequest.params.capabilities
+  Field required [type=missing, input_value={}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+InitializeRequest.params.clientInfo
+  Field required [type=missing, input_value={}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+CompleteRequest.method
+  Input should be 'completion/complete' [type=literal_error, input_value='no/such/method', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+CompleteRequest.params.ref
+  Field required [type=missing, input_value={}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+CompleteRequest.params.argument
+  Field required [type=missing, input_value={}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+SetLevelRequest.method
+  Input should be 'logging/setLevel' [type=literal_error, input_value='no/such/method', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+SetLevelRequest.params.level
+  Field required [type=missing, input_value={}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+GetPromptRequest.method
+  Input should be 'prompts/get' [type=literal_error, input_value='no/such/method', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+GetPromptRequest.params.name
+  Field required [type=missing, input_value={}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+ListPromptsRequest.method
+  Input should be 'prompts/list' [type=literal_error, input_value='no/such/method', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+ListResourcesRequest.method
+  Input should be 'resources/list' [type=literal_error, input_value='no/such/method', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+ListResourceTemplatesRequest.method
+  Input should be 'resources/templates/list' [type=literal_error, input_value='no/such/method', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+ReadResourceRequest.method
+  Input should be 'resources/read' [type=literal_error, input_value='no/such/method', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+ReadResourceRequest.params.uri
+  Field required [type=missing, input_value={}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+SubscribeRequest.method
+  Input should be 'resources/subscribe' [type=literal_error, input_value='no/such/method', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+SubscribeRequest.params.uri
+  Field required [type=missing, input_value={}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+UnsubscribeRequest.method
+  Input should be 'resources/unsubscribe' [type=literal_error, input_value='no/such/method', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+UnsubscribeRequest.params.uri
+  Field required [type=missing, input_value={}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+CallToolRequest.method
+  Input should be 'tools/call' [type=literal_error, input_value='no/such/method', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+CallToolRequest.params.name
+  Field required [type=missing, input_value={}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+ListToolsRequest.method
+  Input should be 'tools/list' [type=literal_error, input_value='no/such/method', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+GetTaskRequest.method
+  Input should be 'tasks/get' [type=literal_error, input_value='no/such/method', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+GetTaskRequest.params.taskId
+  Field required [type=missing, input_value={}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+GetTaskPayloadRequest.method
+  Input should be 'tasks/result' [type=literal_error, input_value='no/such/method', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+GetTaskPayloadRequest.params.taskId
+  Field required [type=missing, input_value={}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+ListTasksRequest.method
+  Input should be 'tasks/list' [type=literal_error, input_value='no/such/method', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+CancelTaskRequest.method
+  Input should be 'tasks/cancel' [type=literal_error, input_value='no/such/method', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+CancelTaskRequest.params.taskId
+  Field required [type=missing, input_value={}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+Received exception from stream: 4 validation errors for JSONRPCMessage
+JSONRPCRequest
+  Input should be an object [type=model_type, input_value=[{'jsonrpc': '2.0', 'id':...: 15, 'method': 'ping'}], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.14/v/model_type
+JSONRPCNotification
+  Input should be an object [type=model_type, input_value=[{'jsonrpc': '2.0', 'id':...: 15, 'method': 'ping'}], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.14/v/model_type
+JSONRPCResponse
+  Input should be an object [type=model_type, input_value=[{'jsonrpc': '2.0', 'id':...: 15, 'method': 'ping'}], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.14/v/model_type
+JSONRPCError
+  Input should be an object [type=model_type, input_value=[{'jsonrpc': '2.0', 'id':...: 15, 'method': 'ping'}], input_type=list]
+    For further information visit https://errors.pydantic.dev/2.14/v/model_type
+Failed to validate notification: 8 validation errors for ClientNotification
+CancelledNotification.method
+  Input should be 'notifications/cancelled' [type=literal_error, input_value='notifications/unknown/x', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+CancelledNotification.params
+  Field required [type=missing, input_value={'method': 'notifications...wn/x', 'jsonrpc': '2.0'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+ProgressNotification.method
+  Input should be 'notifications/progress' [type=literal_error, input_value='notifications/unknown/x', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+ProgressNotification.params
+  Field required [type=missing, input_value={'method': 'notifications...wn/x', 'jsonrpc': '2.0'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing
+InitializedNotification.method
+  Input should be 'notifications/initialized' [type=literal_error, input_value='notifications/unknown/x', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+RootsListChangedNotification.method
+  Input should be 'notifications/roots/list_changed' [type=literal_error, input_value='notifications/unknown/x', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+TaskStatusNotification.method
+  Input should be 'notifications/tasks/status' [type=literal_error, input_value='notifications/unknown/x', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.14/v/literal_error
+TaskStatusNotification.params
+  Field required [type=missing, input_value={'method': 'notifications...wn/x', 'jsonrpc': '2.0'}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.14/v/missing. Message was: method='notifications/unknown/x' params=None jsonrpc='2.0'
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type PingRequest

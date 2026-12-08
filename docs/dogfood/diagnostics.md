@@ -1580,3 +1580,30 @@ listing (stream-attribution checked: stdout clean). Cold/warm: 50.9s wall cold,
 36-41s subsequent traces; wall-trace overhead ~1.3s so the wait is provider
 inference, not product code - no PERF row. Evidence:
 `.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-10-44-14/`.
+
+
+## 2026-12-08T11:24:46Z — MCP stdio conformance: the wire, the frames, the startup fetch
+
+Fire: chimera-v2-dogfood-2026-12-08-11-24-46 (first fire), HEAD 812ce58f, editable dev
+install (src/ clean; sibling deps dirt disclosed in the log entry).
+
+**How the surface was used:** raw newline-delimited JSON-RPC prober (protocol battery,
+15 frames) + official mcp 2.2.0 ClientSession + one bare-FastMCP attribution control on the
+same bundled mcp 1.28.1. Two raw-protocol anomalies both reproduce on the bare control
+(unknown method -32602 not -32601; legacy batch array dropped with no reply) — upstream SDK
+behavior, no ch:trace row, disclosed in the report.
+
+**Errors encountered, in order:** (1) the first timing prober died 0.76s in with
+LimitOverrunError on a >64KB stdout line — that crash IS the discovery behind
+DF-CHIMERA-V2-162 (chimera_models replies 155,282B on one line); (2) an earlier conformance
+run's reader task died at the same line, which made models + survival-ping look unanswered
+until the transcript audit showed the replies arrive (rig error, corrected in the evidence
+summary); (3) the stdout_purity results field stayed unset because the reader was killed
+before EOF — purity was verified from the transcript (0 raw/non-JSON lines) instead;
+(4) mcp 2.x client attr names (server_info/is_error) crashed two result-extraction lines
+after otherwise successful calls — SDK-generation mismatch, not product behavior.
+
+**Right way from here on:** the official SDK client; if hand-rolling newline framing, set
+stream limits >=256KB BEFORE the listing call; expect the discovery refetch inside config
+load on the first launch of an hour (measured +1.26s on the initialize round trip; offline
+bound 30s is code-read at src/chimera/provider_discovery.py:331, unexperienced).

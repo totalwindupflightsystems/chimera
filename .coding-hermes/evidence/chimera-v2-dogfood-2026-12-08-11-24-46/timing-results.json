@@ -1,0 +1,89 @@
+{
+ "initialize_sent_at_ms": 1,
+ "initialize": {
+  "ok": true,
+  "elapsed_ms": 654
+ },
+ "serverInfo": {
+  "name": "chimera",
+  "version": "0.4.0"
+ },
+ "initialized_sent_at_ms": 654,
+ "models_call_sent_at_ms": 654,
+ "chimera_models": {
+  "ok": true,
+  "elapsed_ms": 658
+ },
+ "models_isError": false,
+ "models_bytes": 73369,
+ "models_model_count": 135,
+ "delib1_sent_at_ms": 658,
+ "deliberate_simple_cold": {
+  "ok": true,
+  "elapsed_ms": 48814
+ },
+ "delib1": {
+  "ans_chars": 2918,
+  "trace_ms": null,
+  "cost": 0.016358,
+  "source": "preset",
+  "degraded": true,
+  "stages": [
+   [
+    null,
+    "deepseek/deepseek-v4-pro",
+    3029
+   ],
+   [
+    null,
+    "deepseek/deepseek-v4-pro",
+    1160
+   ],
+   [
+    null,
+    "openrouter/qwen/qwen3.7-max",
+    45120
+   ]
+  ]
+ },
+ "delib2_sent_at_ms": 48814,
+ "deliberate_simple_warm": {
+  "ok": true,
+  "elapsed_ms": 162849
+ },
+ "delib2": {
+  "ans_chars": 6175,
+  "trace_ms": null,
+  "cost": 0.059865,
+  "source": "preset",
+  "degraded": null,
+  "stages": [
+   [
+    null,
+    "openrouter/qwen/qwen3.7-max",
+    39503
+   ],
+   [
+    null,
+    "openrouter/qwen/qwen3.7-max",
+    48889
+   ],
+   [
+    null,
+    "openrouter/qwen/qwen3.7-max",
+    65138
+   ]
+  ],
+  "same_answer_as_cold": false
+ },
+ "stdout_big_lines": [
+  {
+   "size": 155282,
+   "head": "{\"jsonrpc\":\"2.0\",\"id\":2,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"deepseek/deepseek-v4-flash\\\": {\\n    \\\"catego"
+  },
+  {
+   "size": 100810,
+   "head": "{\"jsonrpc\":\"2.0\",\"id\":4,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\n  \\\"answer\\\": \\\"{\\\\n  \\\\\\\"policy_title\\\\\\\": \\\\\\\"W"
+  }
+ ]
+}

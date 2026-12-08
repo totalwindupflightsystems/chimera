@@ -1,0 +1,55 @@
+{
+ "client": "mcp SDK (pip mcp 1.28.1 ClientSession)",
+ "initialize_ms": 891.6,
+ "serverInfo": {
+  "name": "chimera",
+  "version": "0.4.0"
+ },
+ "client_sdk_attr": "mcp 2.x (server_info snake_case)",
+ "list_tools": {
+  "ms": 2.2,
+  "names": [
+   "chimera_deliberate",
+   "chimera_formations",
+   "chimera_models"
+  ]
+ },
+ "models_call": {
+  "ms": 39.8,
+  "isError": false,
+  "payload_chars": 73369
+ },
+ "deliberation": {
+  "ms": 67052.7,
+  "isError": false,
+  "reply_text_chars": 24380,
+  "json_parsed": true,
+  "trace_keys": [
+   "aggregator",
+   "aggregator_fallbacks",
+   "aggregator_model",
+   "answer_stage_id",
+   "credential_sources",
+   "degraded_reasons",
+   "discarded_overrides",
+   "dispatch",
+   "dispatch_fallback_reason",
+   "dispatch_note",
+   "dispatch_repairs",
+   "formation",
+   "iteration_count",
+   "request_id",
+   "source",
+   "stages",
+   "total_cost",
+   "total_duration_ms",
+   "total_tokens",
+   "worker_failures",
+   "workers"
+  ],
+  "degraded": null,
+  "ans_chars": 2972,
+  "cost": 0.031103,
+  "source": "preset"
+ }
+}

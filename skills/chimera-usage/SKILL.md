@@ -1646,3 +1646,21 @@ Expect 7 healthy-state `api_key_source_fallback` JSON blocks on stderr of every
 invocation from the hermes-dotenv resolver (filed DF-CHIMERA-V2-161) - they are
 noise, not key failures. Wall cost ~36-51s per deliberation (provider-bound).
 See `docs/dogfood/2026-12-08-104414-integration.md`.
+
+
+## Update 2026-12-08 (fire 11:24) — the MCP wire: what to expect before you integrate
+
+- Official SDK works across generations: mcp 2.x client against this server (built on
+  mcp 1.28.1). Server version in the handshake is honest (`chimera 0.4.0`).
+- Mind FRAME SIZES if you hand-roll stdio framing: `chimera_models` replies are one
+  newline-JSON line of ~155KB, a deliberation reply with full trace reached 100KB
+  (default asyncio 64KB readers crash — filed DF-CHIMERA-V2-162). Buffered SDK
+  transports are fine (~4-32ms for the same listing).
+- Cold starts pay a models.dev discovery refetch inside config load when the ~1h cache is
+  stale: initialize answered 1,912ms vs 654ms warm (filed DF-CHIMERA-V2-163).
+- Two upstream (mcp 1.28.1, verified on bare FastMCP — not chimera bugs you can fix here):
+  unknown tools/methods answer -32602 instead of -32601, and a legacy batch-array frame is
+  dropped with NO reply (don't batch; a batching client hangs).
+- Deepseek out of budget tonight: stages remap at dispatch (`engine_quota_blocked_remap`
+  stderr events, original->remapped named); the panel completes on the healthy provider.
+  Read trace.stage models before trusting run diversity.

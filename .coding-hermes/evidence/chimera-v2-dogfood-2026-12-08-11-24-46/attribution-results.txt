@@ -1,0 +1,18 @@
+{
+ "bare_fastmcp.py_unknown_method": {
+  "jsonrpc": "2.0",
+  "id": 13,
+  "error": {
+   "code": -32602,
+   "message": "Invalid request parameters",
+   "data": ""
+  }
+ },
+ "bare_fastmcp.py_batch14": null,
+ "bare_fastmcp.py_batch15": null,
+ "bare_fastmcp.py_later_ping": {
+  "jsonrpc": "2.0",
+  "id": 30,
+  "result": {}
+ }
+}

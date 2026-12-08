@@ -1,0 +1,105 @@
+{
+ "initialize": {
+  "ok": true,
+  "rtt_ms_from_send": null,
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+   "name": "chimera",
+   "version": "0.4.0"
+  },
+  "capabilities": [
+   "experimental",
+   "prompts",
+   "resources",
+   "tools"
+  ]
+ },
+ "initialized_notification_silence": {
+  "ok": true,
+  "replies": []
+ },
+ "tools_list": {
+  "ok": true,
+  "count": 3,
+  "names": [
+   "chimera_deliberate",
+   "chimera_formations",
+   "chimera_models"
+  ],
+  "schemas_have_type": true
+ },
+ "prompts_list": {
+  "ok": true,
+  "prompts": [],
+  "error": null
+ },
+ "resources_list": {
+  "ok": true,
+  "resources": [],
+  "error": null
+ },
+ "ping": {
+  "ok": true,
+  "samples": [
+   {
+    "rtt_ms": 50.3,
+    "result": {}
+   },
+   {
+    "rtt_ms": 50.2,
+    "result": {}
+   },
+   {
+    "rtt_ms": 50.2,
+    "result": {}
+   }
+  ]
+ },
+ "unknown_method": {
+  "ok": true,
+  "error": {
+   "code": -32602,
+   "message": "Invalid request parameters",
+   "data": ""
+  }
+ },
+ "batch_array": {
+  "id14_reply": null,
+  "id15_reply": null,
+  "single_error_frame": null
+ },
+ "unknown_notification_silence": {
+  "ok": true,
+  "replies": []
+ },
+ "negative_missing_arg": {
+  "ok": true,
+  "frame": {
+   "jsonrpc": "2.0",
+   "id": 20,
+   "result": {
+    "content": [
+     {
+      "type": "text",
+      "text": "Error executing tool chimera_deliberate: 1 validation error for chimera_deliberateArguments\nprompt\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+     }
+    ],
+    "isError": true
+   }
+  }
+ },
+ "formations_call": {
+  "ok": true,
+  "isError": false,
+  "text_head": "{\n  \"audit\": {\n    \"workers\": 2,\n    \"aggregator\": \"default\",\n    \"audit\": \"default\",\n    \"dispatch_prompts\": false,\n    \"rank\": false,\n    \"kappa\": 3\n  },\n  \"auto\": {\n    \"mode\": \"auto\",\n    \"dispatc"
+ },
+ "models_call": {
+  "ok": false,
+  "isError": null,
+  "text_head": null
+ },
+ "survives_after_battery": {
+  "ok": false
+ },
+ "server_exit_before_kill": null
+}
