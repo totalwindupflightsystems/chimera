@@ -1,0 +1,159 @@
+Tick chimera-v2-docs-2026-12-08-16-52-55; audited root /home/kara/.hermes/stand-in/docs/chimera-v2/probe-20261208-165255
+$ git rev-parse HEAD
+exit=0
+b370a460917885cfca337adb2f05fc0d73a09a04
+== TARGETED OPEN-ROW OWNER CENSUS ==
+line=459 id=DF-CHIMERA-V2-129 status=pending hits=rate limit,retry-after,retry_after
+line=465 id=DF-CHIMERA-V2-134 status=pending hits=retry-after
+== SOURCE ANCHORS ==
+docs/CONFIG.md:1292: Each client gets its own bucket, created full at `burst_size` tokens and
+docs/CONFIG.md:1293: refilled steadily at `requests_per_minute / 60` tokens per second. A request
+docs/CONFIG.md:1294: consumes one token; when the bucket is empty the request is rejected and the
+docs/CONFIG.md:1295: response carries the estimated seconds until the next token
+docs/CONFIG.md:1296: (`retry_after`). Buckets are in-memory only — a restart resets every client's
+docs/CONFIG.md:1297: allowance.
+docs/SECURITY.md:45: Each key is independent; all share the same rate limit pool by default.
+docs/SECURITY.md:168: - Per-API-key buckets (each key gets independent limits)
+docs/SECURITY.md:169: - `TokenBucket` implementation: tokens replenish at `requests_per_minute / 60` per second
+docs/SECURITY.md:170: - Bucket depth = `burst_size`
+docs/SECURITY.md:171: 
+docs/SECURITY.md:172: ### Error Response (429)
+docs/SECURITY.md:173: 
+docs/SECURITY.md:174: ```json
+docs/SECURITY.md:175: {
+docs/SECURITY.md:176:   "detail": {
+docs/SECURITY.md:177:     "error": "rate_limited",
+docs/SECURITY.md:178:     "message": "Too many requests. Please wait before retrying."
+docs/SECURITY.md:179:   }
+docs/SECURITY.md:180: }
+docs/SECURITY.md:181: ```
+docs/SECURITY.md:182: 
+docs/SECURITY.md:183: Response includes `Retry-After` header (seconds).
+docs/INTEGRATION.md:592: | `429` | Rate limit exceeded | `{"detail": {"error": "rate_limited", ...}}` + `Retry-After` header | Back off by `Retry-After` seconds |
+src/chimera/api/dependencies.py:66: def verify_api_key(config: ChimeraConfig, provided_key: str | None) -> str:
+src/chimera/api/dependencies.py:67:     """Validate *provided_key* against *config* — the one comparison.
+src/chimera/api/dependencies.py:68: 
+src/chimera/api/dependencies.py:69:     Returns the validated key name on success (``"anonymous"`` when auth is
+src/chimera/api/dependencies.py:70:     disabled, ``"env"`` for env mode, the configured name for list mode) and
+src/chimera/api/dependencies.py:71:     raises HTTP 401 on failure.  Both entry points funnel through here so a
+src/chimera/api/dependencies.py:72:     future auth mode lands in exactly one place.
+src/chimera/api/dependencies.py:73:     """
+src/chimera/api/dependencies.py:74:     auth = config.auth
+src/chimera/api/dependencies.py:75: 
+src/chimera/api/dependencies.py:76:     # When disabled, allow all requests
+src/chimera/api/dependencies.py:77:     if not auth.enabled:
+src/chimera/api/dependencies.py:78:         return "anonymous"
+src/chimera/api/dependencies.py:79: 
+src/chimera/api/dependencies.py:80:     if not provided_key:
+src/chimera/api/dependencies.py:81:         _fail("Missing API key. Provide via Authorization: Bearer <key> or X-API-Key header.")
+src/chimera/api/dependencies.py:82: 
+src/chimera/api/dependencies.py:83:     if auth.mode == "env":
+src/chimera/api/dependencies.py:84:         expected = os.environ.get("CHIMERA_API_KEY")
+src/chimera/api/dependencies.py:85:         if expected and provided_key == expected:
+src/chimera/api/dependencies.py:86:             return "env"
+src/chimera/api/dependencies.py:87:         _fail("Invalid API key.")
+src/chimera/api/dependencies.py:88: 
+src/chimera/api/dependencies.py:89:     if auth.mode == "list":
+src/chimera/api/dependencies.py:90:         for entry in auth.keys:
+src/chimera/api/dependencies.py:91:             if entry.key == provided_key:
+src/chimera/api/dependencies.py:92:                 return entry.name
+src/chimera/api/dependencies.py:93:         _fail("Invalid API key.")
+src/chimera/api/dependencies.py:94: 
+src/chimera/api/dependencies.py:95:     # disabled — allow all
+src/chimera/api/dependencies.py:96:     return "anonymous"
+src/chimera/api/server.py:459: def _check_rate_limit(request: Request, key: str) -> None:
+src/chimera/api/server.py:460:     """Check rate limit for *key*; raise HTTP 429 if exhausted."""
+src/chimera/api/server.py:461:     limiter: RateLimiter = request.app.state.rate_limiter
+src/chimera/api/server.py:462:     allowed, retry_after = limiter.allow(key)
+src/chimera/api/server.py:463:     if not allowed:
+src/chimera/api/server.py:464:         raise HTTPException(
+src/chimera/api/server.py:465:             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+src/chimera/api/server.py:466:             detail={
+src/chimera/api/server.py:467:                 "error": "rate_limited",
+src/chimera/api/server.py:468:                 "message": "Too many requests. Please wait before retrying.",
+src/chimera/api/server.py:469:             },
+src/chimera/api/server.py:470:             headers={"Retry-After": str(max(1, int(retry_after + 1)))},
+src/chimera/api/server.py:471:         )
+src/chimera/api/server.py:1890:         # null) on clean runs — same convention as the chat surface
+src/chimera/api/server.py:1891:         # (DF-CHIMERA-V2-53/75). The pre-existing fields are all required
+src/chimera/api/server.py:1892:         # non-None, so this changes nothing else; clean responses stay
+src/chimera/api/server.py:1893:         # byte-identical.
+src/chimera/api/server.py:1894:         response_model_exclude_none=True,
+src/chimera/api/server.py:1895:     )
+src/chimera/api/server.py:1896:     async def deliberate(
+src/chimera/api/server.py:1897:         request: Request,
+src/chimera/api/server.py:1898:         body: DeliberateRequest,
+src/chimera/api/server.py:1899:         api_key: Annotated[str, Depends(require_api_key)],
+src/chimera/api/server.py:1900:         response: Response,
+src/chimera/api/server.py:1901:     ) -> DeliberateResponse:
+src/chimera/api/server.py:1902:         # F2: Rate limiting
+src/chimera/api/server.py:1903:         _check_rate_limit(request, api_key)
+src/chimera/api/server.py:1904: 
+src/chimera/api/server.py:1964:     async def chat_completions(
+src/chimera/api/server.py:1965:         request: Request,
+src/chimera/api/server.py:1966:         body: ChatCompletionRequest,
+src/chimera/api/server.py:1967:         api_key: Annotated[str, Depends(require_api_key)],
+src/chimera/api/server.py:1968:         response: Response,
+src/chimera/api/server.py:1969:     ) -> Response | ChatCompletionResponse:
+src/chimera/api/server.py:1970:         # F2: Rate limiting
+src/chimera/api/server.py:1971:         _check_rate_limit(request, api_key)
+src/chimera/api/server.py:1972: 
+src/chimera/api/rate_limit.py:72: class RateLimiter:
+src/chimera/api/rate_limit.py:73:     """In-memory rate limiter with per-key token buckets.
+src/chimera/api/rate_limit.py:74: 
+src/chimera/api/rate_limit.py:75:     When ``config.enabled`` is False, ``allow()`` always returns True.
+src/chimera/api/rate_limit.py:76:     """
+src/chimera/api/rate_limit.py:77: 
+src/chimera/api/rate_limit.py:78:     def __init__(self, config: RateLimitConfig) -> None:
+src/chimera/api/rate_limit.py:79:         self.config = config
+src/chimera/api/rate_limit.py:80:         self._buckets: MutableMapping[str, TokenBucket] = {}
+src/chimera/api/rate_limit.py:81: 
+src/chimera/api/rate_limit.py:82:     def allow(self, key: str) -> tuple[bool, float]:
+src/chimera/api/rate_limit.py:83:         """Check if a request is allowed for *key*.
+src/chimera/api/rate_limit.py:84: 
+src/chimera/api/rate_limit.py:85:         Returns:
+src/chimera/api/rate_limit.py:86:             (allowed, retry_after_seconds)
+src/chimera/api/rate_limit.py:87:         """
+src/chimera/api/rate_limit.py:88:         if not self.config.enabled:
+src/chimera/api/rate_limit.py:89:             return True, 0.0
+src/chimera/api/rate_limit.py:90: 
+src/chimera/api/rate_limit.py:91:         bucket = self._buckets.get(key)
+src/chimera/api/rate_limit.py:92:         if bucket is None:
+src/chimera/api/rate_limit.py:93:             bucket = TokenBucket(
+src/chimera/api/rate_limit.py:94:                 rate_per_minute=self.config.requests_per_minute,
+src/chimera/api/rate_limit.py:95:                 burst_size=self.config.burst_size,
+src/chimera/api/rate_limit.py:96:             )
+src/chimera/api/rate_limit.py:97:             self._buckets[key] = bucket
+src/chimera/api/rate_limit.py:98: 
+src/chimera/api/rate_limit.py:99:         if bucket.consume(1):
+src/chimera/api/rate_limit.py:100:             return True, 0.0
+src/chimera/api/rate_limit.py:101: 
+src/chimera/api/rate_limit.py:102:         retry_after = bucket.time_until_next_token()
+src/chimera/api/rate_limit.py:103:         log.info("rate_limit_hit", key=key, retry_after_seconds=round(retry_after, 2))
+src/chimera/api/rate_limit.py:104:         return False, retry_after
+== RUNTIME: exact production dependency + rate-limit helper, no providers ==
+$ /home/kara/chimera-v2/.venv/bin/python /home/kara/.hermes/stand-in/docs/chimera-v2/probe-20261208-165255/audit-rate-limit-probe-165255.py
+exit=0
+{"key": "alpha", "retry_after_seconds": 60.0, "event": "rate_limit_hit", "level": "info", "timestamp": "2026-12-08T17:08:30.578101Z"}
+{"key": "beta", "retry_after_seconds": 60.0, "event": "rate_limit_hit", "level": "info", "timestamp": "2026-12-08T17:08:30.582262Z"}
+imported_from=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-20261208-165255/src/chimera/__init__.py
+alpha status=200 body={"identity": "alpha"} retry_after_header=None body_has_retry_after=False
+alpha_duplicate_name status=429 body={"detail": {"error": "rate_limited", "message": "Too many requests. Please wait before retrying."}} retry_after_header='60' body_has_retry_after=False
+beta status=200 body={"identity": "beta"} retry_after_header=None body_has_retry_after=False
+beta_repeat status=429 body={"detail": {"error": "rate_limited", "message": "Too many requests. Please wait before retrying."}} retry_after_header='60' body_has_retry_after=False
+bucket_count=2
+anonymous status=200 body={"identity": "anonymous"}
+== DOCUMENTED RETRY-FIELD NEGATIVE SEARCH WITH CONTROL ==
+$ git grep -n -F retry_after -- README.md docs/CONFIG.md docs/SECURITY.md docs/INTEGRATION.md
+exit=0
+docs/CONFIG.md:1296:(`retry_after`). Buckets are in-memory only — a restart resets every client's
+$ git grep -n -F Retry-After -- README.md docs/CONFIG.md docs/SECURITY.md docs/INTEGRATION.md
+exit=0
+docs/INTEGRATION.md:592:| `429` | Rate limit exceeded | `{"detail": {"error": "rate_limited", ...}}` + `Retry-After` header | Back off by `Retry-After` seconds |
+docs/INTEGRATION.md:682:- `429`: honor `Retry-After` (seconds). Do not hammer.
+docs/INTEGRATION.md:704:- [ ] `429`/`Retry-After` honored in client retry logic
+docs/SECURITY.md:183:Response includes `Retry-After` header (seconds).
+== FINAL REF ==
+$ git rev-parse HEAD
+exit=0
+b370a460917885cfca337adb2f05fc0d73a09a04
