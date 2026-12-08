@@ -1,0 +1,26 @@
+rows: 23
+tally: {'OK': 18, 'SKIPPED': 2, 'N/A': 1, 'UNVERIFIED': 1, 'FAIL': 1}
+OK          toolchain-bootstrap    2026-12-08T04:09:47.119693+00:00
+OK          toolchain-bootstrap    2026-12-08T04:09:55.106664+00:00
+OK          toolchain-bootstrap    2026-12-08T04:10:03.646835+00:00
+OK          toolchain-bootstrap    2026-12-08T04:10:03.707443+00:00
+OK          toolchain-bootstrap    2026-12-08T04:10:04.518792+00:00
+OK          fresh-install          2026-12-08T04:10:36.026095+00:00
+OK          lint                   2026-12-08T04:10:36.162445+00:00
+OK          tests                  2026-12-08T04:13:33.840440+00:00
+OK          docker_build           2026-12-08T04:15:20.268927+00:00
+OK          compose_config         2026-12-08T04:15:20.627153+00:00
+OK          toolchain-bootstrap    2026-12-08T04:15:22.222682+00:00
+OK          toolchain-bootstrap    2026-12-08T04:15:23.503943+00:00
+OK          toolchain-bootstrap    2026-12-08T04:15:26.061318+00:00
+OK          toolchain-bootstrap    2026-12-08T04:15:26.244883+00:00
+OK          toolchain-bootstrap    2026-12-08T04:15:26.408183+00:00
+OK          ci-pass                2026-12-08T04:22:26.272827+00:00
+OK          upgrade                2026-12-08T04:22:31.049501+00:00
+SKIPPED     docker-deploy          2026-12-08T04:22:31.099849+00:00
+N/A         ui-probe               2026-12-08T04:22:31.137708+00:00
+OK          tmpdir-preflight       2026-12-08T04:22:31.184235+00:00
+UNVERIFIED  chaos-disconnect       2026-12-08T04:25:21.795388+00:00
+SKIPPED     chaos-shutdown         2026-12-08T04:25:21.843547+00:00
+FAIL        chaos-corruption       2026-12-08T04:25:22.748381+00:00
+tested_sha: {'3e8575d8934e164969bf09a0005193f373a7c197'}
