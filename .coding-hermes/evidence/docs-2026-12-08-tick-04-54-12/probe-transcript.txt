@@ -1,0 +1,219 @@
+# probe transcript tick chimera-v2-docs-2026-12-08-04-54-12
+# audited tip: a320ad983658fff349e6869c1423d10e73873b53 (origin/main, left-right 0/0 at sweep start)
+
+== DOC-30 unhealthy claim
+$ grep -n 'unhealthy' docs/INTEGRATION.md
+rc=0
+105:| `GET` | `/v1/health` | Health check (healthy / degraded / unhealthy) |
+577:- `unhealthy` — no provider reachable. Expect failures (or circuit-open
+
+== DOC-30 src emits unhealthy?
+$ grep src for 'unhealthy'
+rc=0
+src/chimera/api/server.py:1643:            status_value = "healthy" if not unhealthy else "degraded"
+src/chimera/api/server.py:2363:    ``status`` stays ``healthy`` and ``unhealthy_providers`` stays ``[]``
+src/chimera/api/server.py:2530:            # unhealthy is what keeps ``status`` and ``unhealthy_providers``
+
+== DOC-31 PR template line 26
+$ sed -n '26p' .github/PULL_REQUEST_TEMPLATE.md
+rc=0
+- [ ] I have read [CONTRIBUTING.md](CONTRIBUTING.md)
+
+== DOC-31 .github/CONTRIBUTING.md exists?
+$ git cat-file -e origin/main:.github/CONTRIBUTING.md
+rc=128
+fatal: path '.github/CONTRIBUTING.md' does not exist in 'origin/main'
+
+== DOC-32 anchor tokens
+$ grep anchor tokens in CONFIG/OPENAI_API
+rc=0
+143:| `lock_dispatcher` | `bool` | `false` | If `true`, the dispatcher role keeps its configured model: a request's `dispatcher_model` is discarded (and reported — see [`lock_dispatcher` / `lock_aggregator`](#lock_dispatcher--lock_aggregator-what-a-locked-config-absorbs)) |
+
+== DOC-32 heading census
+$ headings carrying anchors
+rc=0
+151:### `lock_dispatcher` / `lock_aggregator` — what a locked config absorbs
+491:### Blocked-models state file
+1:# OpenAI-Compatible API
+17:## Endpoint
+25:## Basic Usage
+69:## Streaming
+92:## Token Limits
+111:### finish_reason
+132:### `chimera_degraded_reasons`: WHICH stages were truncated
+184:### `chimera_worker_failures`: WHICH stages were dropped
+254:## Usage Reporting
+278:## Chimera-Specific Fields
+296:## Structured Output
+327:### When the format cannot be honored (and the log events that say so)
+369:### `chimera_format_negotiation`: the downgrade, on the response itself
+400:#### Client-side canary: detect a "validated" answer that was never validated
+444:## Custom DAG: Full Control
+468:## Per-Stage Model Selection
+488:## Model Restriction
+500:## SDK Usage
+530:### Forcing a specific catalog model from the OpenAI SDK
+538:# Same model for every worker in the deliberation:
+
+== DOC-33 doc claim 117-121
+$ sed -n '117,121p' docs/INTEGRATION.md
+rc=0
+`/web/sessions` is **POST-only** — a `GET /web/sessions` listing does not
+exist and returns **405** (`GET /web/sessions/{id}` is the per-session read,
+404 on an unknown id). `DELETE /web/sessions/{id}` is available for
+per-session cleanup (204 on success; unknown id -> 404); the global
+
+== DOC-33 live probe GET /web/sessions :8765
+$ python urllib GET http://127.0.0.1:8765/web/sessions
+http_status=404
+{"detail":"Not found"}
+
+== DOC-34 count claim
+$ grep count claim CONTRIBUTING.md
+rc=0
+19:# Unit tests (fast, offline — ~2000 tests, no API keys needed)
+
+== DOC-34 pytest collect
+$ pytest tests/ --ignore=integration --ignore=compat -q --collect-only (tail)
+rc=0
+tests/test_yaml_example_sanitized.py::test_built_artifacts_exclude_fleet_config
+
+2447 tests collected in 4.22s
+
+== DOC-35 key in docs/CONFIG.md
+$ grep -n health_endpoint_budget_s docs/CONFIG.md
+rc=1
+(empty)
+
+== DOC-35 src control
+$ grep -rn health_endpoint_budget_s src/chimera
+rc=0
+src/chimera/config.py:321:    health_endpoint_budget_s: float = Field(default=1.5, gt=0)
+src/chimera/api/server.py:1153:    waits at most ``server.health_endpoint_budget_s`` for a background
+src/chimera/api/server.py:1559:        ``server.health_endpoint_budget_s`` (default 1.5s) for the probe and
+
+== DOC-36 header in INTEGRATION.md
+$ grep -n X-Chimera-Timeout docs/INTEGRATION.md
+rc=1
+(empty)
+
+== DOC-36 src control
+$ grep -rn X-Chimera-Timeout src/chimera
+rc=0
+src/chimera/engine.py:55:#: or the per-request ``X-Chimera-Timeout`` header.
+src/chimera/config.py:454:        3. Per-request header (X-Chimera-Timeout), cannot exceed admin ceiling
+src/chimera/api/server.py:988:    timeout_header = request.headers.get("X-Chimera-Timeout", "")
+
+== DOC-37 reports in REPO_LAYOUT
+$ grep -n reports docs/REPO_LAYOUT.md
+rc=1
+(empty)
+
+== DOC-37 reports/ tracked
+$ git ls-tree --name-only origin/main reports/
+rc=0
+reports/dependency_review_2026-10-13.md
+reports/deps-refresh-20261029.md
+reports/model_sync_weekly.md
+reports/model_sync_weekly_20260919_archive.md
+
+== DOC-38 speed in CONFIG.md
+$ grep -n speed docs/CONFIG.md
+rc=1
+(empty)
+
+== DOC-38 example line 39
+$ sed -n '39p' chimera.yaml.example
+rc=0
+speed:
+
+== CH-TRACE-001-R2 ls /tmp/DF-CHIMERA-V2-92-brief.txt
+$ ls /tmp/DF-CHIMERA-V2-92-brief.txt
+rc=2
+ls: cannot access '/tmp/DF-CHIMERA-V2-92-brief.txt': No such file or directory
+
+== CH-TRACE-001-R2 ls /tmp/brief-DOC-26.txt
+$ ls /tmp/brief-DOC-26.txt
+rc=0
+/tmp/brief-DOC-26.txt
+
+== CH-TRACE-001-R2 ls /tmp/brief-QA-CHIMERA-V2-44
+$ ls /tmp/brief-QA-CHIMERA-V2-44
+rc=2
+ls: cannot access '/tmp/brief-QA-CHIMERA-V2-44': No such file or directory
+
+== CH-TRACE-001-R2 ls /tmp/brief-SUP-DEPS-20261029-CHV2.txt
+$ ls /tmp/brief-SUP-DEPS-20261029-CHV2.txt
+rc=2
+ls: cannot access '/tmp/brief-SUP-DEPS-20261029-CHV2.txt': No such file or directory
+
+== DOC-39 mirror chimera.yaml.fleet
+$ urllib GET raw.githubusercontent .../chimera.yaml.fleet
+http_status=200 lines=1695 topology/key-pattern hits=[2, 3, 4, 5, 6, 7, 8, 1594, 1596, 1598, 1600, 1602]
+
+== DOC-40 census docs/LITELLM_PIN.md
+$ grep -c -F '/home/' docs/LITELLM_PIN.md
+rc=0
+1
+
+== DOC-40 census docs/traceability-doctrine.md
+$ grep -c -F '/home/' docs/traceability-doctrine.md
+rc=0
+1
+
+== DOC-40 census AGENTS.md
+$ grep -c -F '/home/' AGENTS.md
+rc=0
+2
+
+== DOC-40 census skills/chimera-usage/SKILL.md
+$ grep -c -F '/home/' skills/chimera-usage/SKILL.md
+rc=1
+0
+
+== DOC-40 ports census SKILL.md
+$ grep -cE '(:22|:10001|:19090)' skills/chimera-usage/SKILL.md
+rc=0
+2
+
+== residue sweep
+$ git grep STATUS/TIER/EVIDENCE/RESIDUAL over reader corpus
+rc=0
+(zero hits)
+
+== marker-form occurrences in reader md (file count)
+$ git grep -c '<marker-form token>' | wc -l   [token redacted at write time]
+rc=0
+3
+
+== trace_marker_check
+$ python3 ~/.hermes/scripts/trace_marker_check.py /home/kara/chimera-v2
+rc=1
+TRACE-MARKER VIOLATIONS in /home/kara/chimera-v2 (3):
+  - R1 row missing | CH-TRACE-001-R2:520 | <marker-form token>   [token redacted at write time]
+  - R2 evidence path does not resolve | DOC-39:526 | ~/.hermes/stand-in/docs/chimera-v2/docs-audit-2026-12-08-042859.md
+  - R2 evidence path does not resolve | DOC-40:527 | ~/.hermes/stand-in/docs/chimera-v2/docs-audit-2026-12-08-042859.md
+
+== dogfood index new doc
+$ grep 2026-12-08-042804-integration docs/README.md .coding-hermes/dogfood-log.md
+rc=0
+docs/README.md:36:- [dogfood/2026-12-08-042804-integration.md](dogfood/2026-12-08-042804-integration.md) — embedded-library walk: the library works (README snippet verbatim, structured output, concurrent calls) but its failure contract is undocumented, `DeliberationOverrides` is documented nowhere, and `timeout_total_s` clamps per stage (2 s budget -> 4.01 s); fresh bunker install at HEAD with 2439/2439 tests (2026-12-08)
+.coding-hermes/dogfood-log.md:420:Records: DuckBrain key /dogfood/chimera-v2/2026-12-08-04-28-04 (ID ca099581-adad-4594-b3fa-6845c6a79a39, namespace chimera-v2, partition event/2026-12/current.jsonl readback verified on disk: key fragment x1 + record id x1; written via the duckbrain CLI, whose own banner disclosed STALE BUILD 4624 s older than src). Evidence: .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-04-28-04/ (real-use.md, delivery-census.txt, app.py/out/er
+...[truncated]
+
+== dogfood doc exists
+$ test -f docs/dogfood/2026-12-08-042804-integration.md
+rc=0
+(empty)
+
+== boardctl validate
+$ boardctl -C .coding-hermes/board validate
+rc=0
+RESULT: OK (405 warning(s))
+
+== re-triage scan
+$ open P1-P3 rows (doc-adjacent listed)
+rc=0
+open P1-P3 total=47; doc-adjacent candidates=['QA-CHIMERA-V2-DOCS-1', 'DF-CHIMERA-V2-106', 'DF-CHIMERA-V2-109', 'DF-CHIMERA-V2-111', 'DF-CHIMERA-V2-112', 'QA-CHIMERA-V2-47', 'QA-CHIMERA-V2-48', 'QA-CHIMERA-V2-50', 'DF-CHIMERA-V2-114', 'DF-CHIMERA-V2-122', 'DF-CHIMERA-V2-124', 'DF-CHIMERA-V2-125', 'DF-CHIMERA-V2-129', 'DF-CHIMERA-V2-134', 'DF-CHIMERA-V2-137', 'RELEASE-PARITY-2026-12-07', 'DF-CHIMERA-V2-139', 'DF-CHIMERA-V2-141', 'DF-CHIMERA-V2-142', 'CHIMERA-V2-REVIEW-011', 'QA-CHIMERA-V2-53', 'DF-CHIMERA-V2-145', 'DF-CHIMERA-V2-146', 'DF-CHIMERA-V2-148', 'DF-CHIMERA-V2-149', 'DF-CHIMERA-V2-150']
+
+# end transcript
