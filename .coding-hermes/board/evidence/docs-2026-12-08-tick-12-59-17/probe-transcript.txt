@@ -1,0 +1,56 @@
+=== published identity ===
+$ git rev-parse HEAD
+bed8545125b79d7ba1b775e20fc7891b76e6f210
+exit=0
+=== working tree clean ===
+$ git status --short
+
+exit=0
+=== ignored history rule ===
+$ git check-ignore -v --no-index .gitreins/history/2026-10-23/1eb0ef1a/verdict.json
+.gitignore:24:.gitreins/history/	.gitreins/history/2026-10-23/1eb0ef1a/verdict.json
+exit=0
+=== published marker checker ===
+$ python3 /home/kara/.hermes/scripts/trace_marker_check.py /home/kara/.hermes/stand-in/docs/chimera-v2/tip-125917
+TRACE-MARKER VIOLATIONS in /home/kara/.hermes/stand-in/docs/chimera-v2/tip-125917 (11):
+  - R2 evidence path does not resolve | DF-CHIMERA-V2-28:174 | .gitreins/history/2026-10-23/1eb0ef1a/verdict.json
+  - R2 evidence path does not resolve | QA-CHIMERA-V2-39:292 | .gitreins/history/2026-10-04/93202c9f/verdict.json
+  - R2 evidence path does not resolve | REV-CHIMERA-V2-20261005-1:305 | .gitreins/history/2026-10-06/67485484/verdict.json
+  - R2 evidence path does not resolve | REV-CHIMERA-V2-20261005-3:307 | .gitreins/history/2026-10-06/56efb209/verdict.json
+  - R2 evidence path does not resolve | DF-CHIMERA-V2-80:332 | .gitreins/history/2026-10-12/6b29e58b/verdict.json+tests/test_api.py+src/chimera/api/server.py
+  - R2 evidence path does not resolve | DOC-25:385 | .gitreins/history/2026-10-24/931e7b38/verdict.json
+  - R2 evidence path does not resolve | DOC-26:386 | .gitreins/history/2026-10-25/602da39c/verdict.json
+  - R2 evidence path does not resolve | QA-CHIMERA-V2-44:390 | .gitreins/history/2026-10-26/1e44eee5/verdict.json
+  - R2 evidence path does not resolve | DF-CHIMERA-V2-100:392 | .gitreins/history/2026-10-26/833810a1/verdict.json
+  - R2 evidence path does not resolve | DOC-39:526 | ~/.hermes/stand-in/docs/chimera-v2/docs-audit-2026-12-08-042859.md
+  - R2 evidence path does not resolve | DOC-40:527 | ~/.hermes/stand-in/docs/chimera-v2/docs-audit-2026-12-08-042859.md
+exit=1
+=== ignored-history marker census ===
+count=9
+line=174 id=DF-CHIMERA-V2-28 status=complete field=worker_summary evidence=.gitreins/history/2026-10-23/1eb0ef1a/verdict.json
+line=292 id=QA-CHIMERA-V2-39 status=complete field=reasoning evidence=.gitreins/history/2026-10-04/93202c9f/verdict.json
+line=305 id=REV-CHIMERA-V2-20261005-1 status=complete field=foreman_note evidence=.gitreins/history/2026-10-06/67485484/verdict.json
+line=305 id=REV-CHIMERA-V2-20261005-1 status=complete field=reasoning evidence=/home/kara/project-reviews/reviews/chimera-v2/2026-10-05-carter.html
+line=307 id=REV-CHIMERA-V2-20261005-3 status=complete field=worker_summary evidence=.gitreins/history/2026-10-06/56efb209/verdict.json
+line=307 id=REV-CHIMERA-V2-20261005-3 status=complete field=reasoning evidence=/home/kara/project-reviews/reviews/chimera-v2/2026-10-05-carter.html
+line=332 id=DF-CHIMERA-V2-80 status=complete field=foreman_note evidence=.gitreins/history/2026-10-12/6b29e58b/verdict.json+tests/test_api.py+src/chimera/api/server.py
+line=385 id=DOC-25 status=complete field=reasoning evidence=/home/kara/.hermes/stand-in/docs/chimera-v2/audit-2026-10-24-20-18-45/raw-audit.txt
+line=385 id=DOC-25 status=complete field=foreman_note evidence=.gitreins/history/2026-10-24/931e7b38/verdict.json
+line=386 id=DOC-26 status=complete field=reasoning evidence=/home/kara/.hermes/stand-in/docs/chimera-v2/audit-2026-10-24-20-18-45/raw-audit.txt
+line=386 id=DOC-26 status=complete field=foreman_note evidence=.gitreins/history/2026-10-25/602da39c/verdict.json
+line=390 id=QA-CHIMERA-V2-44 status=complete field=worker_summary evidence=.gitreins/history/2026-10-26/1e44eee5/verdict.json
+line=392 id=DF-CHIMERA-V2-100 status=complete field=foreman_note evidence=.gitreins/history/2026-10-26/833810a1/verdict.json
+=== control: published tree contains none of these verdict paths ===
+DF-CHIMERA-V2-28 exists=False ignored_history=True
+QA-CHIMERA-V2-39 exists=False ignored_history=True
+REV-CHIMERA-V2-20261005-1 exists=False ignored_history=True
+REV-CHIMERA-V2-20261005-1 exists=True ignored_history=False
+REV-CHIMERA-V2-20261005-3 exists=False ignored_history=True
+REV-CHIMERA-V2-20261005-3 exists=True ignored_history=False
+DF-CHIMERA-V2-80 exists=False ignored_history=True
+DOC-25 exists=True ignored_history=False
+DOC-25 exists=False ignored_history=True
+DOC-26 exists=True ignored_history=False
+DOC-26 exists=False ignored_history=True
+QA-CHIMERA-V2-44 exists=False ignored_history=True
+DF-CHIMERA-V2-100 exists=False ignored_history=True
