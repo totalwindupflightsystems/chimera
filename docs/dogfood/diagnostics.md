@@ -1553,3 +1553,30 @@ Perf, quiet: cold 19.0s / warm 22.9s / simple 19.1s — deployed model tier,
 not product code; no PERF row. Evidence:
 `.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-07-22-29/`.
 
+## 2026-12-08 08:07:44 UTC — MCP degraded panel
+
+MCP simple request `ccda8775b274482f` returned a useful draft only after both workers failed with DeepSeek insufficient balance. The result set `answer_degraded: true`, named the substituted aggregator and included both errors in `trace.worker_failures`. Do not infer panel success from the answer alone. Trace duration was 15389 ms; no client wall time or cold/warm timings were captured. The fresh-machine battery was not run: the lifecycle guard blocked `bunker-qa.sh status` before execution; `bunker status --all` separately showed online hosts. Full scope and revision caveat: `docs/dogfood/2026-12-08-080744-integration.md`.
+
+## 2026-12-08 08:26:56 UTC — MCP repeat and fresh-install handoff
+
+Request `b66b9ae302874930` again disclosed both workers' insufficient-balance failures and a substituted aggregator. A repeat used Qwen for both workers and aggregator. Server traces were 60315 and 117753 ms on different paths, not cold/warm measurements. Fresh install battery agent `97c649a5` launched and was running when the next collection was blocked before execution; see `docs/dogfood/2026-12-08-082656-integration.md` for the durable handoff and boundaries.
+
+
+## 2026-12-08 10:44:14 UTC — CLI surface: auto collapse, quota root cause, stderr noise
+
+Walked the documented CLI path (4 real runs, HEAD 67120b9): --version, --help, both
+documented refusal shapes (exit 2), a real decision task through --json, a warm
+repeat, and --formation simple. Every auto run collapsed upstream of workers:
+deepseek/deepseek-v4-flash (the dispatcher) returned Insufficient Balance, the
+parse failed with "dispatch produced no stages", and the engine fell back to a
+generic single-worker + aggregator formation. The DF-CHIMERA-V2-120 stderr
+warning announced it correctly - this surface verified that fix. The value gap is
+the demotion POLICY (filed DF-CHIMERA-V2-160): auto serves a one-model "team"
+instead of demoting to a multi-stage preset on healthy providers (--formation
+simple verified working this tick: 3 stages, src=preset). Second finding
+(DF-CHIMERA-V2-161): 7 healthy-state api_key_source_fallback WARNING blocks on
+stderr of EVERY invocation, including the model-free `chimera formations`
+listing (stream-attribution checked: stdout clean). Cold/warm: 50.9s wall cold,
+36-41s subsequent traces; wall-trace overhead ~1.3s so the wait is provider
+inference, not product code - no PERF row. Evidence:
+`.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-10-44-14/`.

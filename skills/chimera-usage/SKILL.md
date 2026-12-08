@@ -1624,3 +1624,25 @@ ever do here). Perf quiet: the ~20 s wait is the deployed model tier, not
 product code. Report: `docs/dogfood/2026-12-08-072229-integration.md`.
 Rows: DF-CHIMERA-V2-53-R2 (P2).
 
+### MCP degraded-result handling, 2026-12-08
+
+Inspect `answer_degraded` and `trace.worker_failures`, not just `answer`. In request `ccda8775b274482f`, both simple-formation workers failed for insufficient provider balance and a substituted aggregator returned an answer. The result disclosed degradation, but it was not a multi-worker panel. MCP bridge configuration is cached independently of the live HTTP service, so HTTP health's commit does not establish the MCP bridge revision. See `docs/dogfood/2026-12-08-080744-integration.md`.
+
+For request `b66b9ae302874930` the same failure class recurred, while an identical repeat returned two workers and an aggregator all on Qwen. Inspect each stage's resolved `model`; no worker failures does not establish model diversity. See `docs/dogfood/2026-12-08-082656-integration.md`.
+
+
+### CLI surface, auto-formation collapse and quota demotion, 2026-12-08
+
+Prefer an explicit `--formation simple` when you need a guaranteed multi-stage
+panel: the default `auto` rides on the dispatcher model, and when that provider
+is over quota every auto call collapses to a generic single-worker + aggregator
+formation (still a real merged answer, announced by a stderr
+"dispatch degraded" warning, exit 0). File DF-CHIMERA-V2-160 tracks demotion to
+a working preset. On any run, grep stderr for `dispatch degraded` before
+claiming the panel reflects multi-model debate; also read `trace.source`
+(fallback vs preset) and count stages' models when diversity matters. Two
+shaped refusals: unknown formation exits 2, `--quiet --json` conflicts exit 2.
+Expect 7 healthy-state `api_key_source_fallback` JSON blocks on stderr of every
+invocation from the hermes-dotenv resolver (filed DF-CHIMERA-V2-161) - they are
+noise, not key failures. Wall cost ~36-51s per deliberation (provider-bound).
+See `docs/dogfood/2026-12-08-104414-integration.md`.

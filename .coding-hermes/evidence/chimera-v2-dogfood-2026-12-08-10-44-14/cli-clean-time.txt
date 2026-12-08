@@ -1,0 +1,53 @@
+{"provider": "hermes", "env_var": "API_SERVER_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T10:54:40.171471Z"}
+{"provider": "router9", "env_var": "ROUTER9_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T10:54:40.171575Z"}
+{"provider": "deepseek", "env_var": "DEEPSEEK_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T10:54:40.172045Z"}
+{"provider": "openai", "env_var": "OPENAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T10:54:40.172072Z"}
+{"provider": "xai", "env_var": "XAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T10:54:40.172089Z"}
+{"provider": "zai", "env_var": "ZAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T10:54:40.172109Z"}
+{"provider": "google", "env_var": "GEMINI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T10:54:40.172128Z"}
+{"source": "task-router", "path": "/home/kara/task-router/data/tables/models.jsonl", "providers": 21, "event": "registry_source_selected", "level": "info", "timestamp": "2026-12-08T10:54:40.207802Z"}
+{"fetched_at": 1796725861.7186406, "event": "provider_cache_marker_fallback", "level": "info", "timestamp": "2026-12-08T10:54:40.271020Z"}
+{"age_s": 1418, "providers": 329, "stale": false, "event": "provider_cache_hit", "level": "info", "timestamp": "2026-12-08T10:54:40.271175Z"}
+{"providers": 9, "models": 9524, "unattributed": 5680, "event": "provider_discovery_done", "level": "info", "timestamp": "2026-12-08T10:54:40.322416Z"}
+[92m05:54:42 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= deepseek-v4-flash; provider = openai
+
+LiteLLM completion() model= deepseek-v4-flash; provider = openai
+{"model": "deepseek/deepseek-v4-flash", "provider": "deepseek", "error": "litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: 0f3a694e-f30d-4b64-abb7-a632f955eb30)", "event": "budget_exhausted", "formation": "auto", "request_id": "e7ebc3a1e362497b", "level": "critical", "timestamp": "2026-12-08T10:54:43.430817Z"}
+{"model": "deepseek/deepseek-v4-flash", "reason": "quota", "cooldown_s": 900.0, "error": "Budget exhausted for model 'deepseek/deepseek-v4-flash' (provider: deepseek): litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: 0f3a694e-f30d-4b64-abb7-a632f955eb30)", "event": "model_blocked_quota", "formation": "auto", "request_id": "e7ebc3a1e362497b", "level": "warning", "timestamp": "2026-12-08T10:54:43.430924Z"}
+{"error": "Budget exhausted for model 'deepseek/deepseek-v4-flash' (provider: deepseek): litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: 0f3a694e-f30d-4b64-abb7-a632f955eb30)", "using": "fallback", "reason": "quota", "event": "dispatcher_call_failed", "formation": "auto", "request_id": "e7ebc3a1e362497b", "level": "warning", "timestamp": "2026-12-08T10:54:43.431174Z"}
+{"error": "dispatch produced no stages", "event": "dispatcher_parse_failed", "formation": "auto", "request_id": "e7ebc3a1e362497b", "level": "warning", "timestamp": "2026-12-08T10:54:43.431278Z"}
+{"stage": "worker_1", "kind": "worker", "original": "deepseek/deepseek-v4-pro", "remapped": "openrouter/qwen/qwen3.7-max", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "formation": "auto", "request_id": "e7ebc3a1e362497b", "level": "warning", "timestamp": "2026-12-08T10:54:43.431449Z"}
+{"stage": "aggregator", "kind": "aggregator", "original": "deepseek/deepseek-v4-flash", "remapped": "openrouter/qwen/qwen3.7-max", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "formation": "auto", "request_id": "e7ebc3a1e362497b", "level": "warning", "timestamp": "2026-12-08T10:54:43.431520Z"}
+[92m05:54:43 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= qwen/qwen3.7-max; provider = openrouter
+
+LiteLLM completion() model= qwen/qwen3.7-max; provider = openrouter
+[92m05:55:09 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= qwen/qwen3.7-max; provider = openrouter
+
+LiteLLM completion() model= qwen/qwen3.7-max; provider = openrouter
+warning: dispatch degraded — source=fallback (invalid_dag: dispatch produced no stages); the deliberation collapsed to a generic single-worker formation
+	Command being timed: ".venv/bin/chimera --json Give me one concrete checklist item that an ops on-call engineer can post in a channel when a multi-model deliberation answer silently degraded — keep it under 25 words."
+	User time (seconds): 2.80
+	System time (seconds): 0.24
+	Percent of CPU this job got: 7%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:38.18
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 266856
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 66075
+	Voluntary context switches: 2740
+	Involuntary context switches: 68
+	Swaps: 0
+	File system inputs: 72304
+	File system outputs: 56
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

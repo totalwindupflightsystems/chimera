@@ -1,0 +1,24 @@
+{
+  "note": "COLD RUN (run 1). Full JSON was NOT captured to disk: an operator quoting error (escaped redirect) made `>.cold.json` part of the prompt and sent the JSON payload to the session transcript instead. The fields below are transcribed verbatim from that transcript. Polluted prompt artifact: the prompt carried a trailing ' >.cold.json' token (see prompt field below).",
+  "cmd": ".venv/bin/chimera --json <decision-task prompt>",
+  "rc": 0,
+  "wall_time_str": "0:50.89",
+  "max_rss_kbytes": 266324,
+  "trace": {
+    "formation": "auto",
+    "source": "fallback",
+    "dispatch": {"model": "deepseek/deepseek-v4-flash", "tokens_in_out": [0, 0], "latency_ms": 3187, "response": "{}", "negotiated_format": null},
+    "worker_1": {"model": "openrouter/qwen/qwen3.7-max", "tokens_in_out": [130, 2139], "latency_ms": 34294, "cost": 0.009657},
+    "aggregator": {"model": "openrouter/qwen/qwen3.7-max", "tokens_in_out": [516, 1461], "latency_ms": 12077, "cost": 0.007226, "negotiated_format": {"requested": "json_schema", "served": null}},
+    "total_duration_ms": 49561,
+    "total_cost": 0.016883,
+    "total_tokens": 4246,
+    "dispatch_note": "invalid_dag: dispatch produced no stages",
+    "dispatch_fallback_reason": "invalid_dag: dispatch produced no stages",
+    "worker_failures": [],
+    "degraded_reasons": []
+  },
+  "answer_degraded": false,
+  "prompt_verbatim_note": "A deliberation gateway serves CLI, REST and MCP consumers. When a worker fails and an aggregator substitutes, the answer is degraded. Two disclosure approaches: (a) keep worker_failures buried in the trace only; (b) add a top-level degraded flag in the answer envelope. Draft a decision: recommend one, give the two strongest arguments against it, and name the failure mode each approach leaves open. >.cold.json",
+  "answer_headline": "Decision: Implement Approach (b) by adding a top-level 'degraded' flag in the answer envelope."
+}

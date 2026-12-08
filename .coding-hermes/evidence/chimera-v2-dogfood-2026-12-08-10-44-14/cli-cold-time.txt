@@ -1,0 +1,53 @@
+{"provider": "hermes", "env_var": "API_SERVER_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T10:52:41.134848Z"}
+{"provider": "router9", "env_var": "ROUTER9_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T10:52:41.134938Z"}
+{"provider": "deepseek", "env_var": "DEEPSEEK_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T10:52:41.135439Z"}
+{"provider": "openai", "env_var": "OPENAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T10:52:41.135467Z"}
+{"provider": "xai", "env_var": "XAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T10:52:41.135485Z"}
+{"provider": "zai", "env_var": "ZAI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T10:52:41.135508Z"}
+{"provider": "google", "env_var": "GEMINI_API_KEY", "source": "hermes_dotenv_fallback", "path": "~/.hermes/.env", "event": "api_key_source_fallback", "level": "warning", "timestamp": "2026-12-08T10:52:41.135527Z"}
+{"source": "task-router", "path": "/home/kara/task-router/data/tables/models.jsonl", "providers": 21, "event": "registry_source_selected", "level": "info", "timestamp": "2026-12-08T10:52:41.173846Z"}
+{"fetched_at": 1796725861.7186406, "event": "provider_cache_marker_fallback", "level": "info", "timestamp": "2026-12-08T10:52:41.241907Z"}
+{"age_s": 1299, "providers": 329, "stale": false, "event": "provider_cache_hit", "level": "info", "timestamp": "2026-12-08T10:52:41.242060Z"}
+{"providers": 9, "models": 9524, "unattributed": 5680, "event": "provider_discovery_done", "level": "info", "timestamp": "2026-12-08T10:52:41.296417Z"}
+[92m05:52:43 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= deepseek-v4-flash; provider = openai
+
+LiteLLM completion() model= deepseek-v4-flash; provider = openai
+{"model": "deepseek/deepseek-v4-flash", "provider": "deepseek", "error": "litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: 8ddd8042-6c82-4e38-aefc-194ed85ff817)", "event": "budget_exhausted", "request_id": "0a1feb4f0c494071", "formation": "auto", "level": "critical", "timestamp": "2026-12-08T10:52:44.493528Z"}
+{"model": "deepseek/deepseek-v4-flash", "reason": "quota", "cooldown_s": 900.0, "error": "Budget exhausted for model 'deepseek/deepseek-v4-flash' (provider: deepseek): litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: 8ddd8042-6c82-4e38-aefc-194ed85ff817)", "event": "model_blocked_quota", "request_id": "0a1feb4f0c494071", "formation": "auto", "level": "warning", "timestamp": "2026-12-08T10:52:44.493660Z"}
+{"error": "Budget exhausted for model 'deepseek/deepseek-v4-flash' (provider: deepseek): litellm.APIError: APIError: OpenAIException - Insufficient Balance (request_id: 8ddd8042-6c82-4e38-aefc-194ed85ff817)", "using": "fallback", "reason": "quota", "event": "dispatcher_call_failed", "request_id": "0a1feb4f0c494071", "formation": "auto", "level": "warning", "timestamp": "2026-12-08T10:52:44.493952Z"}
+{"error": "dispatch produced no stages", "event": "dispatcher_parse_failed", "request_id": "0a1feb4f0c494071", "formation": "auto", "level": "warning", "timestamp": "2026-12-08T10:52:44.494068Z"}
+{"stage": "worker_1", "kind": "worker", "original": "deepseek/deepseek-v4-pro", "remapped": "openrouter/qwen/qwen3.7-max", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "request_id": "0a1feb4f0c494071", "formation": "auto", "level": "warning", "timestamp": "2026-12-08T10:52:44.494266Z"}
+{"stage": "aggregator", "kind": "aggregator", "original": "deepseek/deepseek-v4-flash", "remapped": "openrouter/qwen/qwen3.7-max", "provider": "deepseek", "reason": "quota", "msg": "stage model skipped: its provider is out of quota/budget (insufficient_quota / 402). The block clears on its own after the provider is topped up; meanwhile the run is served by a healthy candidate.", "event": "engine_quota_blocked_remap", "request_id": "0a1feb4f0c494071", "formation": "auto", "level": "warning", "timestamp": "2026-12-08T10:52:44.494332Z"}
+[92m05:52:44 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= qwen/qwen3.7-max; provider = openrouter
+
+LiteLLM completion() model= qwen/qwen3.7-max; provider = openrouter
+[92m05:53:18 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= qwen/qwen3.7-max; provider = openrouter
+
+LiteLLM completion() model= qwen/qwen3.7-max; provider = openrouter
+warning: dispatch degraded — source=fallback (invalid_dag: dispatch produced no stages); the deliberation collapsed to a generic single-worker formation
+	Command being timed: ".venv/bin/chimera --json A deliberation gateway serves CLI, REST and MCP consumers. When a worker fails and an aggregator substitutes, the answer is degraded. Two disclosure approaches: (a) keep worker_failures buried in the trace only; (b) add a top-level degraded flag in the answer envelope. Draft a decision: recommend one, give the two strongest arguments against it, and name the failure mode each approach leaves open. >.cold.json"
+	User time (seconds): 2.98
+	System time (seconds): 0.27
+	Percent of CPU this job got: 6%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:50.89
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 266324
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 30
+	Minor (reclaiming a frame) page faults: 66061
+	Voluntary context switches: 2724
+	Involuntary context switches: 271
+	Swaps: 0
+	File system inputs: 76304
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
