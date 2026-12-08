@@ -1518,3 +1518,38 @@ merge — three serial inference layers of qwen3.7-max; flash-tier chains on the
 same product run ~2.2 s per stage, so the minute-scale wait is the deployed
 config's model tier, not product code). Evidence:
 `.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-46-18/`.
+
+## 2026-12-08 — the OpenAI-SDK walk: every documented error contract held, and the plain auto call still lies about format negotiation (run 56)
+
+Tick chimera-v2-dogfood-2026-12-08-07-22-29. Why this arm: runs 51-55 covered
+REST, presets, custom DAG, web UI; run 51 drove the SDK but only `simple` +
+response_format arms — the `auto` plain-call class (the quickstart default a
+README user gets) was open. Real use: official openai SDK 3.66.0, fresh
+scratch venv, key from the server env (redacted rig), max_retries=0.
+
+What held: all four documented error contracts reproduced exactly (401 2.3ms
+naming headers; 400 stream_not_supported; 404 model_not_found teaching
+message; 400 unknown override), models.list 45 models ~20ms, aggregate usage
+as documented (338 prompt tokens = the dispatcher's design call).
+
+What did not: 3/3 plain `auto` calls returned `chimera_format_negotiation
+{"requested":"json_schema","served":null}` although the client sent no
+response_format — the docs and the closed DF-CHIMERA-V2-53 contract promise
+absence. The mechanism is that the dispatcher's own output schema (adopted
+at engine.py:1642-1646) is enforced by the aggregator (aggregator.py:834-842)
+and its removal on the schema-incapable deployed aggregator (deepseek,
+gateway.py:285-292 → stamp at gateway.py:346-348) surfaces as if the client
+had asked (server.py:1452). Bounding pair on one deploy: auto present 3/3 vs
+simple absent 1/1 (the dispatcher does not run on preset templates, which is
+why run 51 never saw it). This is a slip-through of verdict
+2026-09-25/28bd4857 (graded the weaken path only) — classification
+criteria-narrow; slip-through record written to DuckBrain
+(/dogfood/slip-through/2026-12-08/DF-CHIMERA-V2-53-R2, record
+9aec5383-91e3-48c5-a2f1-8faea0c76195, disk-readback verified).
+
+Right way for users until fixed: treat `served:null` on a plain `auto` call
+as noise about the engine's internal schema, not about your request.
+Perf, quiet: cold 19.0s / warm 22.9s / simple 19.1s — deployed model tier,
+not product code; no PERF row. Evidence:
+`.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-07-22-29/`.
+

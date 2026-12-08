@@ -599,3 +599,66 @@ docs/dogfood/diagnostics.md. Unverified clauses: warm-server "cold" label
 ch:trace row=DF-CHIMERA-V2-158 spec=docs/dogfood/2026-12-08-064618-integration.md evidence=.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-46-18 verdict=promising-but-rough record=duckbrain:chimera-v2:/dogfood/chimera-v2/2026-12-08-06-46-18 commit=431bc04
 ch:trace row=DF-CHIMERA-V2-159 spec=docs/dogfood/2026-12-08-064618-integration.md evidence=.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-46-18 verdict=promising-but-rough record=duckbrain:chimera-v2:/dogfood/chimera-v2/2026-12-08-06-46-18 commit=431bc04
 ch:trace row=DF-CHIMERA-V2-157-R2 spec=docs/dogfood/2026-12-08-064618-integration.md evidence=.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-06-46-18 verdict=promising-but-rough record=duckbrain:chimera-v2:/dogfood/chimera-v2/2026-12-08-06-46-18 commit=431bc04 owner=DF-CHIMERA-V2-157
+## 2026-12-08 — the OpenAI-SDK walk: every documented error contract held, and the plain auto call still lies about format negotiation (run 56)
+
+Tick chimera-v2-dogfood-2026-12-08-07-22-29. First delivery of this tick id
+(turn_context census: 1 for this label; the ~20-min re-fire cadence is the
+scheduler's dispatch engine — every prior tick row reads completed, so the
+labels pile up; dispatch-plane, not a product finding).
+
+Arm: the OpenAI-SDK consumer surface (docs/OPENAI_API.md "SDK Usage"),
+official openai 3.66.0, fresh scratch venv, key pulled from the server env
+and redacted at capture; live deploy f708e92/0.4.0, HEAD e344313 (product
+paths byte-identical f708e92..HEAD — records-only drift, same material-path
+rule as prior runs). Run 51 walked this surface but only `simple` +
+response_format arms; the `auto` plain-call class was open.
+
+What held: 401 refusal 2.3 ms naming both headers; stream:true → 400
+stream_not_supported OpenAI-shaped; catalog id as top-level model → 404
+model_not_found teaching message (DF-CHIMERA-0911-3 fix holds); unknown
+worker_model override → 400 naming the field; models.list 45 typed models
+18-30 ms; aggregate usage as documented. Answer quality good on a real
+two-sentence brief.
+
+Finding (filed DF-CHIMERA-V2-53-R2, recurrence of complete DF-CHIMERA-V2-53,
+minted via board_next_id --recur after ff to e344313): 3/3 plain `auto`
+calls carried chimera_format_negotiation {"requested":"json_schema",
+"served":null} — docs and the -53 contract say the field is ABSENT when no
+response_format was sent. Mechanism source-anchored: dispatcher-authored
+output_schema adopted on plain calls (engine.py:1642-1646), aggregator
+enforces it internally (aggregator.py:834-842), deepseek FormatCapability.NONE
+removal stamp (gateway.py:285-292, 346-348), compat edge surfaces it
+unconditionally (server.py:1452). Bounding pair one deploy: auto present
+3/3, simple absent 1/1. Slip-through of verdict 2026-09-25/28bd4857
+(criteria-narrow: graded the weaken path only); DuckBrain slip-through
+record /dogfood/slip-through/2026-12-08/DF-CHIMERA-V2-53-R2 (record
+9aec5383-91e3-48c5-a2f1-8faea0c76195), disk readback verified on
+event/2026-12/current.jsonl before this entry.
+
+Perf (Step 2b, quiet): headline op = SDK chat.completions.create round
+trip; cold 19.0 s, warm 22.9 s, simple 19.1 s. Same attribution as runs
+53/55 — provider inference at the deployed model tier (product overhead
+already bounded wall−trace ≤ 40 ms, run 53). No PERF row — nothing here is
+a code-speed problem a user could feel as a product defect.
+
+Install leg COVERED, not silent: product-path diff empty from the graded
+battery tree through HEAD e344313 (only records commits); run 48/50/54
+battery evidence stands per the coverage rule; no battery launched, no
+SKIPPED row owed. Foreman chimera-v2-foreman: enabled, admission_mode
+tasks, cooldown_s 3600 — not a wake candidate, not woken.
+
+Records: DuckBrain key /dogfood/chimera-v2/2026-12-08-07-22-29 (namespace
+chimera-v2, record 62932ae0-5c52-4f6e-a9e0-c24e0b71b833), written and
+disk-read-back verified before this entry (CLI stale-build banner
+disclosed). Evidence:
+.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-07-22-29/ (real-use.md,
+sdk-consumer-results.json, control-zai.json, bound-simple.json,
+live-8765-health.json, boardctl-validate.txt). Report:
+docs/dogfood/2026-12-08-072229-integration.md. Usage skill: run-56 section
+in skills/chimera-usage/SKILL.md. Diagnostics: run-56 section in
+docs/dogfood/diagnostics.md. Unverified clauses: capability half of the
+mechanism not exercisable on this deploy (lock_aggregator + all-deepseek
+formations); row ACs pin the source contract + unit-level regression.
+
+2026-12-08 (run 56, OpenAI-SDK consumer) | verdict: PROMISING-BUT-ROUGH | promise: any OpenAI SDK + base_url = a team-of-models chat.completion — the promise is real and the best-documented surface, but every plain auto call reports a format removal the client never requested | filed DF-CHIMERA-V2-53-R2 (P2)
+ch:trace row=DF-CHIMERA-V2-53-R2 spec=docs/dogfood/2026-12-08-072229-integration.md evidence=.coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-07-22-29 verdict=promising-but-rough record=duckbrain:chimera-v2:/dogfood/chimera-v2/2026-12-08-07-22-29 commit=pending

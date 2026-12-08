@@ -1590,3 +1590,37 @@ Negative arm clean: unknown formation → 422 documented exact string in 17 ms.
 `delib-quickpanel-1.json`, `neg-unknown-formation.json`, `models-catalog.json`.
 Rows: DF-CHIMERA-V2-158 (P2), DF-CHIMERA-V2-159 (P2), DF-CHIMERA-V2-157-R2 (P3).
 Report: `docs/dogfood/2026-12-08-064618-integration.md`.
+
+## Run 56 — OpenAI-SDK surface, auto formation (tick chimera-v2-dogfood-2026-12-08-07-22-29, HEAD e344313, live deploy f708e92)
+
+**How to use the SDK path for real (what worked).** Official `openai` 3.66.0,
+`base_url` + `max_retries=0`; `models.list()` 45 models ~20 ms; plain
+`chat.completions.create(model="auto")` answers a real two-sentence brief in
+19.0 s cold / 22.9 s warm, `finish_reason="stop"`, aggregate `usage`
+(338 prompt tokens for a six-word prompt — the dispatcher's catalog-bearing
+design call, exactly as the Usage Reporting section documents). Every
+documented error contract held live: missing key → 401 in 2.3 ms naming both
+headers; `stream:true` → 400 `stream_not_supported`; catalog id as top-level
+`model` → 404 `model_not_found` teaching message; unknown `worker_model`
+override → 400 naming the field.
+
+**The defect (DF-CHIMERA-V2-53-R2, recurrence of complete -53).** Plain
+`auto` calls carried `chimera_format_negotiation
+{"requested":"json_schema","served":null}` 3/3 — but the docs say the field
+is ABSENT when no `response_format` was sent. Trigger: the dispatcher authors
+an output schema even on plain calls, the aggregator enforces it internally,
+the schema-incapable deployed aggregator (deepseek) stamps a removal, and
+`server.py:1452` surfaces it as if it were the client's format. Bounding
+pair on one deploy: `auto` → present 3/3, `simple` → absent 1/1 (run 51's
+`simple`-based SDK walk could not see this). Reading guide until fixed:
+`served: null` on an `auto` call with no `response_format` in your request
+is noise about the ENGINE's internal schema, not about your request.
+
+**Deployment notes a fresh integrator needs:** `lock_aggregator: true`
+discards `aggregator_model` overrides and discloses them via
+`chimera_discarded_overrides` (honest, and it means every formation on this
+deploy answers through deepseek, which caps what the capability table can
+ever do here). Perf quiet: the ~20 s wait is the deployed model tier, not
+product code. Report: `docs/dogfood/2026-12-08-072229-integration.md`.
+Rows: DF-CHIMERA-V2-53-R2 (P2).
+

@@ -1,0 +1,28 @@
+{
+  "control_zai_aggregator": {
+    "wall_ms": 25974.0,
+    "echoed_model": "auto",
+    "finish": "stop",
+    "keys": [
+      "chimera_degraded_reasons",
+      "chimera_discarded_overrides",
+      "chimera_format_negotiation",
+      "choices",
+      "created",
+      "id",
+      "model",
+      "object",
+      "usage"
+    ],
+    "chimera_format_negotiation": {
+      "requested": "json_schema",
+      "served": null
+    },
+    "answer_head": "In an API gateway, the circuit breaker pattern prevents cascading failures by automatically halting requests to a downstream service when its error rate or latency exceeds a define",
+    "usage": {
+      "prompt_tokens": 341,
+      "completion_tokens": 1921,
+      "total_tokens": 2262
+    }
+  }
+}
