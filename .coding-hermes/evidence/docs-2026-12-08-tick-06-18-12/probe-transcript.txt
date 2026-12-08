@@ -1,0 +1,130 @@
+# chimera-v2 docs-lane probe transcript — tick chimera-v2-docs-2026-12-08-06-18-12
+# Audited tip: origin/main == local main. Sweep-start tip 902f5e6 (2026-12-08 01:16:38 -0500);
+# tip advanced mid-sweep to c848e10 (01:22:56, sibling dogfood lane run-53 delta). Final probes
+# re-verified at c848e10. Probe root: /home/kara/chimera-v2 (dirty checkout; docs/ and src/ clean
+# at HEAD — dirty paths are pyproject.toml/uv.lock/tests/.gitreins/reports, none audited here).
+# This artifact intentionally contains zero trace-marker tokens.
+
+## 1. Repo-native docs gates
+$ bash scripts/check_docs_index.sh   (cwd=/home/kara/chimera-v2)
+rc=1 — FAILS on the sibling dogfood lane's in-flight file docs/dogfood/2026-12-08-060113-integration.md
+("added but referenced nowhere"). That file is the sibling lane's (tick chimera-v2-dogfood-2026-12-08-06-01-13)
+uncommitted-at-the-time state, committed minutes later in 6a179e1. NOT a tip defect; the gate
+tells the owning lane to add the index line in its own commit.
+
+$ .venv/bin/python -m pytest tests/test_docs_index.py tests/test_docs_entrypoint.py tests/test_docs_model_ids.py tests/test_guard_docs.py -q
+rc=0 — 119 passed in 0.85s   (docs gates green at the working tree)
+
+## 2. Census candidates (all resolved to existing owners or rejected)
+$ python3 <skill>/scripts/doc_link_census.py /home/kara/chimera-v2
+rc=0 — 123 md files, dead relative links: 1 — .github/PULL_REQUEST_TEMPLATE.md -> CONTRIBUTING.md
+  OWNER: DOC-31 (pending) names exactly this link. No action.
+$ python3 <skill>/scripts/doc_anchor_census.py /home/kara/chimera-v2
+rc=1 — 47 md files, dead internal anchors: 3 — docs/CONFIG.md -> #lock_dispatcher--lock_aggregator-what-...
+  and docs/OPENAI_API.md -> #idempotency, #idempotency-on-v1chatcompletions
+  OWNER: DOC-32 (pending) names all three; line refs re-verified live at docs/CONFIG.md:143,
+  docs/OPENAI_API.md:245, docs/OPENAI_API.md:624 (heading at CONFIG.md:151 slugifies with a double
+  hyphen before 'what'; the link uses a single one). No action.
+$ python3 <skill>/scripts/path_ref_census.py /home/kara/chimera-v2
+rc=0 — 302 path tokens, 10 dead candidates. Classified per-line:
+  .gitreins/JUDGE-LANE.md + COMPLETION-BUDGET.md cite tests/test_llm*.py / test_judge*.py /
+  test_closeout_reuse.py / data/answers/2798-*.json — these are the GITREINS PROJECT's own files
+  (the docs describe the tool's lanes; e.g. JUDGE-LANE.md:206 'pytest tests/test_llm_lane_validation.py
+  ...' references the gitreins repo test suite). git log --follow on tests/test_llm.py = EMPTY (never
+  existed here); tests/test_judge.py existed but was renamed away at f04a1a7 (judge→aggregator).
+  REJECTED: foreign-repo references in vendored tool records, not chimera reader-facing docs.
+  skills/chimera-usage/SKILL.md:1034 data/tables/models.jsonl — task-router repo path (external), rejected.
+  docs/traceability-doctrine.md:23/:120 docs/design-decisions.md — example-column illustration in the
+  marker field table, rejected per illustration rule.
+$ python3 <skill>/scripts/doc_inbound_census.py --root /home/kara/chimera-v2
+rc=0 — corpus 36 files, 75 edges, orphan count 12; CONTROL SECTION PRINTED EMPTY (unproven zeros).
+  Own controls supplied: docs/CONFIG.md inbound from README/INTEGRATION (hits present — census direction
+  proven); root SECURITY.md is a GitHub-platform file (surfaced natively), not an orphan finding;
+  .github templates are platform-surfaced; .gitreins/* are internal records;
+  docs/README_RELEASE_REVIEW_2026-10-27.md zero-inbound is OWNED by DOC-43 (pending). No filing.
+
+## 3. Env surface parity
+$ python3 <skill>/scripts/env_surface_parity.py --root /home/kara/chimera-v2 --template chimera.yaml.example --docs docs/CONFIG.md,README.md --control CHIMERA_CONFIG
+rc=0 — source files scanned=328, operator-facing keys derived=45, reference keys=29, template keys=0.
+  'Absent from reference' candidates resolved: ANTHROPIC_API_KEY / XAI_API_KEY / ZAI_API_KEY are covered
+  by README.md:212 wildcard family documentation ('OPENAI_*, XAI_*, ZAI_*, ANTHROPIC_*, GEMINI_* —
+  populate api_keys.*'); remainder are test/CI/probe-only keys (CHIMERA_TEST_KEY, MISSING_VAR, STUB_*,
+  XX* mutants, GITHUB_*, WHEEL, REASON, SUMMARY, VAR docstring tokens, evidence-tree probe scripts).
+  'Documented, no source read' candidates resolved: ACME_API_KEY (teaching example in BOTH
+  src/chimera/config.py:1038 and docs/CONFIG.md:1017), API_SERVER_KEY (README api_key_env example),
+  DEFAULT_QUOTA_BLOCK_COOLDOWN_S (src/chimera/blocked_models.py:100 — real), MODEL_ID_MAP
+  (src/chimera/provider_discovery.py:120 — real), PATH_PATTERNS (src/chimera/selector.py:31 — real),
+  TASK_ROUTER_HOME (src/chimera/task_router_registry.py:17 — real; parity script misses the
+  constant-indirect read), STALE/UNVERIFIABLE (prose tokens). NO env-var finding.
+
+## 4. CLI / route / MCP surface
+$ .venv/bin/chimera --help   rc=0 — verbs: config, formations, mcp, models, run, serve; flags
+  --version -f/--formation -v/--verbose --quiet --json -c/--config --allow-custom-dag --dag
+  --stage-models --help. Every verb and flag has reader-corpus hits (git grep across README/docs/USAGE/
+  skills). Generic route_doc_parity.py extractor returned 0 registrations (Go-convention extractor,
+  blind to FastAPI decorators — rejected as checker bug per skill).
+$ python3 route-surface-0618.py /home/kara/chimera-v2   (AST decorator walk, staged in stand-in)
+  18 routes: app: GET /metrics, /v1/health, /v1/health/ready, /v1/health/live, /health, /v1/formations,
+  /.well-known/agent-card.json, /v1/models, POST /v1/deliberate, POST /v1/chat/completions;
+  router (prefix /web, auth): POST /web/sessions, POST /web/sessions/{id}/chat, GET/DELETE
+  /web/sessions/{id}, POST /web/debug/reset; ui_router (prefix /web): GET /web/sse/{session_id},
+  GET /web/, GET /web/{asset_path:path}. Every route has reader-corpus coverage (git grep -l per route).
+  MCP: 3 @server.tool() (chimera_deliberate :128, chimera_formations :274, chimera_models :283 in
+  src/chimera/mcp/server.py); skills/chimera-usage/SKILL.md:672 says '3 tools' — matches.
+  docs/README.md index vs docs/*.md: only self + README_RELEASE_REVIEW_2026-10-27.md unindexed (DOC-43).
+  CHANGELOG: [0.4.0] 2026-11-30 == pyproject version 0.4.0; zero src/chimera commits since 2026-11-29,
+  so empty [Unreleased] is accurate.
+
+## 5. FINDINGS (all in docs/operations.md, measured at tip c848e10)
+
+### F1 — fleet formation tables contradict the tracked formation references
+docs/operations.md:65 claims quick-panel = workers (deepseek-v4-flash, openrouter/qwen/qwen3-coder,
+hermes/glm-5.3-flash) -> aggregator deepseek-v4-flash.
+docs/operations.md:66 claims panel = workers (deepseek-v4-pro, claude-sonnet-4.6, gpt-5.6-sol) ->
+2 aggregators best_of_n.
+Tracked truth:
+  chimera.yaml.fleet:53-59   quick-panel workers: deepseek/deepseek-v4-flash, openrouter/qwen/qwen3-coder,
+                             zai-coding-plan/glm-5.2 ; aggregator deepseek/deepseek-v4-flash
+  chimera.yaml.example:55-61 quick-panel identical to fleet (zai-coding-plan/glm-5.2 as worker 3)
+  chimera.yaml.fleet:39-48   panel workers: deepseek/deepseek-v4-pro, openrouter/anthropic/claude-fable-5,
+                             zai-coding-plan/glm-5.2 ; aggregators deepseek-v4-flash + deepseek-v4-pro,
+                             merge best_of_n
+'claude-sonnet-4.6' and 'gpt-5.6-sol' appear in NEITHER tracked config.
+Attribution: table authored at c62eecf (2026-11-16, ops lane) matching the then-example (DF-CHIMERA-V2-108
+AC verified hermes/glm-5.3-flash present 2026-11-17); 4a94fdb (2026-11-17 11:33, CH-MAINT-012 trim)
+moved chimera.yaml.example's quick-panel to zai-coding-plan/glm-5.2 and never touched the runbook.
+git log -S 'hermes/glm-5.3-flash' -- chimera.yaml.example -> 8b5f687 (add), 4a94fdb (remove).
+Owner search (whole board): README-17 (line-range cite), DOC-38 (CONFIG.md omission), DF-CHIMERA-V2-144/147
+(example's own loadability — functional), DF-108/CH-MAINT-012 (complete). NONE owns the operations.md table.
+
+### F2 — healthcheck route misclaim
+docs/operations.md:149: "`/health` is what the container healthcheck uses; use `/v1/health/ready` in a
+load-balancer or k8s readiness gate."
+Dockerfile:58-59: HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 CMD curl -f
+http://localhost:${CHIMERA_PORT:-8765}/v1/health/live || exit 1
+git log -S '/v1/health/live' -- Dockerfile -> 51ab2b7 only ('feat: Docker support') — the healthcheck has
+ALWAYS probed /v1/health/live; the doc claim was never true. (Both routes are liveness today, so the
+operational risk is low; the shipped-artifact claim is false.)
+Owner search: CH-GAP-023 (complete, historical bare-/health 404), DOC-28 (complete, alias semantics),
+DF-CHIMERA-V2-123 (pending, readiness-gate timeout guidance — different claim). NONE owns this.
+
+### F3 — phantom 'sessions directory' in Data-and-backup
+docs/operations.md:232-234: "The only local state is the blocked-model registry
+(`.chimera/blocked-models.json`), which is regenerable from traffic, and the sessions directory for the
+web UI, which is scratch."
+Source truth: src/chimera/web/session.py:101-106 SessionManager docstring: "Thread-safe in-memory session
+store. Sessions live for the lifetime of the server process." No persistence call anywhere in
+src/chimera/web/{session,routes,sse}.py (grep open(/Path(/mkdir/json.dump/sqlite — only static-asset
+Path usage in routes.py:788/:826 and json.dumps for SSE framing in sse.py:79).
+grep -rniE 'sessions.*(dir|path|mkdir)|\.chimera/sessions' src/ -> 0 hits. The directory the doc names
+does not exist; an operator planning backup/restore concludes conversation history sits on disk as
+regenerable scratch, when a process restart loses every session silently.
+Related functional/contract row: DF-CHIMERA-V2-155 (pending) orders the missing-disclosure fix in
+docs/INTEGRATION.md (State model section) — THIS finding is the false-claim fix in operations.md's
+Data-and-backup section, a different edit surface.
+Owner search: 'sessions directory' over the whole board -> only DOC-23 (complete, unrelated). Unowned.
+
+## 6. Marker/residue census
+$ grep -rn -E 'STATUS: (PASS|PARTIAL|FAIL)|TIER: T[0-9]|<marker-token>' README.md CONTRIBUTING.md AGENTS.md
+  CHANGELOG.md docs/*.md skills/  (excluding docs/traceability-doctrine.md)
+rc=1 — zero hits: no foreman close-out residue in reader-facing docs.

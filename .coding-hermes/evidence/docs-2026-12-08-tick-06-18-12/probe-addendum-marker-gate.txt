@@ -1,0 +1,26 @@
+# chimera-v2 docs-lane addendum — tick chimera-v2-docs-2026-12-08-06-18-12
+# Post-freeze probe (ran after probe-transcript.txt was frozen at sha256
+# 6c20adaeda66552492729bbc1a239d2289e6b5751ba914584c2059e47f74ba66).
+# Carries finding F4. This artifact intentionally contains zero trace-marker tokens.
+
+## F4 — pending rows DOC-39/DOC-40 carry dead home-relative evidence pointers
+$ python3 /home/kara/.hermes/scripts/trace_marker_check.py /home/kara/chimera-v2
+rc=1
+TRACE-MARKER VIOLATIONS in /home/kara/chimera-v2 (2):
+  - R2 evidence path does not resolve | DOC-39:526 | ~/.hermes/stand-in/docs/chimera-v2/docs-audit-2026-12-08-042859.md
+  - R2 evidence path does not resolve | DOC-40:527 | ~/.hermes/stand-in/docs/chimera-v2/docs-audit-2026-12-08-042859.md
+
+$ ls /home/kara/.hermes/stand-in/docs/chimera-v2/docs-audit-2026-12-08-042859.md
+(exists on THIS host's home directory — the path resolves only for a reader on this machine
+with this home layout; a worker in a worktree or on another host resolves it to nothing)
+
+Field census of the two rows' markers (fields described, token not quoted): both carry
+evidence=<the tilde stand-in path above>; DOC-39 names doc=docs/REPO_LAYOUT.md,
+witness=live:https://raw.githubusercontent.com/.../chimera.yaml.fleet, commit=9a580c5;
+DOC-40 names doc=skills/chimera-usage/SKILL.md, same witness form, same commit. Both rows are
+status=pending (public-mirror scrub findings filed by tick chimera-v2-docs-2026-12-08-04-28-59).
+
+Ownership check: CH-TRACE-001-R2 (pending) acceptance grep covers only (prompt|evidence)=
+absolute /tmp or /var/tmp paths on four named COMPLETE rows (DF-CHIMERA-V2-92, DOC-26,
+QA-CHIMERA-V2-44, SUP-DEPS-20261029-CHV2). DOC-39/40 are pending and use tilde-home paths —
+outside R2's stated class. No other board row names the stand-in-evidence class.
