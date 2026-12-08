@@ -1,0 +1,17 @@
+dispatch census for tick chimera-v2-dogfood-2026-12-08-03-03-36 (label=UTC, spawned_at=local -05:00)
+tool disclosure: re-fire-census.py is NOT at ~/.hermes/scripts/ (prior entries' implied path; Errno 2 there); the real copy lives in the skill dir at /home/kara/.hermes/skills/coding-hermes-dogfood/scripts/re-fire-census.py — this fire did not invoke it and instead re-derived the census directly from GET /api/v1/ticks?limit=1000 captured to scratch cvf-ticks.json (same facts, different transport)
+lane tick rows in API window: 14
+last 10 rows (spawned_at local | status | completed_at):
+  2026-12-07T19:09:25-05:00 | completed | 2026-12-07T19:22:02-05:00
+  2026-12-07T19:22:22-05:00 | completed | 2026-12-07T19:49:44-05:00
+  2026-12-07T19:50:02-05:00 | completed | 2026-12-07T20:10:49-05:00
+  2026-12-07T20:13:46-05:00 | completed | 2026-12-07T20:26:42-05:00
+  2026-12-07T20:30:31-05:00 | completed | 2026-12-07T20:43:06-05:00
+  2026-12-07T20:44:29-05:00 | completed | 2026-12-07T21:00:06-05:00
+  2026-12-07T21:03:30-05:00 | completed | 2026-12-07T21:43:32-05:00
+  2026-12-07T21:43:54-05:00 | completed | 2026-12-07T21:52:36-05:00
+  2026-12-07T21:54:32-05:00 | completed | 2026-12-07T22:03:14-05:00
+  2026-12-07T22:03:36-05:00 | running | -
+rows for THIS label (spawned 2026-12-07T22:03:36-05:00): 1 -> delivery count 1
+  status=running completed_at=(empty: this session is the running row) error=-
+captured at 2026-12-08T03:12:00Z+05:00-local; window covers the whole night's fires; tick_id field is null in every row (endpoint shape)

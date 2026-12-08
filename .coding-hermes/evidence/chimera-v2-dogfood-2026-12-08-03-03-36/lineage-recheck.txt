@@ -1,0 +1,28 @@
+DF-CHIMERA-V2-134 | pending | UNCLAIMED
+DF-CHIMERA-V2-135 | complete | claimed wt=/home/kara/worktrees/chimera-v2-DF-CHIMERA-V2-135 br=wt/DF-CHIMERA-V2-135
+DF-CHIMERA-V2-136 | pending | UNCLAIMED
+DF-CHIMERA-V2-137 | pending | UNCLAIMED
+SKIPPED-INSTALL-CHIMERA-V2-22 | pending | UNCLAIMED
+DF-CHIMERA-V2-138 | pending | UNCLAIMED
+DF-CHIMERA-V2-139 | pending | UNCLAIMED
+DF-CHIMERA-V2-140 | pending | UNCLAIMED
+DF-CHIMERA-V2-141 | pending | UNCLAIMED
+DF-CHIMERA-V2-142 | pending | UNCLAIMED
+DF-CHIMERA-V2-143 | pending | UNCLAIMED
+CHIMERA-V2-REVIEW-011 | pending | UNCLAIMED
+CHIMERA-V2-REVIEW-012 | pending | UNCLAIMED
+QA-CHIMERA-V2-53 | pending | UNCLAIMED
+lineage rows found: 14 (pending 13, complete 1, other 0)
+cited paths extracted from lineage rows: 10
+  OK  .coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/run34-results.txt
+  OK  .coding-hermes/evidence/chimera-v2-dogfood-2026-11-20-06-01-48/run34-abandon-resume/usage-section.md
+  OK  .coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/
+  OK  .coding-hermes/evidence/chimera-v2-dogfood-2026-11-23-14-28-25/run35/cli-cold.out
+  OK  .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/cold.json
+  OK  .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/server_curls.txt
+  OK  .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-00-22-22/warm_live.json
+  OK  .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-02-03-30/battery-tally.txt
+  OK  docs/dogfood/2026-11-20-run33-retry-resilience-integration.md
+  OK  docs/dogfood/2026-11-20-run34-abandon-resume-integration.md
+pointer resolution: 10/10 resolve at origin/main, 0 dead
+AC-pin decay: product-path diff 9a679a5..HEAD and ad919a58..HEAD both EMPTY (product-delta.txt) => every code anchor holds BY TREE IDENTITY

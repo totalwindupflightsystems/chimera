@@ -1,0 +1,20 @@
+HEAD 709082fbeab83464cdaabfa82ad54fc2074514a9
+rev-list --left-right --count HEAD...origin/main = 0	0 (rc=0)
+diff --stat 9a679a5..HEAD -- <product paths> [run37 graded tree]: rc=0 output=EMPTY (byte-identical)
+diff --stat ad919a58a62d703839b4c15e05aba00707b75927..HEAD -- <product paths> [run41 battery tested_sha]: rc=0 output=EMPTY (byte-identical)
+diff --stat f708e921182e54e712a9b6f9720488e33e3dc74f..HEAD -- <product paths> [live deploy commit]: rc=0 output=EMPTY (byte-identical)
+merge-base --is-ancestor f708e92 HEAD rc=0 (0 = live deploy commit IS an ancestor)
+working-tree dirt inventory (concurrent-writer, untouched by this lane):
+ M .gitreins/tasks.yaml
+ M pyproject.toml
+ M reports/model_sync_weekly.md
+ M tests/test_dev_extra_deps.py
+ M uv.lock
+?? .coding-hermes/evidence/chimera-v2-dogfood-2026-12-08-03-03-36/
+?? .coding-hermes/waves/chimera-v2-foreman-2026-12-07-22-48-50.json
+?? .gitreins/rescued-20261129/
+?? .gitreins/rescued-20261206/
+?? .gitreins/review-state.json
+?? .gitreins/review-state.lock
+?? .gitreins/verdicts/
+?? roster/
