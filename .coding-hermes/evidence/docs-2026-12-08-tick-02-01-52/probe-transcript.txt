@@ -1,0 +1,58 @@
+# docs audit probe transcript — tick chimera-v2-docs-2026-12-08-02-01-52
+# audited ref: 747666bff799653195e2353a873697e2ed906392 (tip advanced 2b3a861 -> 747666b mid-sweep; delta touches 0 files under src/ docs/ README.md CONTRIBUTING.md chimera.yaml.example, verified via git diff --stat 2b3a861..origin/main)
+# date: 2026-12-08T02:27:44Z
+
+## DOC-35 probe: server field table vs ServerConfig
+$ grep -c health_endpoint_budget_s docs/CONFIG.md
+0
+
+$ grep -n health_endpoint_budget_s src/chimera/config.py src/chimera/api/server.py | head -3
+src/chimera/config.py:321:    health_endpoint_budget_s: float = Field(default=1.5, gt=0)
+src/chimera/api/server.py:1153:    waits at most ``server.health_endpoint_budget_s`` for a background
+src/chimera/api/server.py:1559:        ``server.health_endpoint_budget_s`` (default 1.5s) for the probe and
+
+$ sed -n 321,322p src/chimera/config.py
+    health_endpoint_budget_s: float = Field(default=1.5, gt=0)
+    """Wall-clock bound on how long an uncached ``/v1/health`` /
+
+$ sed -n 1103,1108p docs/CONFIG.md (table head — 5 keys, no health_endpoint_budget_s)
+## `server`
+
+| Field | Type | Default | Description |
+|---|---|---|---|
+| `host` | `string` | `0.0.0.0` | Bind address |
+| `port` | `int` | `8765` | Listen port |
+
+$ grep -rn health_endpoint_budget_s docs/ README.md chimera.yaml.example
+docs/operations.md:161:  `server.health_endpoint_budget_s` (default 1.5s) for a fresh probe. The
+docs/releases/v0.3.0-notes.md:57:  `server.health_endpoint_budget_s` (default 1.5s) over a
+docs/releases/v0.3.0-notes.md:77:  `dispatch_prompts`, `server.health_endpoint_budget_s`.
+docs/dogfood/2026-11-20-run31-provider-resilience-integration.md:72:  server's own probe budget is 1.5 s (`server.health_endpoint_budget_s`) — a copy-paste
+
+## DOC-36 probe: X-Chimera-Timeout integrator-surface coverage
+$ grep -c X-Chimera-Timeout docs/INTEGRATION.md docs/OPENAI_API.md docs/USAGE.md README.md
+docs/INTEGRATION.md:0
+docs/OPENAI_API.md:0
+docs/USAGE.md:0
+README.md:0
+
+$ grep -n X-Chimera-Timeout docs/CONFIG.md
+545:  (`X-Chimera-Timeout`), and a request can only *lower* the configured ceiling.
+
+$ sed -n 988,1000p src/chimera/api/server.py
+    timeout_header = request.headers.get("X-Chimera-Timeout", "")
+    if not timeout_header:
+        return
+    timeout_cfg = request.app.state.config.timeout
+    pending: dict[str, float | None] = {}
+    for part in timeout_header.split(","):
+        pair = part.strip()
+        if not pair:
+            continue
+        key, sep, val = pair.partition("=")
+        if not sep:
+            raise HTTPException(status_code=400, detail=f"missing = in X-Chimera-Timeout: {pair}")
+        try:
+
+$ grep -n "chat:" src/chimera/api/server.py | head -2 (chat route idempotency binds the header)
+2004:            cache_key = "chat:" + json.dumps([key, request.headers.get("X-Chimera-Timeout", "")])
