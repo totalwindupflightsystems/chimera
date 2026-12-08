@@ -1,0 +1,79 @@
+# probe transcript chimera-v2-docs-2026-12-08-03-06-56
+Audited tip: origin/main (fetched this tick)
+
+$ /home/kara/chimera-v2 rev-parse origin/main HEAD
+64c2b8fcd36e75b845adab3d2d638a4c97e4d625
+64c2b8fcd36e75b845adab3d2d638a4c97e4d625
+rc=0
+
+$ /home/kara/chimera-v2 rev-list --left-right --count origin/main...HEAD
+0	0
+rc=0
+
+$ /home/kara/chimera-v2 status --porcelain .coding-hermes/board
+<empty>
+rc=0
+
+$ /home/kara/chimera-v2 show origin/main:chimera.yaml.example
+<blob origin/main:chimera.yaml.example captured: 4550 bytes>
+rc=0
+
+$ /home/kara/chimera-v2 show origin/main:docs/CONFIG.md
+<blob origin/main:docs/CONFIG.md captured: 66454 bytes>
+rc=0
+
+$ /home/kara/chimera-v2 show origin/main:docs/USAGE.md
+<blob origin/main:docs/USAGE.md captured: 33392 bytes>
+rc=0
+
+$ /home/kara/chimera-v2 show origin/main:docs/traceability-doctrine.md
+<blob origin/main:docs/traceability-doctrine.md captured: 7526 bytes>
+rc=0
+
+$ /home/kara/chimera-v2 grep -c quick-panel origin/main -- *.md :!.coding-hermes :!docs/dogfood :!.gitreins
+origin/main:CHANGELOG.md:1
+origin/main:README.md:7
+origin/main:docs/operations.md:6
+origin/main:docs/releases/v0.3.0-notes.md:1
+rc=0
+
+## derived measurements (from the captured blobs above)
+formation preset definitions in chimera.yaml.example: 6
+  chimera.yaml.example:34: auto:
+  chimera.yaml.example:36: simple:
+  chimera.yaml.example:39: speed:
+  chimera.yaml.example:45: debate:
+  chimera.yaml.example:55: quick-panel:
+  chimera.yaml.example:64: audit:
+docs/CONFIG.md occurrences of 'speed': 0
+docs/CONFIG.md occurrences of 'quick-panel': 0
+docs/CONFIG.md occurrences of 'simple': 5
+docs/CONFIG.md occurrences of 'debate': 1
+docs/CONFIG.md occurrences of 'audit': 12
+docs/CONFIG.md occurrences of 'auto': 19
+docs/USAGE.md occurrences of 'speed': 0
+docs/USAGE.md occurrences of 'quick-panel': 0
+docs/CONFIG.md '## ' headings:
+  ## Full Example
+  ## `api_keys`
+  ## First-run remedies
+  ## `defaults`
+  ## `formations`
+  ## `auto_formation`
+  ## `timeout`
+  ## `models`
+  ## `providers`
+  ## Credential Sources
+  ## `observability`
+  ## `server`
+  ## `retry`
+  ## `queue`
+  ## `auth`
+  ## `rate_limit`
+  ## `circuit_breakers`
+  ## `selector`
+  ## Provider twins: one vendor, two separate accounts
+docs/CONFIG.md:239 is '## `formations`' (slug: #formations)
+formations section intro: 'Named formation presets. Two styles:'
+doctrine headings: ['## The marker', '## Value conventions', '## Close-out tiers']
+controls: 'simple'/'debate'/'audit'/'auto' all present in docs/CONFIG.md -> the zero counts for 'speed'/'quick-panel' are a true gap, not a blind checker
