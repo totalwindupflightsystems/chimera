@@ -1,0 +1,143 @@
+chimera-v2 documentation audit probe transcript
+tick=chimera-v2-docs-2026-12-08-09-27-12
+audited_tip=453887d531a44cd11a065d7ccacf7ce4c1cbc1ce
+probe_root=/home/kara/.hermes/stand-in/docs/chimera-v2/probe-2026-12-08-09-27-12
+Setup note: first invocation with system python exited 1 at import (No module named structlog); no product result was drawn from it. The successful invocation below uses /home/kara/chimera-v2/.venv/bin/python and proves imported module paths belong to probe_root.
+Runtime probes execute private config substitution and dispatcher model resolution in-process, plus the documented CLI module entry point. No provider request is made by these arms.
+
+COMMAND: ['/home/kara/chimera-v2/.venv/bin/python', '/home/kara/.hermes/cache/scratch/chimera-docs-0927-probe.py']
+rc=0
+stdout:
+TICK: chimera-v2-docs-2026-12-08-09-27-12
+COMMAND: audited tip
+argv=['git', 'rev-parse', 'HEAD']
+rc=0
+stdout:
+453887d531a44cd11a065d7ccacf7ce4c1cbc1ce
+stderr:
+
+COMMAND: worktree status
+argv=['git', 'status', '--short']
+rc=0
+stdout:
+?? .coding-hermes/board/evidence/
+stderr:
+
+IMPORT BINDING: /home/kara/.hermes/stand-in/docs/chimera-v2/probe-2026-12-08-09-27-12/src/chimera/__init__.py /home/kara/.hermes/stand-in/docs/chimera-v2/probe-2026-12-08-09-27-12/src/chimera/config.py /home/kara/.hermes/stand-in/docs/chimera-v2/probe-2026-12-08-09-27-12/src/chimera/dispatcher.py
+ENV GRAMMAR: {"${AUDIT_MISSING_VAR}": "", "${Audit_Missing_Var}": "${Audit_Missing_Var}", "${audit_missing_var}": "${audit_missing_var}"}
+WORKER MODELS: 5 ['m1', 'm2']
+WORKER MODELS: 2 ['default-worker', 'default-worker']
+COMMAND: trailing quiet accepted
+argv=['/home/kara/chimera-v2/.venv/bin/python', '-m', 'chimera', 'run', '--quiet']
+rc=0
+stdout:
+Usage: python -m chimera run [OPTIONS] [PROMPT]...
+
+  Run a full deliberation for PROMPT (default when no subcommand given).
+
+  DF-CHIMERA-V2-81: these options mirror the group-level flags because
+  ``ChimeraGroup.resolve_command`` redirects an unknown first token (the
+  implicit-prompt form) to THIS command with the remaining args — including
+  any flags the user placed AFTER the prompt (``chimera "hello" -f debate``).
+  Without them, click rejected such flags with "No such option" (exit 2).
+  Flags given BEFORE the prompt still parse on the group (the documented
+  convention); a flag explicitly passed to ``run`` overrides the group value,
+  detected via click's parameter source so the plain default never clobbers
+  what the group already resolved.
+
+Options:
+  -f, --formation TEXT  Formation preset name.
+  -v, --verbose         Print the full trace.
+  --quiet               Print only the raw answer to stdout.
+  --json                Print one JSON object (answer + full trace) to stdout.
+  --help                Show this message and exit.
+stderr:
+
+COMMAND: trailing json conflict
+argv=['/home/kara/chimera-v2/.venv/bin/python', '-m', 'chimera', 'run', '--quiet', '--json', 'test']
+rc=2
+stdout:
+stderr:
+Usage: python -m chimera run [OPTIONS] [PROMPT]...
+Try 'python -m chimera run --help' for help.
+
+Error: --quiet and --json are mutually exclusive — pick one output mode.
+
+COMMAND: docs grep worker_models
+argv=['git', 'grep', '-n', 'worker_models', 'HEAD', '--', 'docs/CONFIG.md']
+rc=1
+stdout:
+stderr:
+
+COMMAND: docs grep grammar
+argv=['git', 'grep', '-n', '-E', 'Any string|resolves nowhere|mutually exclusive group flags|written before the subcommand', 'HEAD', '--', 'README.md', 'docs/USAGE.md']
+rc=0
+stdout:
+HEAD:README.md:46:`--quiet` and `--json` are mutually exclusive group flags — place them
+HEAD:README.md:164:Any string in `chimera.yaml` may reference an environment variable as
+HEAD:README.md:181:A variable that resolves nowhere is replaced with the **empty string**: the
+HEAD:docs/USAGE.md:52:`--quiet` and `--json` are mutually exclusive group flags, so they are
+HEAD:docs/USAGE.md:53:written before the subcommand. Both work with the implicit-prompt form
+stderr:
+
+COMMAND: source env grammar
+argv=['git', 'grep', '-n', '_ENV_PATTERN', 'HEAD', '--', 'src/chimera/config.py']
+rc=0
+stdout:
+HEAD:src/chimera/config.py:23:_ENV_PATTERN = re.compile(r"\$\{([A-Z0-9_]+)\}")
+HEAD:src/chimera/config.py:1010:        return _ENV_PATTERN.sub(_substitute_match, value)
+HEAD:src/chimera/config.py:1048:        token_match = _ENV_PATTERN.fullmatch(raw_tokens.get(key_name, ""))
+stderr:
+
+COMMAND: PR template target
+argv=['git', 'grep', '-n', 'CONTRIBUTING.md', 'HEAD', '--', '.github/PULL_REQUEST_TEMPLATE.md']
+rc=0
+stdout:
+HEAD:.github/PULL_REQUEST_TEMPLATE.md:26:- [ ] I have read [CONTRIBUTING.md](CONTRIBUTING.md)
+stderr:
+
+COMMAND: target exists
+argv=['git', 'cat-file', '-e', 'HEAD:CONTRIBUTING.md']
+rc=0
+stdout:
+stderr:
+
+BOARD ROWS PARSED: 561
+BOARD OWNER SEARCH: lowercase_var []
+BOARD OWNER SEARCH: _ENV_PATTERN []
+BOARD OWNER SEARCH: worker_models [["DF-CHIMERA-V2-6", "complete"], ["DOC-22", "complete"], ["README-17", "pending"], ["DF-CHIMERA-V2-144", "pending"], ["DF-CHIMERA-V2-146", "pending"], ["DF-CHIMERA-V2-153", "pending"]]
+BOARD OWNER SEARCH: written before the subcommand []
+BOARD OWNER SEARCH: PULL_REQUEST_TEMPLATE [["DOC-31", "pending"]]
+
+stderr:
+
+
+COMMAND: ['python3', '/home/kara/.hermes/skills/coding-hermes/coding-hermes-docs/scripts/doc_link_census.py', '/home/kara/.hermes/stand-in/docs/chimera-v2/probe-2026-12-08-09-27-12', '--exclude', '.git,.gitreins,node_modules,.venv,venv,dist,build,target,.coding-hermes/board/evidence,docs/dogfood,specs,.memory-bank,namespaces,roster', '--samples', '20']
+rc=0
+stdout:
+root: /home/kara/.hermes/stand-in/docs/chimera-v2/probe-2026-12-08-09-27-12
+markdown files scanned: 77 (excluded: .git, .gitreins, node_modules, .venv, venv, dist, build, target, .coding-hermes/board/evidence, docs/dogfood, specs, .memory-bank, namespaces, roster)
+dead relative links: 1
+distinct dead targets: 1
+  resolve by suffix swap [('.md', '.spec.md')]: 0   <- mechanical generator class
+  resolve neither way: 1   <- pages never captured; needs a manifest, not a rewrite
+by top-level path:
+        1  .github
+SAMPLE .github/PULL_REQUEST_TEMPLATE.md -> CONTRIBUTING.md  [no renamed sibling (never captured)]
+
+stderr:
+
+
+COMMAND: ['/home/kara/chimera-v2/.venv/bin/python', '-m', 'pytest', 'tests/test_docs_index.py', '-q']
+rc=0
+stdout:
+........................................................................ [ 83%]
+..............                                                           [100%]
+86 passed in 0.16s
+
+stderr:
+/home/kara/chimera-v2/.venv/lib/python3.14/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
