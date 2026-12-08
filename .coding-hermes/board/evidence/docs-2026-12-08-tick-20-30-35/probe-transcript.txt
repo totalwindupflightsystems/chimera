@@ -1,0 +1,241 @@
+# Documentation audit — tick chimera-v2-docs-2026-12-08-20-30-35
+# Audited published tip: origin/main 894f335f81259e732f85b632bb68c1767cad023e ("chore(ops): record release lint blocker")
+# Probe root: a detached lane worktree at origin/main (clean); the canonical checkout was dirty with
+# foreign non-board paths and diverged (ahead 1 unpushed dogfood commit, behind 2) — no writes from it.
+# Every command below ran at that tip. All paths repo-relative. Host-absolute paths scrubbed by policy.
+
+== DELTA SINCE LAST DOCS FILING ==
+$ git diff --stat 6a8f8d0..origin/main
+ .coding-hermes/board/events.jsonl | 1 +
+ 1 file changed, 1 insertion(+)
+=> no reader-facing documentation or source changed since DOC-76 landed. Prior sibling tick
+   chimera-v2-docs-2026-12-08-20-22-38 re-verified DOC-75/76/68/74 premises (all hold); its
+   inherited UNVERIFIED queue (external links, live contract, wheel install, exhaustive census)
+   is this pass's work queue.
+
+== DOC GATES (free first pass) ==
+$ bash scripts/check_docs_index.sh; echo rc=$?
+docs index: no dogfood log added in this commit
+rc=0
+
+== LINK / ANCHOR SWEEP ==
+$ python3 link-anchor-check.py .   (docs-lane-audit skill script, stdlib)
+.github/PULL_REQUEST_TEMPLATE.md:26	missing-file	CONTRIBUTING.md
+docs/CONFIG.md:143	missing-anchor	#lock_dispatcher--lock_aggregator-what-a-locked-config-absorbs
+docs/OPENAI_API.md:245	missing-anchor	#idempotency
+docs/OPENAI_API.md:624	missing-anchor	#idempotency-on-v1chatcompletions
+scanned 147 markdown files, 4 broken
+=> all four are already owned (DOC-31 owns the PR-template link; DOC-32 owns the three anchors).
+   No new broken links or anchors.
+
+== EXTERNAL LINK CENSUS (inherited queue item) ==
+48 http(s) URLs across living reader-facing docs (dogfood run logs excluded as frozen captures).
+Loopback/placeholder hosts (127.0.0.1, localhost, myhost, <host>) are doc examples — excluded.
+20 real external URLs probed with curl -L (GET, 12s timeout, docs-link-audit UA):
+  200 docs.litellm.ai/docs/providers, github.com/BerriAI/litellm, github.com/nektos/act,
+      github.com/totalwindupflightsystems/chimera (+/actions/workflows/ci.yml +badge.svg +.git),
+      img.shields.io x3, opensource.org/licenses/MIT, pypi.org/project/chimera-deliberation/,
+      contributor-covenant.org x2, python.org/downloads/
+  401 api.deepseek.com/v1(+chat/completions), api.z.ai/.../v4   (auth-required provider endpoints — expected)
+  404 openrouter.ai/api/v1                                       (GET on API root — expected)
+=> external links: clean; no finding.
+
+== FINDING 1 — CHANGELOG dates 0.4.0 as released; the artifact exists on zero surfaces ==
+$ sed -n '5,8p' CHANGELOG.md
+## [Unreleased]
+
+## [0.4.0] — 2026-11-30
+
+$ grep -E '^version' pyproject.toml
+version = "0.4.0"
+$ git tag -l | tail -3
+v0.2.9
+v0.3.0
+$ git ls-remote --tags origin | awk '{print $2}' | sort | tail -4
+refs/tags/v0.2.9
+refs/tags/v0.3.0
+refs/tags/v0.3.0^{}
+$ gh release list --repo totalwindupflightsystems/chimera --limit 3
+v0.3.0 — reliability release	Latest	v0.3.0	2026-11-21T14:05:13Z
+v0.2.9		v0.2.9	2026-10-30T22:58:32Z
+v0.2.8		v0.2.8	2026-10-25T07:05:48Z
+$ curl -s https://pypi.org/pypi/chimera-deliberation/json | (latest/releases)
+latest: 0.3.0
+releases: ['0.1.0','0.2.0','0.2.1','0.2.3','0.2.4','0.2.5','0.2.6','0.2.7','0.2.8','0.2.9','0.3.0']
+=> CHANGELOG.md:7 carries a DATED (2026-11-30) release section for 0.4.0 while the tag, the GitHub
+   release, and PyPI all top out at 0.3.0. No compare-link refs exist at the CHANGELOG bottom (grep
+   '^\[0' -> none), so there is no dead link — the dated heading itself is the false published claim.
+   Sibling instances already tracked separately: root SECURITY.md supported-versions (DOC-48),
+   usage-skill PyPI baseline (DOC-74). This row owns CHANGELOG.md only.
+   Fix: retitle the section "[Unreleased]" and remove the date, OR cut the release for real (tag +
+   GitHub release + PyPI upload). Owner's call; the row carries both valid fixes.
+
+== FINDING 2 — EDGE_CASES/FAILURE_RESILIENCE describe machinery the source does not have ==
+2a. C1 request_id claim is a wrong mechanism:
+$ grep -n 'request_id' src/chimera/engine.py | head -8
+261:    request_id: str
+1484:        request_id = uuid.uuid4().hex[:16]
+1485:        structlog.contextvars.bind_contextvars(request_id=request_id, formation=formation)
+...
+$ grep -rn -iE 'unique|already in use|in flight|active_request' src/chimera/engine.py | head
+(no hits — no uniqueness validation anywhere)
+$ sed -n '1443,1449p' src/chimera/engine.py   # deliberate() signature: no request_id parameter
+    async def deliberate(
+        self,
+        user_prompt: str,
+        formation: str = "auto",
+        overrides: DeliberationOverrides | None = None,
+        *,
+        output_schema: dict[str, Any] | None = None,
+docs/EDGE_CASES.md:11 claims: "`Engine` now validates unique `request_id` per deliberation"
+=> engine.py:1484 MINTS the request_id internally (uuid4[:16]); deliberate() accepts no request_id;
+   no validation path exists. The isolation guarantee is real (per-deliberation result dicts); the
+   stated mechanism is not.
+
+2b. C7 budget-keyword lists: three mutually inconsistent lists, none matches the canonical table:
+docs/FAILURE_RESILIENCE.md:73-79 lists 6 keywords incl. "balance insufficient";
+docs/EDGE_CASES.md:93 lists 4 keywords.
+$ sed -n '1306,1323p' src/chimera/gateway.py
+def _is_budget_exhausted(error_str: str) -> bool:
+    """... The token table lives in :mod:`chimera.blocked_models` (DF-CHIMERA-V2-130):
+    one canonical vocabulary shared with the provider-health classifier and the
+    quota block class ..."""
+    lowered = error_str.lower()
+    keywords = blocked_models.QUOTA_ERROR_TOKENS + ("rate limit exceeded",)
+    return any(kw in lowered for kw in keywords)
+$ sed -n '191,207p' src/chimera/blocked_models.py
+QUOTA_ERROR_TOKENS: tuple[str, ...] = (
+    "insufficient_quota",
+    "insufficient_credits",
+    "insufficient balance",
+    "insufficient credit",
+    "no resource package",
+    "out of credits",
+    "you exceeded your current quota",
+    "quota exceeded",
+    "billing",
+    "payment required",
+    "account balance",
+    "spending limit",
+    "recharge",
+    # ...plus the BudgetExhaustedError class marker itself
+=> canonical set is ~14 billing tokens + "rate limit exceeded". Neither doc list matches it, the
+   two docs disagree with each other (4 vs 6), and FAILURE_RESILIENCE.md carries a literal the
+   source has never had ("balance insufficient" — source reads "insufficient balance").
+
+2c. The rest of both pages VERIFIED against source (no finding):
+  token_limit_reached  -> gateway.py:1178 (warning; model, tokens_input, tokens_output)
+  aggregator_partial_inputs -> aggregator.py:446 (warning; stage, total_deps, degraded, healthy)
+  budget_exhausted -> gateway.py:998 log.critical(model, provider, error)
+  config_mutated_after_snapshot -> engine.py:1395
+  tests/test_concurrency.py exists (17 tests)
+  _extract_text reasoning fallbacks -> gateway.py:1286-1288 ("reasoning_content", "reasoning")
+
+== FINDING 3 — SECURITY.md F3 section teaches a config shape the loader rejects and names
+   a response field and a log event that do not exist ==
+$ sed -n '509p' src/chimera/config.py
+    circuit_breakers: dict[str, CircuitBreakerConfig] = Field(default_factory=dict)
+$ grep -n 'failure_threshold\|recovery_timeout_s\|half_open_max_requests' src/chimera/config.py | head -4
+378:    failure_threshold: int = 5
+379:    recovery_timeout_s: int = 30
+380:    half_open_max_requests: int = 1
+$ grep -n -A12 'class GatewayResponse' src/chimera/gateway.py | head -14
+219:class GatewayResponse:
+222-    text: str
+223-    model: str
+224-    tokens_input: int
+225-    tokens_output: int
+226-    raw: Any = None
+227-    finish_reason: str = ""
+228-    is_empty: bool = False
+229-    metadata: dict[str, Any] = field(default_factory=dict)
+$ grep -rn 'circuit_open_fast_fail\|is_circuit_open' src/chimera/ --include='*.py' | grep -v test
+(no hits — neither exists)
+$ sed -n '877,881p' src/chimera/gateway.py
+877:        # F3: Circuit breaker check
+878:        breaker = self._get_circuit_breaker(effective_provider)
+880:            log.warning("circuit_breaker_open", provider=effective_provider, model=model)
+886:                fast_fail_response(effective_provider),
+$ sed -n '133,143p' src/chimera/circuit_breaker.py
+def fast_fail_response(breaker_name: str) -> GatewayResponse:
+    return GatewayResponse(
+        text=f"[circuit open: {breaker_name} is temporarily unavailable]",
+        model=breaker_name, tokens_input=0, tokens_output=0,
+    )
+=> docs/SECURITY.md:189-196 YAML shows `circuit_breakers: {enabled: true, defaults: {...}}` and
+   :206-214 shows a `providers:` wrapper — the shipped shape is provider-named keys directly under
+   circuit_breakers (or the literal key "default", gateway.py:926); `enabled:` is a bool where a
+   CircuitBreakerConfig object is required, so copying the doc's YAML verbatim FAILS config load
+   with a validation error. :220-224 shows `GatewayResponse(is_circuit_open=True, ...)` — no such
+   field; :227 claims "WARNING `circuit_open_fast_fail` logged" — no such event (real event when a
+   blocked call arrives: circuit_breaker_open, gateway.py:880; breaker state transitions log
+   circuit_breaker_opened / circuit_breaker_reopened / circuit_breaker_closed,
+   circuit_breaker.py:101-130). The fast-fail TEXT claim ("[circuit open: ...]") is correct.
+   Scope: docs/SECURITY.md:185-227 only. Lines :45 and :168-183 are DOC-72's (rate-limit bucket
+   identity + Retry-After); the states table and defaults (5/30/1) are correct.
+
+== FINDING 4 — LITELLM_PIN.md line anchors drifted (re-lock churn) ==
+$ python3 scripts/anchor-verify.sh . docs/LITELLM_PIN.md   (py/script/test anchors)
+ANCHOR	scripts/litellm_pin_check.py:101	SCRATCH_REQUIREMENT = "litellm>=1.100.0"
+ANCHOR	scripts/litellm_pin_check.py:93	PIN_SPEC = "litellm>=1.50.0,<1.100"
+ANCHOR	scripts/litellm_pin_check.py:98	VERSION_CAP = "1.100.0"
+ANCHOR	tests/test_litellm_pin_check.py:87-91	def test_constants_match_the_pin() -> None:
+$ sed -n '43p' pyproject.toml
+     "litellm>=1.50.0,<1.100",
+$ sed -n '52p;65p' src/chimera/gateway.py
+52: #:     internally from provider transformations (e.g. OpenRouter's
+65: def ensure_litellm_quiet(litellm_module: Any | None = None) -> Any:
+=> doc's table row cites gateway.py:52 for ensure_litellm_quiet(); the def now lives at :65.
+$ sed -n '620p;680p;694p' uv.lock
+620: name = "chimera-deliberation"
+680: [package.metadata]
+694: { name = "litellm", specifier = ">=1.50.0,<1.100" },
+$ sed -n '1499p;1719,1720p' uv.lock
+1499: { url = ".../jiter-0.18.0-cp314-...whl", ... }
+1719: name = "litellm"
+1720: version = "1.99.4"
+=> doc cites uv.lock:620 "(metadata)" — the [package.metadata] block is now at :680 and the
+   specifier line at :694; doc cites uv.lock:1499 for the resolved "1.99.4" — the litellm package
+   block is now at :1719-1720 (line 1499 is a jiter wheel URL). These anchors carry procedure
+   semantics (the update checklist says "The specifier appears at uv.lock:620 and the resolved
+   version at uv.lock:1499; both must move together"). pyproject.toml:30-43 and the four script/
+   test constants anchors are exact. Fix: repoint the three stale anchors and keep the symbol
+   name beside each (the page's own doctrine: "If this page and that block disagree, the block
+   wins; update both in the same commit").
+
+== VERIFIED CLEAN (no finding) ==
+- docs/RESILIENCE.md: queue 10/100 (config.py:289-290), retry 3/500/10000/2.0 (config.py:280-283),
+  jitter uniform(0.75,1.25) with pre-jitter cap (gateway.py:1038-1039), closed reason set
+  rate_limit/server_error/timeout/network(+other) (metrics.py:217-221), num_retries=0
+  (gateway.py:131). Its unhealthy-status lines are DOC-30's (acceptance names RESILIENCE.md:153/:175).
+- docs/LOCAL_CI.md: dated/tree-bound sections (2026-10-19 @9291506, 2026-10-26 @b7a6f64) — history,
+  not drift; .actrc / ci.yml claims not re-litigated (DOC-60 owns the .actrc defect).
+- docs/GITREINS.md: all 10 referenced files exist (.gitreins/config.yaml, .gitreins/pre-commit,
+  secrets-ignore, seed_worktree_venv.sh, install_hooks.sh, check_docs_index.sh, .gitleaks.toml,
+  test_precommit_hook.py, test_docs_index.py, private_host_scan.py); pyproject still ships the
+  `dev` extra (optional-dependencies keys: server, cli, mcp, web, dev, full), so the documented
+  `pip install -e ".[dev]"` is valid.
+- docs/USAGE.md health section is current (two-value status, slow_providers partition,
+  error_class taxonomy); health_timeout_s (config.py:299, default 10.0) and
+  health_endpoint_budget_s (config.py:321, default 1.5) both exist as claimed.
+- F-number taxonomy: source F5 queue / F6 format / F7 retry / F8 provider coordination (health +
+  anthropic->openrouter credential fallback) matches RESILIENCE.md and EDGE_CASES.md usage.
+
+== WIDENING (no new row) ==
+docs/USAGE.md:9 ("flags go BEFORE the subcommand", --formation example) is the same mechanism
+DOC-64 owns for README.md:46-47 and docs/USAGE.md:30,52-54. Probe at this tip:
+$ PYTHONPATH=<worktree>/src <repo>/.venv/bin/python -m chimera run --help | grep -E 'formation|quiet|json'
+  -f, --formation TEXT  Formation preset name.
+  --quiet               Print only the raw answer to stdout.
+  --json                Print one JSON object (answer + full trace) to stdout
+=> run accepts --formation exactly as it accepts --quiet/--json; line 9 joins DOC-64's scope.
+
+== UNVERIFIED THIS PASS ==
+- live service contract at the published tip (no daemon started; the standing 8765 process serves
+  a build older than the tip and belongs to the ops lane);
+- wheel-install leg and Docker quickstart (unchanged reader-facing surface since DOC-76; heavy leg
+  left to a tick that can spend the budget);
+- browser UI surface (sessionStorage / SSE ?api_key= claims in SECURITY.md:87-98);
+- exhaustive export/flag census beyond the 50 open DOC rows' scopes;
+- USAGE.md CLI verb tables beyond the DOC-64 mechanism (verbs verified structurally only);
+- non-DOC lane rows' premises.
