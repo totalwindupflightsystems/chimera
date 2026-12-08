@@ -1,0 +1,90 @@
+chimera-v2 docs audit — tick chimera-v2-docs-2026-12-08-17-37-01
+Audited published filing ref: origin/main 467b857f61366f58786b2320ddb41421f3f30b0a
+Probe checkout: /home/kara/.hermes/stand-in/docs/chimera-v2/probe (detached, clean)
+Runtime interpreter: /home/kara/chimera-v2/.venv/bin/python
+Audience coverage: developer (public exports + CLI source/help), operator (CONFIG/env/compose + operations), integrator (routes, OpenAI/auth/error docs), end user (README quickstart/docs index).
+
+$ git rev-parse HEAD origin/main
+467b857f61366f58786b2320ddb41421f3f30b0a 467b857f61366f58786b2320ddb41421f3f30b0a
+
+$ git diff --stat b74dbc0..origin/main -- README.md CONTRIBUTING.md docs src tests scripts .github chimera.yaml.example pyproject.toml
+(no output; exit 0)
+
+$ PYTHONPATH=/home/kara/.hermes/stand-in/docs/chimera-v2/probe/src /home/kara/chimera-v2/.venv/bin/python -m chimera.cli.main --help
+Usage: python -m chimera.cli.main [OPTIONS] [COMMAND] [ARGS]...
+
+  Chimera — dynamic multi-model deliberation gateway.
+
+Options:
+  --version             Show the version and exit.
+  -f, --formation TEXT  Formation preset name.
+  -v, --verbose         Print the full trace.
+  --quiet               Print only the raw answer to stdout (warnings go to
+                        stderr).
+  --json                Print one JSON object (answer + full trace) to stdout.
+  -c, --config TEXT     Path to chimera.yaml (overrides the CHIMERA_CONFIG env
+                        var and the cwd search).
+  --allow-custom-dag    Accept a client-defined DAG (requires --dag).
+  --dag TEXT            Client-defined DAG as a JSON string ({stages:[...],
+                        edges:[[a,b]]}).
+  --stage-models TEXT   Per-stage model overrides as JSON (e.g.
+                        '{"worker_1":"zai-coding-plan/glm-5.2"}'); unknown
+                        stage ids are rejected.
+  --help                Show this message and exit.
+
+Commands:
+  config      Configuration helpers.
+  formations  List available formation presets.
+  mcp         Run the MCP server over stdio.
+  models      List available models with category weights.
+  run         Run a full deliberation for PROMPT (default when no...
+  serve       Run the REST API server.
+
+$ PYTHONPATH=src /home/kara/chimera-v2/.venv/bin/python -m pytest -q tests/test_docs_index.py tests/test_yaml_example_sanitized.py
+The configuration option "asyncio_default_fixture_loop_scope" is unset warning was emitted.
+FAILED tests/test_docs_index.py::test_tracked_docs_file_is_reachable[docs/dogfood/2026-12-08-112446-integration.md]
+FAILED tests/test_docs_index.py::test_no_dogfood_log_is_stranded_at_head
+AssertionError: docs/dogfood/2026-12-08-112446-integration.md is referenced nowhere: link it from README.md (if it's current documentation) or list it in docs/README.md
+AssertionError: these tracked run logs are referenced nowhere in README.md / docs/README.md: ['docs/dogfood/2026-12-08-112446-integration.md']
+2 failed, 93 passed in 1.67s
+Owner: existing pending DOC-2-R2; no new row filed.
+
+$ python3 /home/kara/.hermes/skills/coding-hermes/coding-hermes-docs/scripts/doc_anchor_census.py /home/kara/.hermes/stand-in/docs/chimera-v2/probe
+md files scanned: 47
+dead internal anchors: 3
+  docs/CONFIG.md -> #lock_dispatcher--lock_aggregator-what-a-locked-config-absorbs
+  docs/OPENAI_API.md -> #idempotency
+  docs/OPENAI_API.md -> #idempotency-on-v1chatcompletions
+exit 1
+Owner: existing pending DOC-32; no new row filed.
+
+$ git grep -n -F CHIMERA_AUTO_ALLOW_ALL_CATALOG -- '*.md' ':!docs/dogfood/*' ':!docs/evidence/*' ':!.coding-hermes/*' ':!reports/*'
+README.md:210:  `CHIMERA_AUTO_ALLOW_ALL_CATALOG` — `"true"` / `"1"` to enable
+docs/CONFIG.md:430:`CHIMERA_AUTO_ALLOW_ALL_CATALOG=true`) to give the auto dispatcher the full
+skills/chimera-usage/SKILL.md:358:    flag to `false` (or `CHIMERA_AUTO_ALLOW_ALL_CATALOG=true`) to opt back
+
+$ git grep -n -F CHIMERA_TASK_ROUTER_MODELS_PATH -- '*.md' ':!docs/dogfood/*' ':!docs/evidence/*' ':!.coding-hermes/*' ':!reports/*'
+docs/CONFIG.md:690:| `CHIMERA_TASK_ROUTER_MODELS_PATH` | Explicit path to a `models.jsonl` table. Authoritative — it wins even when it points at a missing file, so a wrong path produces a clear diagnostic instead of silently reading a different checkout. |
+docs/CONFIG.md:699:remedy names `CHIMERA_TASK_ROUTER_MODELS_PATH` (or running `chimera models`) as the fix.
+skills/chimera-usage/SKILL.md:998:CHIMERA_TASK_ROUTER_MODELS_PATH=/path/to/task-router/data/tables/models.jsonl chimera models
+
+DOCUMENTED CONTRADICTION — exact reader-facing source:
+docs/CONFIG.md:114-119 says a loopback provider with neither api_key_env nor api_key keeps the raw upstream error because no env var can be named honestly.
+docs/CONFIG.md:123-126 says a keyless custom provider cannot be called at all and must be paired with api_key_env.
+docs/CLI_PROXY.md:89-95 says the same keyless local proxy works only with a throwaway environment credential: OPENAI_API_KEY=local chimera ...
+Source: src/chimera/gateway.py:464-486 (generic base_url -> custom_llm_provider=openai; no api_key kwarg) and src/chimera/config.py:827-858 (provider_api_key_env returns None for loopback keyless providers).
+
+RUNTIME PROBE:
+$ PYTHONPATH=/home/kara/.hermes/stand-in/docs/chimera-v2/probe/src /home/kara/chimera-v2/.venv/bin/python /home/kara/.hermes/stand-in/docs/chimera-v2/audit-173701-keyless-probe.py
+provider_api_key_env= None
+{"arm": "no-key", "outcome": {"exception": "localdoc/fixture call failed after 3 attempts: litellm.InternalServerError: InternalServerError - OpenAIException - Missing credentials. Please pass an `api_key`, `workload_identity`, `admin_api_key`, or set the `OPENAI_API_KEY` or `OPENAI_ADMIN_KEY` environment variable.", "exception_type": "GatewayError"}, "requests_delta": 0}
+{"arm": "local-placeholder", "outcome": {"finish_reason": "stop", "is_empty": false, "text": "LOCAL-OK"}, "requests_delta": 1}
+requests_seen= [{"authorization": "Bearer local-placeholder", "model": "fixture", "path": "/v1/chat/completions"}]
+exit 0
+The local mock endpoint accepted the placeholder and returned LOCAL-OK. No external provider, credential, live port, or shared store was touched. The daemon was thread-local and shut down by the probe.
+
+OWNER CHECK:
+Parsed all 580 board rows and searched keyless/custom-provider/placeholder. Existing CHIMERA-V2-REVIEW-09 is complete; pending DOC-66 concerns usage-skill failure contracts; neither owns this CONFIG-vs-CLI_PROXY contradiction. DOC-71 concerns MiniMax/StepFun registry discovery. No open owner found.
+
+UNVERIFIED:
+No external proxy package or real provider was contacted. Live service behavior and PyPI artifact parity were not exercised. Existing DOC-2-R2 and DOC-32 were re-verified only; their remediation remains unverified. The remote's advertised default branch is master while this board's filing history publishes on main; this audit used the board's established main publication ref and did not file a reader-facing finding for that internal mismatch.
