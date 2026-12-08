@@ -1459,3 +1459,4 @@
 {"id":3221,"timestamp":"2026-12-08T09:09:09Z","event_type":"task_created","task_id":"DOC-59","actor":"foreman","tick_number":null,"detail":"{\"id\":\"DOC-59\",\"status\":\"pending\"}"}
 {"id":3222,"timestamp":"2026-12-08T09:09:09Z","event_type":"task_created","task_id":"DOC-60","actor":"foreman","tick_number":null,"detail":"{\"id\":\"DOC-60\",\"status\":\"pending\"}"}
 {"id":3223,"timestamp":"2026-12-08T09:09:09Z","event_type":"task_created","task_id":"DOC-61","actor":"foreman","tick_number":null,"detail":"{\"id\":\"DOC-61\",\"status\":\"pending\"}"}
+{"id":3224,"timestamp":"2026-12-08T09:22:54Z","event_type":"task_updated","task_id":"DOC-53","actor":"foreman","tick_number":null,"detail":"{\"title\":\"P4 — seven public Python exports have no maintained reference home\"}"}
