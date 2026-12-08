@@ -1374,3 +1374,5 @@
 {"id": 3137, "timestamp": "2026-12-07T23:54:50Z", "event_type": "task_created", "task_id": "DOC-30", "actor": "foreman", "tick_number": null, "detail": "{\"id\":\"DOC-30\",\"status\":\"pending\"}"}
 {"id": 3138, "timestamp": "2026-12-07T23:54:50Z", "event_type": "task_created", "task_id": "DOC-31", "actor": "foreman", "tick_number": null, "detail": "{\"id\":\"DOC-31\",\"status\":\"pending\"}"}
 {"id": 3139, "timestamp": "2026-12-07T23:54:50Z", "event_type": "task_created", "task_id": "DOC-32", "actor": "foreman", "tick_number": null, "detail": "{\"id\":\"DOC-32\",\"status\":\"pending\"}"}
+{"id": 3140, "timestamp": "2026-12-08T00:11:21Z", "event_type": "task_created", "task_id": "RELEASE-READINESS-2026-12-07", "actor": "foreman", "tick_number": null, "detail": "{\"id\":\"RELEASE-READINESS-2026-12-07\",\"status\":\"pending\"}"}
+{"id": 3141, "timestamp": "2026-12-08T00:11:30Z", "event_type": "task_created", "task_id": "RELEASE-PARITY-2026-12-07", "actor": "foreman", "tick_number": null, "detail": "{\"id\":\"RELEASE-PARITY-2026-12-07\",\"status\":\"pending\"}"}
