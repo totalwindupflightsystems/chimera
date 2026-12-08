@@ -1,0 +1,87 @@
+CHIMERA-V2 DOCS AUDIT — tick chimera-v2-docs-2026-12-08-12-18-55
+Audited repository: /home/kara/chimera-v2
+Audited published tip: c5ecfae551253488309b8250b7aee9e65ebaccc2 (origin/main identical after git fetch origin)
+Board baseline: boardctl validate -> RESULT: OK (406 warning(s)); 571 tasks, 1473 events, 3 fixtures. Board tasks/events clean before this audit.
+
+AUDIENCE COVERAGE
+- Developer: CONTRIBUTING.md, pyproject.toml entry points/extras, tests/test_docs_index.py, tests/test_docs_model_ids.py.
+- Operator: docs/operations.md, docs/CONFIG.md, Dockerfile/compose references, CLI serve/config help.
+- Integrator: docs/INTEGRATION.md, docs/OPENAI_API.md, docs/USAGE.md, REST/web route decorators.
+- End user: README.md quickstart, CLI help, docs/USAGE.md machine-output contract, skills/chimera-usage/SKILL.md.
+- Source-derived census: config BaseModel fields, FastAPI/APIRouter route decorators, public __all__ exports, environment-variable lookups, Click command/flag help.
+
+FINDING 1 — recurring unindexed tracked dogfood log (candidate DOC-2-R2)
+SOURCE/DOCTRINE: tests/test_docs_index.py:96-108 and :186-201 require every tracked docs/ file, specifically every docs/dogfood log, to be named by README.md or docs/README.md.
+EXACT COMMAND:
+  .venv/bin/python -m pytest -q tests/test_docs_index.py tests/test_docs_model_ids.py
+EXACT OUTPUT (failure excerpts):
+  FAILED tests/test_docs_index.py::test_tracked_docs_file_is_reachable[docs/dogfood/2026-12-08-112446-integration.md]
+  E AssertionError: docs/dogfood/2026-12-08-112446-integration.md is referenced nowhere: link it from README.md (if it is current documentation) or list it in docs/README.md — in the '## Historical / archived' / '## Dogfood run logs' section if it is historical
+  FAILED tests/test_docs_index.py::test_no_dogfood_log_is_stranded_at_head
+  E AssertionError: these tracked run logs are referenced nowhere in README.md / docs/README.md: ['docs/dogfood/2026-12-08-112446-integration.md'] — list each one under '## Dogfood run logs' in docs/README.md
+  2 failed, 110 passed in 0.44s
+EXACT COMMAND:
+  git ls-tree -r --name-only HEAD docs/dogfood/2026-12-08-112446-integration.md
+OUTPUT:
+  docs/dogfood/2026-12-08-112446-integration.md
+EXACT COMMAND:
+  git log -1 --format='%H %ci %s' -- docs/dogfood/2026-12-08-112446-integration.md
+OUTPUT:
+  a09b2aa7790abc91c58647849b27dca71b88fb22 2026-12-08 06:56:05 -0500 dogfood: chimera-v2 PROMISING-BUT-ROUGH - MCP stdio conformance walk (rows DF-CHIMERA-V2-162/163)
+EXACT COMMAND:
+  git grep -n '2026-12-08-112446-integration.md' HEAD -- README.md docs/README.md skills/chimera-usage/SKILL.md
+OUTPUT: empty; exit 1.
+CLASSIFICATION: recurrence of complete DOC-2 (same invariant, new tracked log). The old row's P1 reflected live CI redness; this filing is P4 under the 2026-09-30 documentation-severity ruling.
+
+FINDING 2 — usage skill still teaches two fixed CLI failures as current (candidate DOC-66)
+SOURCE/DOCTRINE: skills/chimera-usage/SKILL.md:830-837 says the fresh-install --quiet failure contract is BROKEN, says it exits 0 with the upstream error on stdout, and says --dag without --allow-custom-dag exits 0. Current docs/USAGE.md:83-113 documents the repaired exit-2/empty-stdout contract. Current implementation: src/chimera/cli/main.py:353-369 routes ValueError to stderr + sys.exit(2); :401-412 suppresses an unusable answer in quiet mode; the exit follows below.
+FIX COMMITS ALREADY ON THE AUDITED BRANCH:
+  d46cd00 fix(cli): fully-degraded panel exits 2 and never ships the error-as-answer (DF-CHIMERA-V2-71)
+  1fb1902 fix(cli): route --dag usage errors to stderr, pin exit-2 contract. Addresses DF-CHIMERA-V2-73.
+RUNTIME PROBE: scratch config with provider_discovery:false and one dead loopback provider at 127.0.0.1:1; CHIMERA_BLOCKED_MODELS_PATH points at the audit scratch directory. No real provider credential or live Chimera service was touched.
+EXACT COMMAND:
+  bash /home/kara/.hermes/stand-in/docs/chimera-v2/probe-stale-cli-contract.sh
+EXACT OUTPUT (material lines):
+  === audited tip ===
+  c5ecfae551253488309b8250b7aee9e65ebaccc2
+  === quiet dead-provider run ===
+  exit=2 stdout_bytes=0
+  --- stdout ---
+  --- stderr ---
+  [provider/dispatcher/stage warnings omitted here; full output is in the probe script's captured quiet.stderr]
+  error: deliberation produced no usable answer (answer stage 'aggregator' degraded, no merge fallback could serve): dead/model call failed after 1 attempts: litellm.InternalServerError: InternalServerError: OpenAIException - Connection error.
+  === dag without allow-custom-dag ===
+  exit=2 stdout_bytes=0
+  --- stdout ---
+  --- stderr ---
+  error: Custom DAG requires allow_custom_dag=True
+RAW CAPTURES: /home/kara/.hermes/stand-in/docs/chimera-v2/quiet.stdout, quiet.stderr, dag.stdout, dag.stderr (host scratch; material output frozen above).
+CLASSIFICATION: stale status/advice in the bundled agent-facing usage skill. It instructs readers to grep stdout for a failure shape the current CLI intentionally never emits. This is documentation rot, not a live CLI defect.
+
+OTHER CHECKS
+EXACT COMMAND:
+  bash scripts/check_docs_index.sh
+OUTPUT:
+  ✓ docs index: no dogfood log added in this commit
+NOTE: the script is commit-diff scoped; it did not detect the already-tracked unindexed log. The pytest invariant did.
+EXACT COMMAND:
+  python3 /home/kara/.hermes/skills/documentation/docs-lane-audit/scripts/link-anchor-check.py /home/kara/chimera-v2
+OUTPUT:
+  scanned 772 markdown files, 38 broken
+CLASSIFICATION: 34 hits are under .gitreins/history; the four current-reader hits are the already-pending DOC-31 and DOC-32 (.github/PULL_REQUEST_TEMPLATE.md:26; docs/CONFIG.md:143; docs/OPENAI_API.md:245,:624). No new current-reader link finding.
+EXACT COMMAND:
+  .venv/bin/chimera --help
+OUTPUT: commands config, formations, mcp, models, run, serve; flags --version, --formation, --verbose, --quiet, --json, --config, --allow-custom-dag, --dag, --stage-models.
+EXACT COMMANDS:
+  .venv/bin/chimera config --help
+  .venv/bin/chimera config init --help
+  .venv/bin/chimera run --help
+  .venv/bin/chimera serve --help
+OUTPUT: config exposes only init; init exposes --force; run exposes -f/--formation, -v/--verbose, --quiet, --json; serve exposes --host and --port. No undocumented new verb/flag found.
+CONFIG/ROUTE/EXPORT CENSUS: no new unowned maintained-reference gap found. Missing timeout_per_stage_s is already owned by pending DF-CHIMERA-V2-149; public-export omissions are owned by pending DOC-53; route/header/config-key omissions are owned by pending DOC-25/26/35/36/41/53/54/62/63.
+
+UNVERIFIED
+- No live Chimera HTTP service, provider call, Docker stack, fresh-wheel install, browser path, or MCP session was exercised. Runtime evidence is the real local CLI process against a dead loopback provider.
+- Full repository test suite and hosted CI were not run; the two documentation test modules were run and their exact failure is filed.
+- Existing pending documentation rows were not re-proved wholesale; this pass checked for semantic duplicates before filing.
+- No open pre-2026-09-30 documentation-rot row at P1-P3 was found requiring re-triage; QA-CHIMERA-V2-DOCS-1 is a battery-evidence row, not doc rot, and was left unchanged.
