@@ -1,0 +1,193 @@
+AUDIT PROBE TRANSCRIPT — tick chimera-v2-docs-2026-12-08-23-33-13 (recovery of tick 23-01-13 unfiled findings)
+Lane: chimera-v2-docs. Probe root: clean detached worktree tick-233313-wt at origin/main.
+Canonical checkout /home/kara/chimera-v2 is dirty with foreign dogfood-lane work and
+diverged from origin/main — write stop honored; all probes run in the detached worktree.
+REDACTION DISCLOSURE: any output containing the trace-marker token is redacted at write
+time to field-pattern form; nothing else is altered. Evidence artifact carries zero tokens.
+
+---- [1] tip identity ----
+$ git -C /home/kara/.hermes/stand-in/docs/chimera-v2/tick-233313-wt rev-parse HEAD
+fc0b86415a7845459c1b216bb3a6af6cd2570b9e
+rc=0
+
+
+$ git -C /home/kara/.hermes/stand-in/docs/chimera-v2/tick-233313-wt status --porcelain
+rc=0
+
+
+$ git -C /home/kara/chimera-v2 rev-parse origin/main
+fc0b86415a7845459c1b216bb3a6af6cd2570b9e
+rc=0
+
+---- [2] DOC-82 premise: doc claim ----
+$ sed -n 17,26p docs/RESILIENCE.md   (cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/tick-233313-wt)
+## F6 — Provider-Aware Format Negotiation ✅
+
+Different providers support different response format capabilities. Chimera auto-negotiates.
+
+| Provider | json_schema | json_object | Fallback |
+|---|---|---|---|
+| OpenAI, Anthropic, Google, Z.AI | ✅ | ✅ | — |
+| DeepSeek, Moonshot | ❌ | ✅ | json_object |
+| Unknown/Other | ❌ | ❌ | plain text |
+rc=0
+
+
+$ git -C /home/kara/.hermes/stand-in/docs/chimera-v2/tick-233313-wt grep -n _JSON_SCHEMA_PROVIDERS\|_JSON_OBJECT_PROVIDERS\|FormatCapability.NONE -- src/chimera/gateway.py
+src/chimera/gateway.py:268:_JSON_SCHEMA_PROVIDERS: frozenset[str] = frozenset(
+src/chimera/gateway.py:278:_JSON_OBJECT_PROVIDERS: frozenset[str] = frozenset(
+src/chimera/gateway.py:288:    if p in _JSON_SCHEMA_PROVIDERS:
+src/chimera/gateway.py:290:    if p in _JSON_OBJECT_PROVIDERS:
+src/chimera/gateway.py:292:    return FormatCapability.NONE
+rc=0
+
+
+$ sed -n 267,300p src/chimera/gateway.py   (cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/tick-233313-wt)
+# Providers that support full json_schema
+_JSON_SCHEMA_PROVIDERS: frozenset[str] = frozenset(
+    {
+        "openai",
+        "anthropic",
+        "google",
+        "zai",
+    }
+)
+
+# Providers that support json_object but not json_schema
+_JSON_OBJECT_PROVIDERS: frozenset[str] = frozenset(
+    {
+        "moonshot",
+    }
+)
+
+
+def _get_format_capability(provider: str) -> FormatCapability:
+    """Return the structured-output capability level for a provider."""
+    p = provider.lower()
+    if p in _JSON_SCHEMA_PROVIDERS:
+        return FormatCapability.JSON_SCHEMA
+    if p in _JSON_OBJECT_PROVIDERS:
+        return FormatCapability.JSON_OBJECT
+    return FormatCapability.NONE
+
+
+def negotiate_response_format(
+    requested: dict[str, Any] | None,
+    provider: str,
+) -> dict[str, Any] | None:
+    """Downgrade response_format to what the provider actually supports (F6).
+rc=0
+
+
+$ git -C /home/kara/.hermes/stand-in/docs/chimera-v2/tick-233313-wt grep -n DEEPSEEK\|deepseek -- tests/test_gateway_coverage.py
+tests/test_gateway_coverage.py:85:    @pytest.mark.parametrize("provider", ["deepseek"])
+tests/test_gateway_coverage.py:87:        """deepseek rejects json_schema AND json_object (CH-GAP-024)."""
+tests/test_gateway_coverage.py:95:        assert _get_format_capability("DEEPSEEK") == FormatCapability.NONE
+tests/test_gateway_coverage.py:118:    def test_json_schema_stripped_for_deepseek(self) -> None:
+tests/test_gateway_coverage.py:119:        """deepseek rejects json_schema and json_object; F6 must strip the
+tests/test_gateway_coverage.py:123:        assert negotiate_response_format(fmt, "deepseek") is None
+tests/test_gateway_coverage.py:198:    def test_deepseek_falls_back_to_env_key(self, monkeypatch: pytest.MonkeyPatch) -> None:
+tests/test_gateway_coverage.py:199:        monkeypatch.setenv("DEEPSEEK_API_KEY", "env-ds-key")
+tests/test_gateway_coverage.py:200:        model, extra = resolve_litellm_model("deepseek-chat", _entry("deepseek"))
+tests/test_gateway_coverage.py:202:        assert model == "openai/deepseek-chat"
+tests/test_gateway_coverage.py:203:        assert extra["api_base"] == "https://api.deepseek.com/v1"
+tests/test_gateway_coverage.py:511:                "deepseek/deepseek-chat",
+tests/test_gateway_coverage.py:516:        assert resp.model == "deepseek/deepseek-chat"
+tests/test_gateway_coverage.py:529:                "deepseek/deepseek-chat",
+tests/test_gateway_coverage.py:608:                "deepseek/deepseek-chat",
+tests/test_gateway_coverage.py:642:                "deepseek/deepseek-chat",
+tests/test_gateway_coverage.py:672:                "deepseek/deepseek-chat",
+tests/test_gateway_coverage.py:717:                "deepseek/deepseek-chat",
+tests/test_gateway_coverage.py:742:                "deepseek/deepseek-chat",
+tests/test_gateway_coverage.py:781:                "deepseek/deepseek-chat",
+tests/test_gateway_coverage.py:818:                "deepseek/deepseek-chat",
+tests/test_gateway_coverage.py:838:                "deepseek/deepseek-chat",
+tests/test_gateway_coverage.py:863:                "deepseek/deepseek-chat",
+tests/test_gateway_coverage.py:895:                "deepseek/deepseek-chat",
+tests/test_gateway_coverage.py:920:                "deepseek/deepseek-chat",
+tests/test_gateway_coverage.py:948:                "deepseek/deepseek-chat",
+rc=0
+
+---- [2b] DOC-82 runtime capability probe (audited-tip source) ----
+$ /home/kara/chimera-v2/.venv/bin/python /home/kara/.hermes/stand-in/docs/chimera-v2/tick-233313-runtime.py
+gateway_file: /home/kara/.hermes/stand-in/docs/chimera-v2/tick-233313-wt/src/chimera/gateway.py
+json_schema_set: ['anthropic', 'google', 'openai', 'zai']
+json_object_set: ['moonshot']
+deepseek capability= none json_object_result= None
+moonshot capability= json_object json_object_result= {'type': 'json_object'}
+openai capability= json_schema json_object_result= {'type': 'json_object'}
+STDERR: /home/kara/.hermes/stand-in/docs/chimera-v2/tick-233313-wt/src/chimera/blocked_models.py:640: UserWarning: blocked-models state outside any repo checkout: falling back to the machine-scoped ~/.chimera/blocked-models.json. Runs from a repo checkout keep per-install state instead (set CHIMERA_BLOCKED_MODELS_PATH to pin a location).
+  shared_registry = ModelBlockRegistry()
+{"requested_type": "json_object", "provider": "deepseek", "event": "gateway_format_removed", "level": "info", "timestamp": "2026-12-08T23:46:07.935610Z"}
+rc=0
+
+---- [3] DOC-83 premise: doc claim ----
+$ grep -n Hosted CI docs/LOCAL_CI.md   (cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/tick-233313-wt)
+3:Hosted CI on `main` is green. This page exists because running the same workflow
+109:Hosted CI at commit `b7a6f642295deeb2555e752ad8f89dbda06ab338` (run 40243624603,
+121:`ast` module import. Hosted CI uses GitHub's `ubuntu-latest` runners with the full
+rc=0
+
+
+$ sed -n 1,10p docs/LOCAL_CI.md   (cwd=/home/kara/.hermes/stand-in/docs/chimera-v2/tick-233313-wt)
+# Local CI — reproducing GitHub Actions with `act`
+
+Hosted CI on `main` is green. This page exists because running the same workflow
+**locally** with [`act`](https://github.com/nektos/act) needs one piece of repo
+configuration that hosted CI does not: the runner image.
+
+## Commands
+
+```bash
+act -j lint                                # the ruff job
+rc=0
+
+---- [3b] fresh GitHub Actions witness for branch main (out-of-band) ----
+http_code=200
+total_count=1109
+id: 48174627377
+name: CI
+head_branch: main
+head_sha: fc0b86415a7845459c1b216bb3a6af6cd2570b9e
+run_number: 1116
+event: push
+status: completed
+conclusion: failure
+created_at: 2026-12-08T22:16:49Z
+html_url: https://github.com/totalwindupflightsystems/chimera/actions/runs/48174627377
+gh-runs-main.json sha256=cbb73fed7765697b1d466686577fb0d3557c9b826dde8c812ef5fd63f3c51f94
+rc=0
+
+---- [4] leaked-foreman-residue sweep (token-free patterns) ----
+$ git -C /home/kara/.hermes/stand-in/docs/chimera-v2/tick-233313-wt grep -n -E STATUS: (PASS|PARTIAL|FAIL)|TIER: T[0-9]|RESIDUAL:|filed_rows: -- *.md :!docs/dogfood :!docs/evidence
+rc=1
+
+---- [5] owner search (whole board, all string fields, tolerant parse) ----
+rows_parsed=592
+====== F6-deepseek-table
+  token 'json_object': 3 hits -> [('CH-GAP-024', 'complete', 'P2'), ('DF-CHIMERA-V2-15', 'complete', 'P2'), ('DF-CHIMERA-V2-57', 'complete', 'P2')]
+  token 'format negotiation': 6 hits -> [('RELEASE-CUT-2026-09-28', 'complete', 'P1'), ('RELEASE-READINESS-2026-09-29', 'complete', 'P1'), ('RELEASE-READINESS-2026-09-29-20-34', 'complete', 'P1'), ('RELEASE-READINESS-2026-10-02', 'complete', 'P1'), ('RELEASE-READINESS-2026-10-04', 'complete', 'P1'), ('RELEASE-READINESS-2026-10-05', 'complete', 'P1')]
+  token 'format-negotiation': 1 hits -> [('RELEASE-NOTES-2026-12-08', 'pending', 'P2')]
+  token 'RESILIENCE.md': 9 hits -> [('CH-GAP-014', 'complete', 'P2'), ('DF-CHIMERA-V2-54', 'complete', 'P1'), ('DF-CHIMERA-V2-126', 'complete', 'P2'), ('DF-CHIMERA-V2-127', 'complete', 'P2'), ('DF-CHIMERA-V2-128', 'complete', 'P2'), ('DF-CHIMERA-V2-129', 'pending', 'P2'), ('DOC-30', 'pending', 'P4'), ('DF-CHIMERA-V2-145', 'pending', 'P3'), ('DOC-78', 'pending', 'P4')]
+  token '_get_format_capability': 0 hits -> []
+====== localci-green
+  token 'LOCAL_CI': 5 hits -> [('CH-GAP-052', 'complete', 'P3'), ('DOC-24', 'complete', 'P4'), ('QA-CHIMERA-V2-45', 'complete', 'P1'), ('QA-CHIMERA-V2-51', 'complete', 'P4'), ('DOC-60', 'pending', 'P5')]
+  token 'Hosted CI': 13 hits -> [('QA-CHIMERA-V2-11', 'complete', 'P1'), ('DOC-24', 'complete', 'P4'), ('INT-CI-014-R2', 'complete', 'P1'), ('QA-CHIMERA-V2-45', 'complete', 'P1'), ('DF-CHIMERA-V2-108', 'complete', 'P1'), ('DOC-28', 'complete', 'P4'), ('INT-CI-021', 'complete', 'P2'), ('QA-CHIMERA-V2-51', 'complete', 'P4'), ('RELEASE-READINESS-2026-11-27', 'complete', 'P1'), ('RELEASE-READINESS-2026-12-07', 'pending', 'P1'), ('RELEASE-PARITY-2026-12-07', 'pending', 'P1'), ('RELEASE-CLOSURE-TR251-2026-12-08', 'pending', 'P3')]
+  token 'hosted CI on': 0 hits -> []
+  token 'is green': 37 hits -> [('QA-CHIMERA-001', 'complete', 'P2'), ('INT-CI-004', 'complete', 'P2'), ('INT-CI-006', 'complete', 'P4'), ('DF-CHIMERA-0917-1', 'complete', 'P3'), ('DF-CHIMERA-0917-3', 'complete', 'P1'), ('DF-CHIMERA-0917-5', 'complete', 'P1'), ('DF-CHIMERA-0917-6', 'complete', 'P3'), ('INT-CI-008', 'complete', 'P1'), ('DF-CHIMERA-V2-18', 'complete', 'P1'), ('DF-CHIMERA-V2-27', 'complete', 'P2'), ('RELEASE-BLOCKER-001', 'complete', 'P1'), ('DOC-2', 'complete', 'P1')]
+
+---- [6] board census ----
+dup_ids=[]
+open_rows=131 status_counts={'complete': 461, 'blocked': 2, 'pending': 129}
+open_priority_counts={'P4': 52, 'P3': 22, 'P2': 40, 'P5': 9, 'P1': 8}
+max_doc_id=DOC-GAP-012
+DOC-82 free=True DOC-83 free=True
+re-triage scan (open P1-P3 created before 2026-09-30, doc-shaped):
+  ROW REVIEW-CHIMERA-003 P3 | [P3] Dormant ~/chimera v1 duplicate: HEAD 81819db (2026-09-24, identical to chimera-v2 origin/master), 0 unpus | created 2026-09-22T14:59:29
+
+---- [7] id minting (candidate ids, not reservations) ----
+$ python3 /home/kara/.hermes/scripts/board_next_id.py /home/kara/.hermes/stand-in/docs/chimera-v2/tick-233313-wt/.coding-hermes/board/tasks.jsonl DOC --count 2
+DOC-82
+DOC-83
+rc=0
+
