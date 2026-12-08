@@ -1,0 +1,88 @@
+# Probe transcript — chimera-v2 docs audit, tick chimera-v2-docs-2026-12-08-00-09-25
+# Audited ref: origin/main = d31853005ab9d78bc11cc3ba32769de1d8238987
+# Probe root: git archive origin/main -> /home/kara/.hermes/stand-in/docs/chimera-v2/probe-d318530
+# Runtime probes ran in /home/kara/chimera-v2/.venv (editable install, src/ byte-identical
+# to origin/main — verified: `git diff --stat HEAD..origin/main -- src/ pyproject.toml uv.lock tests/` empty;
+# docs/ and README.md parity also verified empty).
+
+## F1 (filed as DOC-33): docs/INTEGRATION.md:118-119 stale GET /web/sessions status
+
+Doc claim (origin/main:docs/INTEGRATION.md:118-119):
+  `/web/sessions` is **POST-only** — a `GET /web/sessions` listing does not
+  exist and returns **405** (`GET /web/sessions/{id}` is the per-session read,
+
+Contradicting repo page (origin/main:specs/web-ui.md:53-57):
+  - `GET /web/sessions` (collection listing) does **not** exist: the request
+    falls through to the SPA-asset catch-all and answers `404 Not Found`, while a
+    method with no handler on that path (e.g. `PUT /web/sessions`) answers `405`.
+    The read is per-session: `GET /web/sessions/{id}`. The `405` sentence in
+    `docs/INTEGRATION.md` is stale — measured `404` in DOC-23 against the
+    TestClient app.
+
+Live probe (ephemeral daemon, killed at tick end):
+  Config: stand-in probe-health/chimera-probe.yaml (auth disabled, single dead-key provider,
+  127.0.0.1:18311 — port verified free beforehand; a first attempt on :18765 measured a
+  STALE FOREIGN server pid 2639902 and its 401/501 responses were discarded).
+  Command: CHIMERA_CONFIG=<probe yaml> /home/kara/chimera-v2/.venv/bin/chimera serve --host 127.0.0.1 --port 18311
+  Server identity proof: curl http://127.0.0.1:18311/health
+    {"status":"alive","uptime_models":1,"commit":"9a679a5","version":"0.4.0"}
+    (9a679a5 = canonical checkout HEAD; src tree identical to origin/main tip per diff above)
+  Measured:
+    GET  /web/sessions -> 404
+    PUT  /web/sessions -> 405
+    GET  /web/ -> 200
+  => INTEGRATION.md's 405 sentence is wrong; specs/web-ui.md's own note already
+     calls it stale (measured 404 in DOC-23). DOC-23 is complete and scoped to
+     specs/web-ui.md only; no open row owns the INTEGRATION.md sentence.
+
+## F2 (filed as DOC-34): CONTRIBUTING.md:19 stale test-count approximation
+
+Doc claim (origin/main:CONTRIBUTING.md:19):
+  # Unit tests (fast, offline — ~2000 tests, no API keys needed)
+Documented command (same block):
+  pytest tests/ --ignore=tests/integration --ignore=tests/compat -W error
+Measured (exact documented command):
+  .venv/bin/python -m pytest tests/ --ignore=tests/integration --ignore=tests/compat --collect-only -q
+  => "2439 tests collected in 3.47s"
+  (~2000 undercounts the real figure by 22%; unowned on the board.)
+
+## Coverage exercised this tick (no gap found; controls shown)
+
+- Env keys: comment-stripped ${VAR} derivation from chimera.yaml.example (3 keys)
+  + os.environ reads in src (14 keys) + override docstring keys in config.py (10 keys);
+  every key >=1 mention in tracked reader-facing md at origin/main. CONTROL: DEEPSEEK_API_KEY -> 8 files.
+  CHIMERA_WEB_DEBUG_RESET verified separately: 3 reader pages (INTEGRATION.md, SECURITY.md, specs/web-ui.md).
+- HTTP routes: 18 decorator routes enumerated by AST (src/chimera/api/server.py + src/chimera/web/routes.py,
+  /web prefix from APIRouter mount verified in source); each route present in the reader corpus
+  (INTEGRATION.md route table + specs/web-ui.md). GET /web/sessions contradiction is F1 above.
+- CLI surface: `chimera --help` and each verb (--help rc=0) from the venv; root options
+  (-f/--formation, -v/--verbose, --quiet, --json, -c/--config, --allow-custom-dag, --dag, --stage-models)
+  and verbs run/formations/models/serve/mcp/config init — every flag and verb >=1 reader-md mention.
+- Config schema: 64 pydantic fields + 17 template keys vs reader corpus; zero-mention candidates
+  classified at file:line as locals/internal fields (configured_provider_names:486 is
+  Field(exclude=True) internal bookkeeping per its own docstring) — no undocumented operator key.
+- Links: skill doc_link_census -> 1 dead relative link (.github/PULL_REQUEST_TEMPLATE.md -> CONTRIBUTING.md)
+  = already-owned DOC-31. Anchors: doc_anchor_census -> 3 dead = already-owned DOC-32.
+- Inbound reachability (doc_inbound_census, controls proven): reader-facing orphans resolved by
+  bare-substring grep — SECURITY.md linked from README.md:247/379 + INTEGRATION.md:14/128;
+  specs/ pages directory-referenced via AGENTS.md:40 + docs/REPO_LAYOUT.md:16 (their intended home).
+- Path-ref census: 10 candidates; all classified as marker-form examples (docs/traceability-doctrine.md
+  field tables) or foreign-project paths (.gitreins/*.md referencing gitreins-repo tests) — refused.
+- Count/version claims: dated proof blocks (LOCAL_CI.md, DEPS_REFRESH, dogfood) excluded as frozen
+  evidence; README.md:928 "323 models across 16 upstream prefixes (measured 2026-10-19)" dated; CHANGELOG
+  0.4.0 == pyproject version 0.4.0. CONTRIBUTING.md:19 current-shape count is F2 above.
+- CI sentence: CONTRIBUTING.md:40-41 matrix claim verified against ci.yml (matrix 3.11/3.12/3.13);
+  pre-commit secrets-scan claim verified against .gitreins/pre-commit.
+- Residue sweep: STATUS:/TIER:/RESIDUAL:/ch:trace tokens in reader-facing prose — only
+  docs/traceability-doctrine.md, which defines the marker form by design. No leaked close-out residue.
+- Marker integrity (row-marker-integrity.py): 71 FAILs on the canonical checkout; evidence-path FAILs
+  are checkout-lag artifacts (all cited evidence verified PRESENT at origin/main via git cat-file);
+  remaining FAILs are marker-generation convention drift on closed rows (founder CH-TRACE-001 complete)
+  — residual debt, not amendable per doctrine.
+
+## Board ownership check
+  DOC-30/31/32 (pending, filed by tick chimera-v2-docs-2026-12-07-23-24-00, published commit 2299b2e)
+  already own: dead anchors (DOC-32), PULL_REQUEST_TEMPLATE link (DOC-31), /v1/health unhealthy
+  status claim (DOC-30). README-16/17 own README polish items. Findings F1/F2 searched against the
+  full published board: no existing owner (tokens: "405" rows all complete/other-mechanism,
+  "~2000" NO OWNER).
