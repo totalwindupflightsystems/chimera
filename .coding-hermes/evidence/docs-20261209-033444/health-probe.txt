@@ -1,0 +1,8 @@
+[92m22:40:41 - LiteLLM:INFO[0m: utils.py:4023 - 
+LiteLLM completion() model= gpt-3.5-turbo; provider = openai
+
+LiteLLM completion() model= gpt-3.5-turbo; provider = openai
+HTTP Request: GET http://testserver/v1/health/ready "HTTP/1.1 503 Service Unavailable"
+request=1 status=503 elapsed_s=1.506 gateway_calls=1 body={'detail': 'Not ready — probes still in flight (in_flight: slowp)'}
+HTTP Request: GET http://testserver/v1/health/ready "HTTP/1.1 503 Service Unavailable"
+request=2 status=503 elapsed_s=1.502 gateway_calls=1 body={'detail': 'Not ready — probes still in flight (in_flight: slowp)'}
