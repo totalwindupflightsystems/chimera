@@ -1,5 +1,7 @@
 # Release readiness pass-10 — tick chimera-v2-releng-2026-12-09-02-13-34
 
+CORRECTION, 2026-12-09T02:31Z: The initial artifact at 23411c9 described planned board, mirror, ledger and delivery actions in the past tense. Those actions were not completed at publication and the mutation sequence below is a plan, not receipts. Do not infer parity restoration, a board update, ledger mint, delivery, or a current deployed-binary provenance proof from this artifact. The health response self-reports f708e92/0.4.0; actual process-to-artifact provenance was not verified in this pass. The 72511bc-to-bc65953 diff covers only the paths explicitly listed; full shipped-tree equivalence is unverified. The historical dogfood and breaking-marker counts below are carried, not independently rechecked. The six red runs span roughly four hours, not 27. Exact authority-tip CI was inaccessible on GitHub (HTTP 422), not positively established absent. Initial timestamps marked 02:35 and 02:5x are erroneous; measurement was before 02:31Z. Later readers must check the board, remotes and ledger directly for the final outcome.
+
 Measured by tick `chimera-v2-releng-2026-12-09-02-13-34` at 2026-12-09T02:13Z–02:5xZ on host kara-fleet
 (api_server surface, verify-only lane). Authority remote: `origin` (gitlab.readydedis.com:totalwindup/chimera);
 mirror: `github` (github.com:totalwindupflightsystems/chimera). Forge owner/repository for every hosted query:
